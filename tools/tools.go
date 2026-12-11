@@ -4,10 +4,11 @@
 // files, which the Go 1.26 toolchain rejects ("is a program, not an
 // importable package").
 //
-// This is its own nested module (not the library module) on purpose: current
-// golang.org/x/* tool versions declare `go 1.26.0`, which would force the
-// library's go.mod off its recorded relaxed `go 1.26` directive (guarded by
-// TestModuleGoDirectiveStaysPinned). Consumers of
+// This is its own nested module (not the library module) on purpose: the
+// golang.org/x/* tool dependencies carry their own go floors (`go 1.26.0`
+// today) and move with every tool bump, so hosting them would tie the
+// library's recorded relaxed `go 1.27` directive (guarded by
+// TestModuleGoDirectiveStaysPinned) to the tool stack. Consumers of
 // github.com/larsartmann/go-retry download none of this — the library
 // module's dependency surface is unchanged.
 //
