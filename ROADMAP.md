@@ -20,7 +20,7 @@ boundary: if a feature needs CQRS or OTel types, it belongs in
 
 ## v1.0 — what is the bar?
 
-The current release is **v0.8.0** (tagged 2026-10-08). The path to v1.0 is an
+The current release is **v0.9.0** (tagged 2026-10-27). The path to v1.0 is an
 **API-stability promise**, not a feature list. Open questions to resolve before
 v1.0:
 
@@ -199,10 +199,12 @@ v1.0:
   evolves, document which `go-retry` versions support which `go-error-family`
   majors.
 
-  **Matrix (2026-09-13; rows updated 2026-10-08).** The `go-error-family` API
+  **Matrix (2026-09-13; rows updated 2026-12-11).** The `go-error-family` API
   surface `go-retry` compiles against (extracted from the `go.mod` pin —
-  v0.10.0 at audit time, v0.11.0 since the 2026-09-29 daemon bump;
-  grep-verified unchanged at v0.11.0 during the 2026-10-08 harvest):
+  v0.10.0 at audit time, v0.11.0 since the 2026-09-29 daemon bump, v0.12.0
+  since the 2026-11-04 daemon bump; grep-verified unchanged at v0.11.0 during
+  the 2026-10-08 harvest and diff-verified at v0.12.0 on 2026-12-11, where
+  its only root source change is a nil-receiver `Unwrap` guard):
   `NewInfrastructure`, `NewRejection`, `NewTransient` (tests),
   `WrapInfrastructure`, `IsRetryable`, `Classify` (tests), the
   `Transient`/`Rejection` family constants (tests), and the `RetryPolicy`
@@ -217,7 +219,9 @@ v1.0:
   | v0.6.1        | v0.10.1         | patch bump, no PR — daemon commit `9eb87ee` (see bump trace below); surface unchanged, gates green      |
   | v0.7.0        | v0.10.1         | options surface added; consumes no new go-error-family symbol                                           |
   | v0.7.1        | v0.10.1         | docs/tooling patch; library code byte-identical to v0.7.0                                               |
-  | v0.8.0        | v0.11.0         | minor bump via daemon `e3c0492` (2026-09-29); surface grep unchanged (verified 2026-10-08), gates green |
+  | v0.8.0 | v0.11.0 | minor bump via daemon `e3c0492` (2026-09-29); surface grep unchanged (verified 2026-10-08), gates green |
+  | v0.9.0 | v0.11.0 | v0.12.0 (daemon, 2026-10-15) reverted: its `go 1.27` floor broke the `go 1.26` pin |
+  | Unreleased | v0.12.0 | deliberate `go 1.27` re-pin (2026-12-11): v0.12.0 kept; the pin moved to its floor |
 
   Rule: a go-error-family **major** (post-v1) or any change to the surface
   above requires a go-retry minor bump and a new matrix row; the `RetryPolicy`
@@ -229,7 +233,8 @@ v1.0:
   | --------------- | ----------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
   | v0.10.0         | v0.4.0      | manual bump, 2026-08-22 hardening session                                                           | family/code contract settled that session; matrix row + `CHANGELOG.md` `[0.4.0]`                                             |
   | v0.10.1         | v0.6.1      | daemon auto-commit `9eb87ee` (2026-09-16) — **no Dependabot PR**; the gomod watcher had opened none | gates green + dependency surface grep unchanged, recorded in the 2026-09-17 05:53 v0.6.1 report; doc-currency pass `047f075` |
-  | v0.11.0         | v0.8.0      | daemon auto-commit `e3c0492` (2026-09-29) — **no Dependabot PR**; gomod watcher silent again        | surface grep unchanged (2026-10-08 harvest pass); all 2026-10-08 gate batteries green                                        |
+  | v0.11.0 | v0.8.0 | daemon auto-commit `e3c0492` (2026-09-29) — **no Dependabot PR**; gomod watcher silent again | surface grep unchanged (2026-10-08 harvest pass); all 2026-10-08 gate batteries green |
+  | v0.12.0 | Unreleased | daemon auto-commit `047d55a` (2026-11-04); Dependabot PR #4 closed unmerged; kept for the re-pin | root source diff vs v0.11.0 is only a nil-receiver `Unwrap` guard (diffed 2026-12-11); race suite + lint green at v0.12.0 |
 
   Every future bump adds one line here when it merges, linking the Dependabot
   PR (or naming the mechanism when there is none) and the SHA-verification /
@@ -396,7 +401,10 @@ status report.
   The current shape violates neither, but it costs a second module outside the
   root gates (T47). Owner re-weigh (raised 2026-09-17 09:36 §g.1): keep as-is,
   or fold the pins into the library module and relax the guard to accept
-  `go 1.26.0`.
+  `go 1.26.0`. Premise update (2026-12-11): with both modules at `go 1.27`,
+  above the x/* floors, folding the pins in would no longer force a patch
+  pin; the remaining question is whether tool dependencies belong in the
+  library's `go.mod` at all.
 
 - **Fleet lychee policy: authenticated checks or namespace exclusion?** This
   repo excludes the private LarsArtmann namespace in `lychee.toml` (guarded by
@@ -410,20 +418,14 @@ status report.
   daemon fossilized two red states on 2026-10-08 (`bc2c99a`, `4ba7838` —
   `go 1.27` committed mid-flip-flop), and `0f61e18` (2026-10-15) bumped
   errorfamily to v0.12.0 and the go directive to 1.27 in one commit, leaving
-  master red for 12 days until the 2026-10-27 pin restore. A pre-commit hook
+  master red for 12 days until the 2026-10-27 pin restore. A third run went
+  red for 37 days (2026-11-04 → 12-11, `047d55a`, the same bump) and ended
+  in the deliberate `go 1.27` re-pin rather than a restore. A pre-commit hook
   running at least `TestModuleGoDirectiveStaysPinned` would prevent the
   directive class. Fleet tooling, not repo-local: it needs a
   BuildFlow/daemon-side change and a policy on failure behavior (block the
   commit vs commit-and-alert). Owner call (raised 2026-10-08 status report
-  `§f.34`; evidence updated 2026-10-27).
-
-- **Go-pin endgame: hold `go 1.26` or re-pin to `go 1.27` deliberately?**
-  The 2026-09-16 decision made `go 1.26` the pin, and the guards have now
-  rescued it from two daemon bumps (2026-10-08, 2026-10-15 → 10-27). Holding
-  means ongoing guard fights every time go-error-family ships a `go 1.27`
-  floor; re-pinning means the deliberate full sweep (directive, dependency
-  floor, every doc that states `go 1.26`, dispositions). Owner call (raised
-  2026-10-27 status report `§g.1`).
+  `§f.34`; evidence updated 2026-12-11).
 
 - **SECURITY.md response-time numbers.** The Security Practices section
   promises "acknowledged within two business days and triaged within five" —
@@ -442,12 +444,27 @@ _Decided (kept for the record): the repo deliberately uses raw `go` /
 see `AGENTS.md` → Commands. Do not invent nix targets._
 
 _Decided (asked 2026-09-16, owner): the relaxed `go 1.26` directive in
-`go.mod` is intentional — stay on it; do not re-pin to a patch version._
+`go.mod` is intentional — stay on it; do not re-pin to a patch version.
+Minor superseded 2026-12-11 (now `go 1.27`, record below); the no-patch rule
+stands._
 
 _Reaffirmed (2026-09-17): an external writer re-pinned the directive to
 `go 1.27.1`; it was reverted to `go 1.26` (no dependency or code needs 1.27 —
 the sole dependency declares `go 1.26`) and `TestModuleGoDirectiveStaysPinned`
 now guards the directive, proven failing on drift before it landed._
+
+_Decided (2026-12-11): the **go-pin endgame** is the deliberate re-pin to
+`go 1.27`. The 2026-11-04 daemon bump (`047d55a`) landed go-error-family
+v0.12.0 (floor `go 1.27`) and a `go 1.27` directive a third time; the owner's
+2026-11-29 fleet-wide "declare go 1.27" sweep then reached this repo
+(`6aa2551`, `tools/go.mod`), and every first-party module, the
+`go-cqrs-lite/middleware/v4` consumer included, declares `go 1.27` with
+v0.12.0. Holding `go 1.26` would have meant downgrading go-error-family
+against the fleet, so the guards and every doc that states the pin moved to
+`go 1.27` (closes the question raised in the 2026-10-27 status reports). A
+Go 1.28 move is a fresh decision that repeats the sweep: both guard
+constants, every doc that states the pin, this record, a CHANGELOG entry.
+The 1.26 records above are kept for history only._
 
 _Decided (2026-10-27, owner): the repo carries **no `.buildflow.yml`** — it
 should need none. The file and its guard tests were removed; the go-line
