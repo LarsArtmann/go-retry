@@ -25,11 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Go 1.27 or later.** This closes the ROADMAP "go-pin endgame" question in
   favor of the deliberate re-pin: the owner's 2026-11-29 fleet sweep declared
   `go 1.27`, and the first-party stack (go-error-family, httputil,
-  go-appkit) sits on `go 1.27` with v0.12.0, so holding `go 1.26`
-  would have meant downgrading `go-error-family` against the fleet. Both pin
-  guards had sat red on master since the 2026-11-04 auto-committed bump; the
-  guards and every doc that states the pin moved in the same change. v0.12.0's
-  only source change is a nil-receiver guard on `Unwrap`. `go.mod`; guarded by
+  go-appkit) sits on `go 1.27` with v0.12.0, so holding `go 1.26` would have
+  meant downgrading `go-error-family` against the fleet. Both pin guards had
+  sat red on master since the 2026-11-04 auto-committed bump; the guards and
+  every doc that states the pin moved in the same change. v0.12.0's only
+  source change is a nil-receiver guard on `Unwrap`. `go.mod`; guarded by
   `TestModuleGoDirectiveStaysPinned` and `TestErrorFamilyFloorStaysWithinGoPin`.
 - **Remote-action input allowlist re-verified** for the re-pinned
   `actions/setup-go` v7.1.0 (`d8cbb8045d7f`) and `dprint/check` v2.7

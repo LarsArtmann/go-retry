@@ -458,13 +458,12 @@ _Decided (2026-12-11): the **go-pin endgame** is the deliberate re-pin to
 v0.12.0 (floor `go 1.27`) and a `go 1.27` directive in a third daemon bump;
 the owner's 2026-11-29 fleet-wide "declare go 1.27" sweep then reached this
 repo (`6aa2551`, `tools/go.mod`), and the first-party stack (go-error-family,
-httputil, go-appkit) sits on `go 1.27` with v0.12.0. Holding
-`go 1.26` would have meant downgrading go-error-family
-against the fleet, so the guards and every doc that states the pin moved to
-`go 1.27` (closes the question raised in the 2026-10-27 status reports). A
-Go 1.28 move is a fresh decision that repeats the sweep: both guard
-constants, every doc that states the pin, this record, a CHANGELOG entry.
-The 1.26 records above are kept for history only._
+httputil, go-appkit) sits on `go 1.27` with v0.12.0. Holding `go 1.26` would
+have meant downgrading go-error-family against the fleet, so the guards and
+every doc that states the pin moved to `go 1.27` (closes the question raised
+in the 2026-10-27 status reports). A Go 1.28 move is a fresh decision that
+repeats the sweep: both guard constants, every doc that states the pin, this
+record, a CHANGELOG entry. The 1.26 records above are kept for history only._
 
 _Decided (2026-10-27, owner): the repo carries **no `.buildflow.yml`** — it
 should need none. The file and its guard tests were removed; the go-line
