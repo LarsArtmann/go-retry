@@ -6,26 +6,29 @@ one-line summary and points here. Read a section before acting on its topic.
 
 ## The go-directive pin and the BuildFlow fight
 
-The module pins `go 1.26` in `go.mod` (major.minor, no patch). Everything
-states that floor: the README, FEATURES, CONTRIBUTING, the CHANGELOG, and the
-guard test `TestModuleGoDirectiveStaysPinned` (proven failing on drift before
-it landed). CI resolves the toolchain from `go.mod` itself, so the directive is
-load-bearing, not cosmetic.
+The module pins `go 1.27` in `go.mod` (major.minor, no patch), re-pinned
+deliberately on 2026-12-11 (history: "The 2026-11-04 errorfamily bump, kept"
+below). Everything states that floor: the README, FEATURES, CONTRIBUTING, the
+CHANGELOG, and the guard test `TestModuleGoDirectiveStaysPinned` (proven
+failing on drift before it landed). CI resolves the toolchain from `go.mod`
+itself, so the directive is load-bearing, not cosmetic.
 
 BuildFlow's `go-mod-update` step bumps the directive to the installed
-toolchain's minor unconditionally — that policy silently re-lost the pin three
-times in twenty commits (the guard test caught each one). From 2026-10-08 the
-repo carried a `.buildflow.yml` skip for it; on 2026-10-27 the owner decided
-the repo should need no BuildFlow config at all, so the file and its guard
-tests were removed and the behavior was filed upstream instead (links in
-`ROADMAP.md`). Until upstream lands a pin-respecting default, any
-`buildflow update`/`--fix` run may re-write the directive: the guard trips,
-restore the pin and re-run the battery. Dependabot (weekly, gomod at `/` and
+toolchain's minor unconditionally — that policy silently re-lost the former
+`go 1.26` pin three times (the guard test caught each one). From 2026-10-08
+the repo carried a `.buildflow.yml` skip for it; on 2026-10-27 the owner
+decided the repo should need no BuildFlow config at all, so the file and its
+guard tests were removed and the behavior was filed upstream instead (links
+in `ROADMAP.md`). The writer is dormant, not fixed: it is a no-op only while
+the installed toolchain's minor is 1.27, and the first 1.28 toolchain re-arms
+it. Until upstream lands a pin-respecting default, any `buildflow
+update`/`--fix` run may then re-write the directive: the guard trips, restore
+the pin and re-run the battery. Dependabot (weekly, gomod at `/` and
 `/tools`) remains the primary dependency-update surface, and intentional
 bumps happen through the release flow with the docs re-pinned in the same
 change. Never "fix" a red `TestModuleGoDirectiveStaysPinned` by updating the
-constant alone — a real re-pin means updating every doc that states 1.26 in
-the same change.
+constant alone — a real re-pin means updating every doc that states the pin
+in the same change.
 
 `go-mod-update` is not the only writer: the `go-structure-linter` tool's
 `go-version` repair rule also bumps the directive ("go.mod specifies Go 1.26,
@@ -37,16 +40,17 @@ tool whose name suggests structure-only checks. `.go-structure-linter.yaml`
 suppresses the rule for `go.mod` with the pin rationale. When a file flips
 between runs, bisect steps AND check repair-only rules in non-obvious tools.
 
-The `tools/` nested module declares `go 1.26.0` (patch form) because six
-`golang.org/x/*` dependencies each declare a patch-form `go 1.26.0` floor, so
-a major.minor-only directive cannot represent the true minimum (`go mod
-tidy` re-raises it after any flattening). BuildFlow's go-line rewriters
-downgrade such patch pins by default; the former `respect_patch_floor` opt-in
-lived in `.buildflow.yml` and was removed with it on 2026-10-27 — the default
-is filed upstream too (links in `ROADMAP.md`). If a `--fix` run flattens
-`go 1.26.0` to `go 1.26`, restore it — the flip-flop is the documented BF2
-class. If the x/* stack is ever bumped to versions with major.minor-only
-floors, tighten the directive.
+The `tools/` nested module declares `go 1.27` as well (since the 2026-11-29
+fleet sweep, commit `6aa2551`; before that a dep-forced, patch-form `go
+1.26.0`). Its six `golang.org/x/*` dependencies declare `go 1.26.0` floors,
+below the directive, so `go mod tidy` no longer re-raises it and the former
+patch-floor flip-flop (a `--fix` run flattening `go 1.26.0` to `go 1.26`, the
+documented BF2 class) has nothing to strip. No `go.mod` in this repo carries a
+patch-form floor anymore, so BuildFlow's patch-floor rewriters (default filed
+upstream, links in `ROADMAP.md`) are moot here. If the x/* stack is ever
+bumped past `go 1.27`, `go mod tidy` raises the tools directive with it: that
+is the nested module absorbing a tool floor so the library's pin does not
+move.
 
 ## Sentinel errors are typed `error`, not `*errorfamily.Error`
 
@@ -116,9 +120,13 @@ inputs are re-verified (an upstream input rename can no longer pass silently).
 The parser is fail-closed on YAML shapes it cannot attribute (flow mappings,
 anchors, merge keys).
 
-Re-verification flow, proven 2026-09-13 and again 2026-10-08 (the
+Re-verification flow, proven 2026-09-13, 2026-10-08 (the
 `actions/upload-artifact` re-pin to `cf430e030ddbb5b0abf93d22962f4752f3646cd9`,
-tag `v7.0.2`): fetch the pinned commit's `action.yml` by SHA —
+tag `v7.0.2`), and 2026-12-11 (`actions/setup-go` v7.1.0 to
+`d8cbb8045d7f43706b9177cceb36c1f91a6644d5`, inputs identical to v7.0.0;
+`dprint/check` v2.7 to `84bad67496489d795764b52b60d0667746b2961f`, one new
+input `cache-save`; the v7.0.0 and v2.5 entries were pruned in the same
+change): fetch the pinned commit's `action.yml` by SHA —
 `gh api "repos/<owner>/<repo>/contents/action.yml?ref=<sha>" --jq .content | base64 -d`
 — diff its inputs against the repo's `with:` usage, update
 `actionInputAllowlist` under the new `action@SHA` key in the same change, and
@@ -132,18 +140,22 @@ github-actions). Review flow that works: fetch each pinned commit by SHA from
 upstream (content-addressed — the hash proves what will run), read its
 `action.yml` inputs, diff against this repo's `with:` usage (the
 `workflows_test.go` allowlist fails on unknown keys — update it in the same
-change), post the evidence, merge. The gomod watcher will not touch the `go`
-directive regardless. go-error-family bumps additionally get one line in the
-`ROADMAP.md` bump trace when they merge. Note: BuildFlow's `go-mod-update`
-step is skipped here (see the go-directive section), so Dependabot is the
-primary gomod update surface.
+change), post the evidence, merge. The gomod watcher never edits the `go`
+line of its own accord, but a bumped dependency whose floor exceeds it drags
+it up (native Go behavior — how `go-error-family` v0.12.0 re-pinned this
+module on 2026-10-15 and 2026-11-04), so a dependency floor above the pin is
+a decision, never a routine merge. go-error-family bumps additionally get one
+line in the `ROADMAP.md` bump trace when they merge. Note: BuildFlow's
+`go-mod-update` step still writes `go.mod` unreviewed (see the go-directive
+section), so a `buildflow update`/`--fix` run needs the same review as a
+Dependabot PR.
 
 ## setup-go's version manifest lags go.dev
 
 A fresh Go patch release can resolve `go-version-file`/`go-version` to the
 previous patch, while Go's own toolchain switching downloads the exact version
 regardless — a tag-CI run can then disagree with the local toolchain. Fix when
-it bites: pin `GOTOOLCHAIN: go1.26.x` at job or workflow level (go-release
+it bites: pin `GOTOOLCHAIN: go1.27.x` at job or workflow level (go-release
 skill Phase 4; verified against the skill source 2026-09-16).
 
 ## nolint markers are deliberate
@@ -197,7 +209,12 @@ motivated the step (terminal sentinels retyped to a concrete type) is already
 CI-guarded by `TestTerminalSentinelsStayInterfaceTyped`, and every full
 `buildflow` run executes the erraudit step locally, where the binary is
 installed. Revisit when erraudit ships a go-1.26-compatible or stable
-release. Until then the working invocation is
+release. **Update 2026-12-11:** the `go 1.27` re-pin voided the floor
+objection — `tools/go.mod` and the CI toolchain are at 1.27, so pinning
+erraudit now moves no directive and needs no extra toolchain download; the
+pseudo-version pin (no stable release) is the remaining blocker, and the
+local-gate disposition stands until one exists. Until then the working
+invocation is
 `erraudit lint ./... --type legacy_as` (exits 0 on root and `tools/`;
 `--type-aware` additionally reports six sentinel `errors.Is` advisories in
 `retry_test.go` — the keep-as-is class its own message describes).
@@ -243,7 +260,37 @@ nil-receiver `Unwrap` guard this package never exercises, and Go requirements
 are minimums — consumers wanting v0.12.0 still resolve it via MVS while this
 module keeps its `go 1.26` floor for retry-only consumers. Re-adopt a newer
 go-error-family only as a deliberate re-pin with the full doc sweep the
-guards demand.
+guards demand. That re-pin happened on 2026-12-11 (next section).
+
+## The 2026-11-04 errorfamily bump, kept: the 2026-12-11 re-pin to go 1.27
+
+The `go 1.26` pin lost the same fight a third time, and this time the loss
+was ratified instead of reverted:
+
+- 2026-11-04 — daemon auto-commit `047d55a` landed `go-error-family` v0.12.0
+  and a `go 1.27.3` directive (v0.12.0 declares `go 1.27`; a dependency's
+  floor forces the module directive up). Dependabot PR #4 had proposed the
+  same bump, go line included, and was closed unmerged. 2026-11-10
+  (`a3ed997`) normalized the directive to `go 1.27`.
+- 2026-11-29 — the owner's fleet-wide sweep ("build: declare go 1.27 and move
+  first-party dependencies to their go 1.27 tags", `6aa2551` here) set
+  `tools/go.mod` to `go 1.27`. Every first-party module now declares 1.27,
+  the `go-cqrs-lite/middleware/v4` consumer included.
+- 2026-11-04 → 2026-12-11 — both pin guards sat red on master for 37 days
+  (the fossilized-red class again; the red-master alarm is still open as
+  TODO T78).
+- 2026-12-11 — the guards and every doc that states the pin moved to
+  `go 1.27`, closing the ROADMAP "go-pin endgame" question in favor of the
+  re-pin. Holding 1.26 would have meant downgrading `go-error-family` to
+  v0.11.0 against the whole fleet.
+
+Nothing else rode along: v0.12.0's only root source change is a nil-receiver
+guard on `Unwrap` (plus its test), diffed against v0.11.0 on 2026-12-11.
+What the guards protect is unchanged in kind: the directive stays `go 1.27`
+(major.minor) and the dependency floor stays at or below it. A future move
+(Go 1.28) is a fresh owner decision that repeats this sweep: both guard
+constants, every doc that states the pin, the ROADMAP decided record, a
+CHANGELOG entry.
 
 ## Small verified facts (2026-10-27 docs-health pass)
 
