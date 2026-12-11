@@ -962,7 +962,7 @@ func TestFuzzCorpusMirrorsSeeds(t *testing.T) {
 
 // TestModuleGoDirectiveStaysPinned guards the module's Go directive against
 // silent re-pinning by external tooling. The repo deliberately declares the
-// relaxed `go 1.26` (never a patch pin) and every living doc states that
+// relaxed `go 1.27` (never a patch pin) and every living doc states that
 // version, so a writer bumping go.mod without those docs would otherwise drift
 // the two apart unnoticed.
 func TestModuleGoDirectiveStaysPinned(t *testing.T) {
@@ -978,7 +978,7 @@ func TestModuleGoDirectiveStaysPinned(t *testing.T) {
 		t.Fatal("go.mod has no `go` directive line")
 	}
 
-	const want = "1.26"
+	const want = "1.27"
 	if directive[1] != want {
 		t.Fatalf(
 			"go.mod declares `go %s`, want `go %s`: re-pin intentionally and update every doc that states it",

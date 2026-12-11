@@ -51,14 +51,14 @@ func TestTerminalSentinelsStayInterfaceTyped(t *testing.T) {
 }
 
 // TestErrorFamilyFloorStaysWithinGoPin guards the dependency side of the
-// go 1.26 pin: go-error-family must not declare a go directive above 1.26,
+// go 1.27 pin: go-error-family must not declare a go directive above 1.27,
 // because a dependency's floor forces this module's directive to rise and
-// breaks every doc that states go 1.26. If it fires, re-pin deliberately (or
+// breaks every doc that states go 1.27. If it fires, re-pin deliberately (or
 // bump the pin with the full doc sweep) instead of silencing the test.
 func TestErrorFamilyFloorStaysWithinGoPin(t *testing.T) {
 	t.Parallel()
 
-	const wantMinor = 26
+	const wantMinor = 27
 
 	const dep = "github.com/larsartmann/go-error-family"
 
@@ -86,9 +86,10 @@ func TestErrorFamilyFloorStaysWithinGoPin(t *testing.T) {
 
 	if major != 1 || minor > wantMinor {
 		t.Fatalf(
-			"go-error-family declares go %d.%d, want at most go 1.%d: its floor forces this module's directive to rise; re-pin deliberately and update every doc that states go 1.26",
+			"go-error-family declares go %d.%d, want at most go 1.%d: its floor forces this module's directive to rise; re-pin deliberately and update every doc that states go 1.%d",
 			major,
 			minor,
+			wantMinor,
 			wantMinor,
 		)
 	}

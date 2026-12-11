@@ -17,7 +17,7 @@ import (
 // test until the inputs are re-verified from the new action.yml, so an
 // upstream input rename cannot silently pass on the old allowlist. Each
 // entry was verified from that action's action.yml at the keyed SHA
-// on 2026-09-17 via:
+// (first 2026-09-17; all six re-verified 2026-12-11) via:
 //
 //	gh api "repos/<owner>/<repo>/contents/action.yml?ref=<sha>" --jq .content | base64 -d
 //
@@ -32,7 +32,7 @@ var actionInputAllowlist = map[string][]string{
 		"show-progress", "lfs", "submodules", "set-safe-directory",
 		"github-server-url", "allow-unsafe-pr-checkout",
 	},
-	"actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e": {
+	"actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5": {
 		"go-version", "go-version-file", "check-latest", "token", "cache",
 		"cache-dependency-path", "architecture", "go-download-base-url",
 	},
@@ -40,9 +40,9 @@ var actionInputAllowlist = map[string][]string{
 		"name", "path", "if-no-files-found", "retention-days", "compression-level",
 		"overwrite", "include-hidden-files", "archive",
 	},
-	"dprint/check@7dc032d8874778fc024f6f9b4a7e6d896782c330": {
+	"dprint/check@84bad67496489d795764b52b60d0667746b2961f": {
 		"dprint-version", "config-path", "args", "working-directory", "cache",
-		"annotations", "verify-attestation",
+		"cache-save", "annotations", "verify-attestation",
 	},
 	"golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f": {
 		"go-version-input", "check-latest", "cache", "cache-dependency-path",
