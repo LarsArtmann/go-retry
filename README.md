@@ -20,7 +20,7 @@ adapter, OTel spans, dead-letter entries) use
 
 ## Installation
 
-Requires **Go 1.26** or later.
+Requires **Go 1.27** or later.
 
 ```bash
 go get github.com/larsartmann/go-retry@latest

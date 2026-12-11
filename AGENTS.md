@@ -9,7 +9,7 @@ new context lands in `docs/engineering-notes.md` with a one-line pointer here.
 
 A single-package Go **library** (not an app): a dependency-light retry loop
 with exponential backoff and jitter. Module `github.com/larsartmann/go-retry`,
-package `retry`, Go 1.26. It is the **core** primitive — deliberately free of
+package `retry`, Go 1.27. It is the **core** primitive — deliberately free of
 CQRS message types and OpenTelemetry; the CQRS-wrapped variant (`MessageAdapter`,
 OTel spans, `StreamID` dead-letter entries) lives in
 `github.com/larsartmann/go-cqrs-lite/middleware/v4`. Do **not** add such
@@ -38,7 +38,7 @@ nix run nixpkgs#dprint -- check # markdown/JSON/YAML format gate (fmt to fix; CH
 `go test` is the only verification gate; the package is consumed as a library.
 Dev tools (actionlint, govulncheck) are pinned in the nested `tools/` module via
 Go `tool` directives (never suffix `@version`); the classic blank-import
-`tools.go` is dead — Go 1.26 rejects importing main packages, and consumers
+`tools.go` is dead — Go 1.26+ rejects importing main packages, and consumers
 download none of the tools module.
 
 ## Architecture & Data Flow
@@ -120,15 +120,15 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   surfaces unchanged; uncoded last errors keep the plain terminal. The rendered
   string repeats the terminal message — accepted cost of every layer staying a
   native `errorfamily.Error`.
-- **The go directive is pinned at `go 1.26`** (guarded by
-  `TestModuleGoDirectiveStaysPinned`; every doc states it); there is
-  deliberately **no `.buildflow.yml`** (owner decision 2026-10-27). BuildFlow's
-  `go-mod-update` bumps the directive to the installed minor and its rewriters
-  strip patch-form floors — both filed upstream (links in `ROADMAP.md`); until
-  then `buildflow update`/`--fix` may re-lose the pin: guards trip, restore per
-  `docs/engineering-notes.md`. `.go-structure-linter.yaml` suppresses its
-  `go-version` rule; `tools/go.mod` keeps its dep-forced `go 1.26.0` floor;
-  dep side: `TestErrorFamilyFloorStaysWithinGoPin` (v0.12.0 saga: notes).
+- **The go directive is pinned at `go 1.27`** (deliberate re-pin 2026-12-11 on the
+  owner's 2026-11-29 fleet sweep; guarded by `TestModuleGoDirectiveStaysPinned`;
+  every doc states it); there is deliberately **no `.buildflow.yml`** (owner
+  decision 2026-10-27). BuildFlow's `go-mod-update` bumps the directive to the
+  installed minor and its rewriters strip patch-form floors — both filed
+  upstream (links in `ROADMAP.md`); a 1.28 toolchain re-arms the bump: guards
+  trip, restore per `docs/engineering-notes.md`. `.go-structure-linter.yaml`
+  suppresses its `go-version` rule; `tools/go.mod` declares `go 1.27` too;
+  dep side: `TestErrorFamilyFloorStaysWithinGoPin` (v0.12.0 declares `go 1.27`).
 - **No `flake.nix` despite the global AGENTS.md convention.** Do not invent nix
   targets. Same stance for go-auto-upgrade's `lo.Map` suggestion: adding
   `samber/lo` breaks the dependency-light contract for one test loop — see
@@ -146,10 +146,10 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
 - **Remote-action `with:` keys are SHA-keyed allowlisted.** actionlint cannot
   see remote-action inputs; `TestRemoteActionInputsAreAllowlisted` fails any
   re-pin until inputs are re-verified from `action.yml` at the new SHA and
-  `actionInputAllowlist` is updated in the same change (last: upload-artifact
-  `v7.0.2`, 2026-10-08); the parser is fail-closed on unattributable YAML.
+  `actionInputAllowlist` is updated in the same change (last: setup-go `v7.1.0`
+  and dprint/check `v2.7`, 2026-12-11); the parser is fail-closed on unattributable YAML.
 - **`setup-go`'s version manifest lags `go.dev` by hours.** A fresh patch
-  release can resolve to the previous patch; fix with `GOTOOLCHAIN: go1.26.x`
+  release can resolve to the previous patch; fix with `GOTOOLCHAIN: go1.27.x`
   when it bites. With `go-version-file: go.mod` and the minor-only directive
   it cannot produce a wrong-toolchain build (narrative:
   `docs/engineering-notes.md`).

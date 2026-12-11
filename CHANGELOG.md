@@ -11,9 +11,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Nothing yet.
 
-### Changed- CI lint stack raised to v2.15.0 (action `version:` pin, was v2.13.2), with the errorfamily `wrapcheck` exemption added to `.golangci.yml` (`- go-error-family.` import-path sig — the fleet convention; v2.15's signature-based wrapcheck otherwise flags errorfamily constructors as unwrapped externals). Verified green locally with the v2.15.0 binary.### Changed
+### Changed
 
-- Nothing yet.
+- CI lint stack raised to v2.15.0 (action `version:` pin, was v2.13.2), with
+  the errorfamily `wrapcheck` exemption added to `.golangci.yml`
+  (`- go-error-family.` import-path sig — the fleet convention; v2.15's
+  signature-based wrapcheck otherwise flags errorfamily constructors as
+  unwrapped externals). Verified green locally with the v2.15.0 binary.
+- **Go pin re-pinned to `go 1.27`; `go-error-family` moves to v0.12.0.**
+  `go.mod` declares `go 1.27` (major.minor, never a patch) and requires
+  `go-error-family` v0.12.0, whose `go 1.27` floor forces the directive;
+  `tools/go.mod` declares `go 1.27` as well. **Building this module now needs
+  Go 1.27 or later.** This closes the ROADMAP "go-pin endgame" question in
+  favor of the deliberate re-pin: the owner's 2026-11-29 fleet sweep declared
+  `go 1.27` across the first-party modules (the `go-cqrs-lite/middleware/v4`
+  consumer included), so holding `go 1.26` would have meant downgrading
+  `go-error-family` against the whole fleet. Both pin guards had sat red on
+  master since the 2026-11-04 auto-committed bump; the guards and every doc
+  that states the pin moved in the same change. v0.12.0's only source change
+  is a nil-receiver guard on `Unwrap`. `go.mod`; guarded by
+  `TestModuleGoDirectiveStaysPinned` and `TestErrorFamilyFloorStaysWithinGoPin`.
+- **Remote-action input allowlist re-verified** for the re-pinned
+  `actions/setup-go` v7.1.0 (`d8cbb8045d7f`) and `dprint/check` v2.7
+  (`84bad6749648`, one new input: `cache-save`); the stale v7.0.0 and v2.5
+  entries are pruned. `workflows_test.go`
+  (`TestRemoteActionInputsAreAllowlisted`).
 
 ### Fixed
 

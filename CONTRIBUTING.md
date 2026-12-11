@@ -4,7 +4,7 @@ Thanks for your interest in contributing to `go-retry`!
 
 ## Prerequisites
 
-- **Go 1.26** or later (`go.mod` pins the toolchain version)
+- **Go 1.27** or later (`go.mod` pins the toolchain version)
 - **[golangci-lint](https://golangci-lint.run/)** v2.x (config is committed at
   [`.golangci.yml`](.golangci.yml))
 

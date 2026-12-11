@@ -173,13 +173,13 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   `retry_test.go` (`TestFuzzCorpusMirrorsSeeds`).
 - **Module go-directive is pinned (proven-failing)** —
   `TestModuleGoDirectiveStaysPinned` asserts `go.mod` still declares the
-  relaxed `go 1.26` that the living docs state, so external tooling cannot
+  relaxed `go 1.27` that the living docs state, so external tooling cannot
   re-pin it silently. `retry_test.go`
   (`TestModuleGoDirectiveStaysPinned`).
 - **Tooling dispositions are guarded (proven-failing)** —
   `dispositions_test.go` pins the deliberate dispositions: the terminal
   sentinels stay declared with the `error` interface type, the
-  go-error-family go floor stays within the `go 1.26` pin, and
+  go-error-family go floor stays within the `go 1.27` pin, and
   `lychee.toml` keeps the private-namespace exclude. (The former
   `.buildflow.yml` go-pin dispositions were removed with the file on
   2026-10-27 — owner decision, no repo-level BuildFlow config; the
