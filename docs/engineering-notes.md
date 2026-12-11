@@ -146,9 +146,9 @@ it up (native Go behavior — how `go-error-family` v0.12.0 re-pinned this
 module on 2026-10-15 and 2026-11-04), so a dependency floor above the pin is
 a decision, never a routine merge. go-error-family bumps additionally get one
 line in the `ROADMAP.md` bump trace when they merge. Note: BuildFlow's
-`go-mod-update` step still writes `go.mod` unreviewed (see the go-directive
-section), so a `buildflow update`/`--fix` run needs the same review as a
-Dependabot PR.
+`go-mod-update` step is no longer skipped here (the repo-level config went on
+2026-10-27; see the go-directive section), so a `buildflow update`/`--fix`
+run needs the same review as a Dependabot PR.
 
 ## setup-go's version manifest lags go.dev
 
@@ -264,8 +264,8 @@ guards demand. That re-pin happened on 2026-12-11 (next section).
 
 ## The 2026-11-04 errorfamily bump, kept: the 2026-12-11 re-pin to go 1.27
 
-The `go 1.26` pin lost the same fight a third time, and this time the loss
-was ratified instead of reverted:
+The `go 1.26` pin lost to a third daemon bump, and this time the loss was
+ratified instead of reverted:
 
 - 2026-11-04 — daemon auto-commit `047d55a` landed `go-error-family` v0.12.0
   and a `go 1.27.3` directive (v0.12.0 declares `go 1.27`; a dependency's
@@ -274,8 +274,8 @@ was ratified instead of reverted:
   (`a3ed997`) normalized the directive to `go 1.27`.
 - 2026-11-29 — the owner's fleet-wide sweep ("build: declare go 1.27 and move
   first-party dependencies to their go 1.27 tags", `6aa2551` here) set
-  `tools/go.mod` to `go 1.27`. Every first-party module now declares 1.27,
-  the `go-cqrs-lite/middleware/v4` consumer included.
+  `tools/go.mod` to `go 1.27`. The first-party stack (go-error-family,
+  go-cqrs-lite, httputil, go-appkit) sits on `go 1.27`.
 - 2026-11-04 → 2026-12-11 — both pin guards sat red on master for 37 days
   (the fossilized-red class again; the red-master alarm is still open as
   TODO T78).
