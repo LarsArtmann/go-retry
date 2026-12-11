@@ -418,10 +418,10 @@ status report.
   daemon fossilized two red states on 2026-10-08 (`bc2c99a`, `4ba7838` —
   `go 1.27` committed mid-flip-flop), and `0f61e18` (2026-10-15) bumped
   errorfamily to v0.12.0 and the go directive to 1.27 in one commit, leaving
-  master red for 12 days until the 2026-10-27 pin restore. A third run went
-  red for 37 days (2026-11-04 → 12-11, `047d55a`, the same bump) and ended
-  in the deliberate `go 1.27` re-pin rather than a restore. A pre-commit hook
-  running at least `TestModuleGoDirectiveStaysPinned` would prevent the
+  master red for 12 days until the 2026-10-27 pin restore. A third occurrence
+  went red for 37 days (2026-11-04 → 12-11, `047d55a`, the same bump) and
+  ended in the deliberate `go 1.27` re-pin rather than a restore. A pre-commit
+  hook running at least `TestModuleGoDirectiveStaysPinned` would prevent the
   directive class. Fleet tooling, not repo-local: it needs a
   BuildFlow/daemon-side change and a policy on failure behavior (block the
   commit vs commit-and-alert). Owner call (raised 2026-10-08 status report
@@ -455,11 +455,11 @@ now guards the directive, proven failing on drift before it landed._
 
 _Decided (2026-12-11): the **go-pin endgame** is the deliberate re-pin to
 `go 1.27`. The 2026-11-04 daemon bump (`047d55a`) landed go-error-family
-v0.12.0 (floor `go 1.27`) and a `go 1.27` directive a third time; the owner's
-2026-11-29 fleet-wide "declare go 1.27" sweep then reached this repo
-(`6aa2551`, `tools/go.mod`), and every first-party module, the
-`go-cqrs-lite/middleware/v4` consumer included, declares `go 1.27` with
-v0.12.0. Holding `go 1.26` would have meant downgrading go-error-family
+v0.12.0 (floor `go 1.27`) and a `go 1.27` directive in a third daemon bump;
+the owner's 2026-11-29 fleet-wide "declare go 1.27" sweep then reached this
+repo (`6aa2551`, `tools/go.mod`), and the first-party stack (go-error-family,
+httputil, go-appkit) sits on `go 1.27` with v0.12.0. Holding
+`go 1.26` would have meant downgrading go-error-family
 against the fleet, so the guards and every doc that states the pin moved to
 `go 1.27` (closes the question raised in the 2026-10-27 status reports). A
 Go 1.28 move is a fresh decision that repeats the sweep: both guard
