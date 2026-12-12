@@ -25,13 +25,15 @@ var citationDocs = []string{
 	"docs/engineering-notes.md",
 }
 
+const citationFile = "`([A-Za-z0-9_./-]+\\.(?:go|md|sh|toml|yml|yaml))`"
+
 var (
 	// citationParenRe matches the prescribed form, `file.go` (`Symbol`,
 	// `Other`); the parenthetical may wrap across lines and nest once.
-	citationParenRe = regexp.MustCompile("`([A-Za-z0-9_./-]+\\.(?:go|md|sh|toml|yml|yaml))`\\s*\\(([^()]*(?:\\([^()]*\\)[^()]*)*)\\)")
+	citationParenRe = regexp.MustCompile(citationFile + "\\s*\\(([^()]*(?:\\([^()]*\\)[^()]*)*)\\)")
 	// citationAdjacentRe matches the glossary's shorter form: `file.go`
 	// directly followed by one backticked identifier.
-	citationAdjacentRe = regexp.MustCompile("`([A-Za-z0-9_./-]+\\.(?:go|sh|toml|yml|yaml))`\\s+`([A-Za-z_][A-Za-z0-9_]*)`")
+	citationAdjacentRe = regexp.MustCompile(citationFile + "\\s+`([A-Za-z_][A-Za-z0-9_]*)`")
 	// citationLinkRe matches the README's form: a backticked symbol that
 	// links to its file, [`Symbol`](file.go).
 	citationLinkRe = regexp.MustCompile("\\[`([A-Za-z_][A-Za-z0-9_]*)`\\]\\(([A-Za-z0-9_./-]+\\.go)\\)")
@@ -58,38 +60,50 @@ func TestFileCitationsResolve(t *testing.T) {
 			t.Fatalf("read %s: %v", doc, err)
 		}
 
-		text := string(data)
+		checked, problems := scanCitations(declared, string(data))
+		total += checked
 
-		for _, group := range citationParenRe.FindAllStringSubmatch(text, -1) {
-			for _, symbol := range citationSymbols(group[2]) {
-				total++
-
-				if problem := checkCitation(declared, group[1], symbol); problem != "" {
-					t.Errorf("%s: %s (citation `%s` (`%s`))", doc, problem, group[1], symbol)
-				}
-			}
-		}
-
-		for _, group := range citationAdjacentRe.FindAllStringSubmatch(text, -1) {
-			total++
-
-			if problem := checkCitation(declared, group[1], group[2]); problem != "" {
-				t.Errorf("%s: %s (citation `%s` `%s`)", doc, problem, group[1], group[2])
-			}
-		}
-
-		for _, group := range citationLinkRe.FindAllStringSubmatch(text, -1) {
-			total++
-
-			if problem := checkCitation(declared, group[2], group[1]); problem != "" {
-				t.Errorf("%s: %s (citation [`%s`](%s))", doc, problem, group[1], group[2])
-			}
+		for _, problem := range problems {
+			t.Errorf("%s: %s", doc, problem)
 		}
 	}
 
 	if total == 0 {
 		t.Fatal("no file citation found in any living doc — the citation forms changed; re-anchor the patterns")
 	}
+}
+
+// scanCitations checks every citation form in one document and returns the
+// number of citations checked plus one line per stale citation.
+func scanCitations(declared map[string]map[string]bool, text string) (int, []string) {
+	var (
+		checked  int
+		problems []string
+	)
+
+	record := func(file, symbol, form string) {
+		checked++
+
+		if problem := checkCitation(declared, file, symbol); problem != "" {
+			problems = append(problems, problem+" (citation "+form+")")
+		}
+	}
+
+	for _, group := range citationParenRe.FindAllStringSubmatch(text, -1) {
+		for _, symbol := range citationSymbols(group[2]) {
+			record(group[1], symbol, "`"+group[1]+"` (`"+symbol+"`)")
+		}
+	}
+
+	for _, group := range citationAdjacentRe.FindAllStringSubmatch(text, -1) {
+		record(group[1], group[2], "`"+group[1]+"` `"+group[2]+"`")
+	}
+
+	for _, group := range citationLinkRe.FindAllStringSubmatch(text, -1) {
+		record(group[2], group[1], "[`"+group[1]+"`]("+group[2]+")")
+	}
+
+	return checked, problems
 }
 
 // citationSymbols extracts the identifier-like backticked tokens of a
@@ -148,18 +162,18 @@ func declaredNames(data []byte) map[string]bool {
 	names := map[string]bool{}
 
 	ast.Inspect(file, func(node ast.Node) bool {
-		switch d := node.(type) {
+		switch decl := node.(type) {
 		case *ast.FuncDecl:
-			names[d.Name.Name] = true
+			names[decl.Name.Name] = true
 		case *ast.TypeSpec:
-			names[d.Name.Name] = true
+			names[decl.Name.Name] = true
 		case *ast.ValueSpec:
-			for _, id := range d.Names {
-				names[id.Name] = true
+			for _, name := range decl.Names {
+				names[name.Name] = true
 			}
 		case *ast.Field:
-			for _, id := range d.Names {
-				names[id.Name] = true
+			for _, name := range decl.Names {
+				names[name.Name] = true
 			}
 		}
 

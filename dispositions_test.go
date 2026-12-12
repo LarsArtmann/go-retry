@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -221,4 +222,56 @@ func TestLycheeExcludesPrivateNamespace(t *testing.T) {
 			pattern,
 		)
 	}
+}
+
+// TestStructureLinterKeepsFlatPreset guards the layout disposition: the
+// `flat` preset is what lets this single-package library live at the repo
+// root without `internal/` or `pkg/`. Without the entry (or without the
+// file) the structure linter flags the root package layout, and a reader who
+// "fixes" those findings moves the package out of its import path.
+func TestStructureLinterKeepsFlatPreset(t *testing.T) {
+	t.Parallel()
+
+	data, err := os.ReadFile(".go-structure-linter.yaml")
+	if err != nil {
+		t.Fatalf("read .go-structure-linter.yaml: %v", err)
+	}
+
+	presets, found := linterPresets(string(data))
+	if !found {
+		t.Fatal(".go-structure-linter.yaml has no `presets:` list — the flat-layout disposition is gone; restore `presets:` with `- flat`")
+	}
+
+	if !slices.Contains(presets, "flat") {
+		t.Fatalf(
+			".go-structure-linter.yaml presets are %v, want `flat` among them: without it the structure linter flags the root package layout (root-package-files, internal-directory)",
+			presets,
+		)
+	}
+}
+
+// linterPresets returns the entries of the `presets:` list of the linter
+// config and whether that list exists.
+func linterPresets(config string) ([]string, bool) {
+	var (
+		presets []string
+		inList  = false
+		seen    = false
+	)
+
+	for line := range strings.SplitSeq(config, "\n") {
+		trimmed := strings.TrimSpace(line)
+
+		switch {
+		case trimmed == "presets:":
+			inList = true
+			seen = true
+		case inList && strings.HasPrefix(trimmed, "- "):
+			presets = append(presets, strings.TrimSpace(strings.TrimPrefix(trimmed, "- ")))
+		case inList && trimmed != "" && !strings.HasPrefix(trimmed, "#"):
+			inList = false
+		}
+	}
+
+	return presets, seen
 }
