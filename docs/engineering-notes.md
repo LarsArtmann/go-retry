@@ -348,9 +348,71 @@ CHANGELOG entry.
   deletion that day was the owner's own order (briefly restored from HEAD by
   a parallel session before the decision landed), and the removal then landed
   for good together with `TestBuildflowDispositionsStayCommitted` and
-  `TestArtDuplAcceptDirectivesStayHonored`. art-dupl honors the
-  `//art-dupl:accept` directives standalone (verified by the removing
-  session); the pin-blind `go-mod-update` go-line bump is filed upstream
-  (LarsArtmann/BuildFlow#77) — until it lands, `buildflow update`/`--fix` may
-  re-lose the go pin: the pin guards trip, and the restore ritual in "The
-  go-directive pin and the BuildFlow fight" applies.
+  `TestArtDuplAcceptDirectivesStayHonored`. The pin-blind `go-mod-update`
+  go-line bump is filed upstream (LarsArtmann/BuildFlow#77) — until it
+  lands, `buildflow update`/`--fix` may re-lose the go pin: the pin guards
+  trip, and the restore ritual in "The go-directive pin and the BuildFlow
+  fight" applies. The accept directives the second guard covered are gone
+  too — see "The art-dupl accept directives guarded nothing" below.
+
+## The art-dupl accept directives guarded nothing (removed 2026-12-12)
+
+From 2026-10-27 the four context-ending tests carried three
+`// art-dupl:accept <hash>` directives, documented as reviewed clones whose
+hash drift would bring the findings back. Measured 2026-12-12 on a scratch
+copy of `4948586`, the last tree that had the directives:
+
+- **BuildFlow's step never read them.** `buildflow -s art-dupl` reported all
+  three clone groups there — six warnings, two instances each — with the
+  directives in place.
+- **The standalone tool hides the clones, not the directives.** `art-dupl
+  --plumbing -q` (version `dev`) printed nothing, and `--show-suppressed`
+  listed the same six ranges with the directives, without them, and with
+  `--no-accept-directives`: the actionability and test-threshold filters
+  decide, the markers do not.
+- **A stale directive is indistinguishable from a valid one.** With one hash
+  byte flipped (`7d45cdfa9d182cdX`) both tools produced byte-identical
+  output to the intact tree; there is no dead-directive report.
+
+A marker that changes no output is not a guard, so the clones and the markers
+went together: the tests now open through `helpers_test.go`
+(`contextEndingScenario`), whose `run` builds the ending context and runs the
+always-failing retry. BuildFlow's step and the standalone `--show-suppressed`
+scan have both been empty since. The warnings-do-not-gate stance is unchanged
+(no repo-level BuildFlow config, owner decision 2026-10-27); what changed is
+the baseline, which is now zero art-dupl warnings, so the next one is a real
+review item. Rule: remove a clone with a fixture or a table-driven test, or
+accept the warning in writing — never with an accept directive.
+
+## Moving declarations between files: keep every step checkable
+
+The 350-line cap of the file-size check split `retry.go` and the 2571-line
+`retry_test.go` on 2026-12-12. A move pasted by hand can drop a doc comment,
+a blank line or a stray helper, and the auto-commit daemon would fossilize
+the gap within minutes, so each step below proves itself before the next one
+starts. Repeat in this order:
+
+1. **Move whole declarations with a program.** Cut at declaration
+   boundaries — doc comment through closing brace — and write the source and
+   the target from the same read; a moved declaration must arrive
+   byte-identical.
+2. **Prove conservation before compiling.** The declarations of the outputs,
+   taken together, must equal the input's (name, kind, byte length); a
+   dropped or duplicated helper fails this check, not a review.
+3. **Set the imports mechanically.** `goimports -w` on every touched file,
+   then `go vet ./...`: a library file moves between two packages of one
+   import path, so both the package and its external test package must
+   compile.
+4. **Rename load-bearing names back-to-back.** The examples were first
+   written to `example_test.go` and renamed to `examples_test.go` in the same
+   change, because the structure linter's `examples-directory` rule flags
+   exactly that singular name (the plural is not matched). Two commits
+   would have left a red one in between.
+5. **Sweep the citations in the same change.** About fifty `file` (`Symbol`)
+   citations in the living docs named the old files: the CHANGELOG was
+   repointed by a scratch program (29 rules), the rest by hand.
+   `citations_test.go` (`TestFileCitationsResolve`) now fails on the next
+   stale one.
+6. **Re-run the gates that see file shapes.** The file-size check, `buildflow
+   -s art-dupl` (a split can expose clones a long file hid), `buildflow
+   -s go-structure-linter`, and the doc battery.
