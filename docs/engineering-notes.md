@@ -400,9 +400,8 @@ starts. Repeat in this order:
    taken together, must equal the input's (name, kind, byte length); a
    dropped or duplicated helper fails this check, not a review.
 3. **Set the imports mechanically.** `goimports -w` on every touched file,
-   then `go vet ./...`: a library file moves between two packages of one
-   import path, so both the package and its external test package must
-   compile.
+   then `go vet ./...`: the split touched both the package and its external
+   test package, and both must compile.
 4. **Rename load-bearing names back-to-back.** The examples were first
    written to `example_test.go` and renamed to `examples_test.go` in the same
    change, because the structure linter's `examples-directory` rule flags
@@ -413,6 +412,6 @@ starts. Repeat in this order:
    repointed by a scratch program (29 rules), the rest by hand.
    `citations_test.go` (`TestFileCitationsResolve`) now fails on the next
    stale one.
-6. **Re-run the gates that see file shapes.** The file-size check, `buildflow
-   -s art-dupl` (a split can expose clones a long file hid), `buildflow
-   -s go-structure-linter`, and the doc battery.
+6. **Re-run the gates that see file shapes.** The file-size check, the
+   BuildFlow `art-dupl` step (a split can expose clones a long file hid), the
+   BuildFlow `go-structure-linter` step, and the doc battery.
