@@ -30,15 +30,21 @@ change. Never "fix" a red `TestModuleGoDirectiveStaysPinned` by updating the
 constant alone — a real re-pin means updating every doc that states the pin
 in the same change.
 
-`go-mod-update` is not the only writer: the `go-structure-linter` tool's
-`go-version` repair rule also bumps the directive ("go.mod specifies Go 1.26,
-but Go 1.27 is available", error-severity, so it trips the findings gate too).
-Caught on 2026-10-08 by watching go.mod during a full `--fix` run and
-correlating the flip timestamp with the pipeline's step log — every BuildFlow
-gomod step was exonerated individually first, so the writer was hiding in a
-tool whose name suggests structure-only checks. `.go-structure-linter.yaml`
-suppresses the rule for `go.mod` with the pin rationale. When a file flips
-between runs, bisect steps AND check repair-only rules in non-obvious tools.
+`go-mod-update` was not the only writer: the `go-structure-linter` tool's
+`go-version` repair rule also bumped the directive ("go.mod specifies Go
+1.26, but Go 1.27 is available", error-severity, so it tripped the findings
+gate too). Caught on 2026-10-08 by watching go.mod during a full `--fix` run
+and correlating the flip timestamp with the pipeline's step log — every
+BuildFlow gomod step was exonerated individually first, so the writer was
+hiding in a tool whose name suggests structure-only checks. The repo carried
+a `.go-structure-linter.yaml` suppression for `go.mod` until 2026-12-12:
+upstream made the rule detect-only ("the pin is repo policy", no auto-fix),
+and the deployed binary (`76ca1085`) was verified silent at an equal minor
+by running it with the suppression removed (no `go-version` finding), so the
+suppression was deleted (T84). A newer toolchain now surfaces there as a
+warning, which is the signal to re-check the pin deliberately. When a file
+flips between runs, bisect steps AND check repair-only rules in non-obvious
+tools.
 
 The `tools/` nested module declares `go 1.27` as well (since the 2026-11-29
 fleet sweep, commit `6aa2551`; before that a dep-forced, patch-form `go
@@ -67,10 +73,10 @@ first.
 
 `go-auto-upgrade` (stdlib2lo migrator) suggests replacing a manual
 transform-and-append loop in `fuzzCorpusValues` (`fuzz_test.go`) with
-`lo.Map`. The suggestion is
-sound Go advice in general but wrong here: this library's design contract is
-dependency-lightness, `go-error-family` is the sole external dependency, and
-adopting `samber/lo` for one three-line test loop would land a new require
+`lo.Map`. The suggestion is sound Go advice in general but wrong here: this
+library's design contract is dependency-lightness, `go-error-family` is the
+sole external dependency, and adopting `samber/lo` for one three-line test
+loop would land a new require
 line in the module every consumer resolves. The finding is warning-severity
 and does not trip the findings gate. If it ever becomes an error, revisit the
 disposition (skip the step or adopt lo deliberately), do not suppress blindly.
@@ -82,7 +88,17 @@ single-package library whose package lives at the repo root by design;
 `internal/` would make it unimportable by consumers entirely, and `pkg/`
 would churn the import path for zero benefit. The `root-package-files` and
 `internal-directory` findings this disables are false positives for this
-layout. Do not "fix" them by moving files, and do not delete the config file.
+layout. Do not "fix" them by moving files, and do not delete the config file;
+`TestStructureLinterKeepsFlatPreset` (`dispositions_test.go`) fails when the
+preset goes missing.
+
+The linter's `examples-directory` rule flags a file named exactly
+`example_test.go` and recommends an `examples/` directory. That is wrong for
+godoc examples: `Example` functions render on `pkg.go.dev` only from the
+package's own test files, so an `examples/` package would remove them from
+the documentation. The examples therefore live in `examples_test.go`, a name
+the rule does not match (both names probed against the deployed binary on a
+scratch copy on 2026-12-12). Do not rename the file back to the singular.
 
 ## lychee: private-repo links are excluded, not authenticated
 
