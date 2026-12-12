@@ -282,8 +282,9 @@ v1.0:
 - **Jitter-path benchmark.** Whether `nextDelay`/`computeDelay` deserve a
   fast-path benchmark (the jitter adds one `rand.Int64N` and one compare per
   retry). **Resolved (2026-10-08, harvest verification): already covered.**
-  `BenchmarkComputeDelay` exists (`backoff_test.go`), documents ~20–35 ns/op
-  with 0 allocations, and an archived 2026-08-03 item ("heap allocations in
+  `BenchmarkComputeDelay` exists (`backoff_test.go`), documents 28–36 ns/op
+  with 0 allocations (re-measured 2026-12-12 on go1.27.4), and an archived
+  2026-08-03 item ("heap allocations in
   the hot path") was closed by exactly that benchmark. The remaining ask —
   benchmarking the internal `nextDelay` separately from the exported
   `ComputeDelay` — is declined: same arithmetic, no separately observable
@@ -469,7 +470,12 @@ _Decided (2026-10-27, owner): the repo carries **no `.buildflow.yml`** — it
 should need none. The file and its guard tests were removed; the go-line
 bump that made the skip necessary is filed upstream
 (<https://github.com/LarsArtmann/BuildFlow/issues/77>). art-dupl's accept
-directives suppress standalone (verified: findings suppressed, gate green);
+directives suppress standalone (verified: findings suppressed, gate green;
+corrected 2026-12-12: the standalone tool hides those clones through its own
+filters, with or without a directive, BuildFlow's step reported them as six
+warnings all along, and both the clones and the directives are gone — see
+`docs/engineering-notes.md`, "The art-dupl accept directives guarded
+nothing");
 the patch-floor concern is covered by go-mod-normalize's dependency-floor
 gate (`HeldBackByDepFloor`) plus go-version-auto-configure's detect-only
 warning. Until BuildFlow#77 lands, `buildflow update`/`--fix` may re-lose

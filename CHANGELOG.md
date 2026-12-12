@@ -96,6 +96,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   because the structure linter flags a file named exactly `example_test.go`,
   while godoc examples must stay in the package's own test files.
   `backoff.go`, `fuzz_test.go` (`fuzzSeedsFromSource`).
+- **No clone needs an acceptance marker.** The four context-ending tests
+  (cancel and deadline, each as a classification and an `OnExhausted` test)
+  now open through one fixture, `contextEndingScenario` in `helpers_test.go`,
+  instead of hand-copied setups, and the three `// art-dupl:accept` directives
+  went with the copies. The directives never gated anything: BuildFlow's
+  art-dupl step reported the three clone groups as six warnings with them in
+  place, a stale hash changed no output, and the standalone tool hides those
+  clones with or without them. Both scans are empty now. `helpers_test.go`
+  (`contextEndingScenario`).
 
 ### Fixed
 
