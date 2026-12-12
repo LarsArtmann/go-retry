@@ -82,6 +82,8 @@ var (
 // test is the only gate for that failure class; the SHA-keyed allowlist
 // additionally fails any re-pin until the inputs are re-verified, and reports
 // every offending `uses:` line in one run instead of stopping at the first.
+// Stale-entry findings wait until every pin is known: a re-pin leaves the old
+// allowlist key unseen, which is a re-key, not a prune.
 func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 	t.Parallel()
 
@@ -91,6 +93,7 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 	}
 
 	seen := map[string]bool{}
+	unknownPin := false
 
 	for _, step := range uses {
 		pin := step.action + "@" + step.ref
@@ -112,6 +115,7 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 				step.line,
 				pin,
 			)
+			unknownPin = true
 
 			continue
 		}
@@ -130,6 +134,10 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 				)
 			}
 		}
+	}
+
+	if unknownPin {
+		return
 	}
 
 	for _, pin := range slices.Sorted(maps.Keys(actionInputAllowlist)) {
