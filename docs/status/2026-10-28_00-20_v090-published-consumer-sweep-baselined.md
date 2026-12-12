@@ -204,24 +204,24 @@ The honest fuckups, all recovered:
 | ~~10~~ | ~~Decide `TestBuildflowConfigStaysAbsent` guard (22:08 row 10; decision already recorded in ROADMAP)~~ **NOT-DO — the owner decision of 2026-10-27 removed the file and its disposition guards together, so a stays-absent guard would be another disposition guard.** | ~~S~~ | ~~Medium~~ |
 | 11 | T85 remainder: file the BuildFlow dry-mode `.golangci.yml`-write issue with a clean repro (verify-before-filing first) **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row** | M    | High — unexplained dry-run writes erode trust        |
 | ~~12~~ | ~~Watch BuildFlow#77; on fix: verify at source, strip interim-exposure notes from the docs~~ done — BuildFlow#77 closed as completed 2026-11-04; fix verified and the interim notes removed on 2026-12-12 | ~~S~~ | ~~High — closes the go-pin interim exposure~~ |
-| 13 | T78: CI red-master alarm (required checks / watchdog) — 12-day red master proven real                                             | M    | High                                                 |
-| 14 | Owner: go-pin endgame (hold `go 1.26` vs deliberate 1.27 re-pin sweep) — standing g-1                                             | S    | Critical for posture, gates #20-class work           |
-| 15 | Owner: SECURITY.md SLA numbers — keep/adjust/drop — standing g-2                                                                  | S    | Critical (public doc, agent-invented numbers)        |
-| 16 | T81: `check-compare-links.sh` as a CI lint-job step (fail the push, not the release)                                              | S    | Medium                                               |
-| 17 | T79: table-driven self-tests for the docs-gate scanner edges                                                                      | M    | Medium                                               |
-| 18 | T80: extend marker gating to `docs/planning/archived/*.md`                                                                        | S    | Medium                                               |
-| 19 | T54: guard that living docs' stated Go version matches go.mod                                                                     | S    | Medium                                               |
-| 20 | T83: re-run `BenchmarkComputeDelay`, refresh FEATURES numbers                                                                     | S    | Medium                                               |
-| 21 | T92: dead-directive experiment (flip one accept-hash byte, watch art-dupl)                                                        | S    | Medium                                               |
-| 22 | T94: decide warnings-gating stance for clone-hash drift                                                                           | S    | Medium                                               |
-| 23 | T42: Dependabot watchlist — execute the /tools bump flow end-to-end on the next actions PR                                        | S    | Low                                                  |
-| 24 | T51: safe probe fixtures for guard drills (gitignored scratch dir)                                                                | S    | Low                                                  |
-| 25 | T52: index/backlog conventions for planning files                                                                                 | S    | Low                                                  |
-| 26 | T53: sweep archived plans for dangling `done at` hashes                                                                           | S    | Low                                                  |
-| 27 | ROADMAP: jitter strategies Full/Equal/Decorrelated (library feature work)                                                         | L    | Medium — the declared follow-ups                     |
-| 28 | go-cqrs-lite cleanup: remove the stale flightrecorder replace comment in middleware/go.mod (their repo)                           | S    | Low                                                  |
-| 29 | Watch consumer Dependabots for go-retry v0.9.0 PRs (fleet propagation signal)                                                     | S    | Low                                                  |
-| 30 | Consider LSP-vs-CLI truth rule in AGENTS.md (e.5)                                                                                 | S    | Low                                                  |
+| 13 | T78: CI red-master alarm (required checks / watchdog) — 12-day red master proven real **→ routed to TODO_LIST, the "CI red-master alarm: required checks, a merge queue, or a watchdog workflow that pings on non-green master" row** | M    | High                                                 |
+| ~~14~~ | ~~Owner: go-pin endgame (hold `go 1.26` vs deliberate 1.27 re-pin sweep) — standing g-1~~ done — decided 2026-12-11, re-pin to `go 1.27` (ROADMAP decided record) | ~~S~~ | ~~Critical for posture, gates #20-class work~~ |
+| 15 | Owner: SECURITY.md SLA numbers — keep/adjust/drop — standing g-2 **→ routed to ROADMAP Open questions, the "SECURITY.md response-time numbers" question** | S    | Critical (public doc, agent-invented numbers)        |
+| ~~16~~ | ~~T81: `check-compare-links.sh` as a CI lint-job step (fail the push, not the release)~~ done — `scripts/check-compare-links.sh` runs in the CI lint job (`f03837a`) | ~~S~~ | ~~Medium~~ |
+| 17 | T79: table-driven self-tests for the docs-gate scanner edges **→ routed to TODO_LIST, the "Table-driven self-tests for the docs-gate scanner edges" row** | M    | Medium                                               |
+| 18 | T80: extend marker gating to `docs/planning/archived/*.md` **→ routed to TODO_LIST, the "Extend marker gating to `docs/planning/archived/*.md`" row** | S    | Medium                                               |
+| ~~19~~ | ~~T54: guard that living docs' stated Go version matches go.mod~~ done at `70ae0ef` | ~~S~~ | ~~Medium~~ |
+| ~~20~~ | ~~T83: re-run `BenchmarkComputeDelay`, refresh FEATURES numbers~~ done — FEATURES states 28–36 ns/op, re-measured 2026-12-12 | ~~S~~ | ~~Medium~~ |
+| ~~21~~ | ~~T92: dead-directive experiment (flip one accept-hash byte, watch art-dupl)~~ done — recorded in `docs/engineering-notes.md`, section "The art-dupl accept directives guarded nothing" (2026-12-12) | ~~S~~ | ~~Medium~~ |
+| ~~22~~ | ~~T94: decide warnings-gating stance for clone-hash drift~~ done — the directives and the clones are gone; both art-dupl scans report nothing (2026-12-12) | ~~S~~ | ~~Medium~~ |
+| 23 | T42: Dependabot watchlist — execute the /tools bump flow end-to-end on the next actions PR **→ routed to TODO_LIST, the "Dependabot watchlist: observe the post-merge auto-rebase when the next actions-group PR opens" row** | S    | Low                                                  |
+| ~~24~~ | ~~T51: safe probe fixtures for guard drills (gitignored scratch dir)~~ done — the scratch-copy drill procedure is documented in CONTRIBUTING (2026-12-12); no fixture is needed | ~~S~~ | ~~Low~~ |
+| 25 | T52: index/backlog conventions for planning files **→ routed to TODO_LIST, the "Index/backlog conventions: a State convention for planning-file rows" row** | S    | Low                                                  |
+| 26 | T53: sweep archived plans for dangling `done at` hashes **→ routed to TODO_LIST, the "hashes that point at unreachable pre-amend objects" row** | S    | Low                                                  |
+| ~~27~~ | ~~ROADMAP: jitter strategies Full/Equal/Decorrelated (library feature work)~~ done — tracked in the ROADMAP v1.0 section (`Full`/`Equal`/`Decorrelated` follow-ups, revisit when a consumer asks) | ~~L~~ | ~~Medium — the declared follow-ups~~ |
+| 28 | go-cqrs-lite cleanup: remove the stale flightrecorder replace comment in middleware/go.mod (their repo) **→ routed to TODO_LIST, the "Remove the stale trailing comment" row** | S    | Low                                                  |
+| ~~29~~ | ~~Watch consumer Dependabots for go-retry v0.9.0 PRs (fleet propagation signal)~~ done — moot on 2026-12-12: every direct consumer pins v0.9.0; the next signal is the v0.10.0 sweep (TODO_LIST T99) | ~~S~~ | ~~Low~~ |
+| ~~30~~ | ~~Consider LSP-vs-CLI truth rule in AGENTS.md (e.5)~~ done — not adopted in AGENTS.md; the lint policy of CONTRIBUTING states that the CLI run is the truth (2026-12-12) | ~~S~~ | ~~Low~~ |
 
 ## g) Questions I can NOT figure out myself
 
