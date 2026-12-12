@@ -95,12 +95,12 @@ along the way.
    ~~close T77. Blocker: none — the owner's report-and-wait order interrupted~~
    ~~mid-protocol. Effort: M (suites are the long pole; baseline took seconds,~~
    ~~integration may not).~~
-2. **pkg.go.dev documentation page — triggered, not confirmed.** Both
-   `pkg.go.dev/fetch/...@v0.9.0` and the version page returned 404 at
-   ~23:50 CET (indexing lag is normal; the proxy had indexed within ~2 min of
-   the tag push). Remaining: one bounded re-check that the page renders.
-   Not blocking: proxy + clean-dir `go get` + consumer build already prove
-   the publish. Effort: S.
+2. ~~**pkg.go.dev documentation page — triggered, not confirmed.** Both~~ done — the pkg.go.dev page for v0.9.0 lists all ten examples (read 2026-12-12)
+   ~~`pkg.go.dev/fetch/...@v0.9.0` and the version page returned 404 at~~
+   ~~≈23:50 CET (indexing lag is normal; the proxy had indexed within ≈2 min of~~
+   ~~the tag push). Remaining: one bounded re-check that the page renders.~~
+   ~~Not blocking: proxy + clean-dir `go get` + consumer build already prove~~
+   ~~the publish. Effort: S.~~
 
 ## c) NOT STARTED
 
