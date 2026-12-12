@@ -84,7 +84,7 @@ HTML dashboard — override honored, not propagated).
 
 1. ~~**TODO_LIST harvested but not executed** — T9–T15 are written with
    evidence; none is implemented yet.~~ → done (executed the same day; see
-   `archived/2026-09-13_12-57_t9-t15-execution-status.md` + `CHANGELOG.md`),
+   `docs/status/archived/2026-09-13_12-57_t9-t15-execution-status.md` + `CHANGELOG.md`),
 2. **ROADMAP v1.0 bar updated but the API audit itself not performed** — the
    symbol list is now complete (`Do`, `DoWithValue`, `ResultFunc`, …); walking
    each symbol is still open. → Still open by design, tracked in
@@ -146,7 +146,7 @@ HTML dashboard — override honored, not propagated).
    in `ROADMAP.md` (v1.0 section + raw ideas).
 9. ~~**TODO T9–T15 execution** (identity assert, `contextEnded` dedup, checkout
    bump, scheduled fuzz, corpus, release-notes home, govulncheck).~~ → done
-   (same day; see `archived/2026-09-13_12-57_t9-t15-execution-status.md`).
+   (same day; see `docs/status/archived/2026-09-13_12-57_t9-t15-execution-status.md`).
 
 ---
 
@@ -279,7 +279,7 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
     Fixed-before-Added sin must not recur).~~ → done (standing order held in
     `[0.5.0]` and `[Unreleased]`).
 20. ~~Re-check pkg.go.dev rendering after the next tag (lag window).~~ →
-    folded into `TODO_LIST.md` (T21).
+    folded into `TODO_LIST.md` (T21). done — the pkg.go.dev render check is a recorded post-push ritual step (CONTRIBUTING Release notes)
 
 **P3 — documentation durability:**
 
@@ -308,40 +308,40 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
 **P4 — v1.0 track (ROADMAP-owned):**
 
 27. ~~Public API surface audit (all 12 symbols).~~ → tracked (`ROADMAP.md`
-    v1.0 section).
+    v1.0 section). **→ routed to ROADMAP**
 28. ~~`AttemptFunc(ctx, attempt)` signature decision (pass previous error?).~~ →
-    tracked (`ROADMAP.md` v1.0 section).
+    tracked (`ROADMAP.md` v1.0 section). **→ routed to ROADMAP**
 29. ~~Options-pattern migration design (`WithOnRetry`, `WithJitter`, …).~~ →
-    tracked (`ROADMAP.md` raw ideas).
+    tracked (`ROADMAP.md` raw ideas). **→ routed to ROADMAP**
 30. ~~Version-compatibility matrix with `go-error-family`.~~ → tracked
-    (`ROADMAP.md` raw ideas).
+    (`ROADMAP.md` raw ideas). **→ routed to ROADMAP**
 31. ~~Deterministic-RNG option decision (FEATURES WORTH_CONSIDERING).~~ →
     tracked (`FEATURES.md` WORTH_CONSIDERING).
 32. ~~Deadline-aware attempt-budgeting decision (FEATURES WORTH_CONSIDERING).~~
     → tracked (`FEATURES.md` WORTH_CONSIDERING).
 33. ~~Docs website (Astro/Starlight/Firebase) — post-API-freeze only.~~ →
-    tracked (`ROADMAP.md` raw ideas).
+    tracked (`ROADMAP.md` raw ideas). **→ routed to ROADMAP**
 34. ~~v1.0 readiness checklist + freeze.~~ → tracked (`ROADMAP.md` v1.0
-    section).
+    section). **→ routed to ROADMAP**
 
 **P5 — wise-go (other repo, the actual payoff):**
 
 35. ~~Failsafe→go-retry adoption spike (M10 link).~~ → out of scope here
-    (wise-go repo).
-36. ~~wise-go v1.0.0 tag (owner-gated).~~ → out of scope here (wise-go repo).
+    (wise-go repo). **NOT-DO — out of scope here.**
+36. ~~wise-go v1.0.0 tag (owner-gated).~~ → out of scope here (wise-go repo). **NOT-DO — out of scope here.**
 37. ~~wise-go sandbox integration tests (API-key-gated).~~ → out of scope here
-    (wise-go repo).
+    (wise-go repo). **NOT-DO — out of scope here.**
 38. ~~wise-go CI re-enable (nix/GOEXPERIMENT).~~ → out of scope here (wise-go
-    repo).
+    repo). **NOT-DO — out of scope here.**
 
 **P6 — owner/environment:**
 
 39. ~~Confirm 0.x release policy (ROADMAP Open question → g.1 below).~~ →
-    still open, owner-gated (`ROADMAP.md` → Open questions).
+    still open, owner-gated (`ROADMAP.md` → Open questions). **→ routed to ROADMAP**
 40. ~~Confirm archive retention policy (keep forever vs prune — g.2 below).~~ →
     default decided: keep forever (files are small and fully annotated);
     index at `docs/status/README.md`. Owner may still override.
-41. ~~/mnt/buildcache`verified alive; drop any remaining`/tmp` cache
+41. ~~/mnt/buildcache` verified alive; drop any remaining `/tmp` cache
     workarounds in shells.~~ → done (verified in this session itself).
 42. ~~Confirm annotation-variant policy for future passes (g.3 below).~~ →
     decided 2026-09-13: explicit hand-written variants (`done at`, `routed
@@ -370,7 +370,7 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
    all published as full releases following your demonstrated preference. I
    recorded the question in ROADMAP → Open questions. Confirm "full releases
    for 0.x going forward" and I'll close the question for good.~~ → still
-   open, owner-gated (`ROADMAP.md` → Open questions).
+   open, owner-gated (`ROADMAP.md` → Open questions). **→ routed to ROADMAP**
 2. ~~**Archive retention:** should `docs/status/archived/` + the planning
    archive be kept forever (they're small, fully annotated), or pruned after
    N releases? And do you want the one-line AGENTS.md pointer + tiny index

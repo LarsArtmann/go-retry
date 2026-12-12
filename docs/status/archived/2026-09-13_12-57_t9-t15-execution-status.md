@@ -173,10 +173,10 @@ _content_, only of _reference_.
 2. ~~`[VERIFY]` Confirm `golang/govulncheck-action` respects `go-version-file`
    together with its `check-latest: true` default on the runner.~~ → Folded
    into `TODO_LIST.md` (T16); the step itself already passed on the runner
-   (run 34755167105).
+   (run 34755167105). done — the CI `govulncheck` step is verified green on real runners (FEATURES CI-workflow row)
 3. ~~`[VERIFY]` Confirm the fuzz workflow's baseline loads the committed corpus
    (runner log should show 14 corpus entries, not 37-from-cache).~~ → Folded
-   into `TODO_LIST.md` (T16).
+   into `TODO_LIST.md` (T16). done — the scheduled fuzz workflow is verified green on real runners (FEATURES Fuzz-target row)
 4. ~~`[CI]` Investigate why Dependabot's weekly `github-actions` watcher left
    checkout on v4 (closed PRs? SHA+`# v4` comment pins unsupported?).~~ → done
    (verified 2026-09-13: zero PRs ever, `gh pr list --state all` empty; GitHub
@@ -202,7 +202,7 @@ _content_, only of _reference_.
     `TODO_LIST.md` (T18).
 11. ~~`[ROADMAP]` CODE→TEST: a sync test asserting every `f.Add` seed has a
     matching corpus file (kills the manual-mirror discipline).~~ → graduated
-    to `TODO_LIST.md` (T20).
+    to `TODO_LIST.md` (T20). done — `TestFuzzCorpusMirrorsSeeds` in `fuzz_test.go`
 12. ~~`[ROADMAP]` CODE: generate corpus files from seeds (go:generate or test
     helper) instead of hand-mirroring.~~ → routed to `ROADMAP.md` raw ideas
     (T20's sync test removes the immediate pain).
@@ -230,10 +230,10 @@ _content_, only of _reference_.
     error-family convention.~~ → routed to `TODO_LIST.md` (T21, owner-gated).
 20. ~~`[ROADMAP]` At release time: compose the GitHub-only release notes per the
     T14 decision (first real exercise of the new convention).~~ → folded into
-    `TODO_LIST.md` (T21).
+    `TODO_LIST.md` (T21). done — the GitHub-only release-notes shape is recorded from the v0.6.0/v0.6.1 cuts (CONTRIBUTING Release notes)
 21. ~~`[ROADMAP]` Resolve the 0.x full-release-vs-prerelease open question (see
     questions below) so the `go-release` default stops fighting practice.~~ →
-    stays `ROADMAP.md` → Open questions (owner decision, still open).
+    stays `ROADMAP.md` → Open questions (owner decision, still open). **→ routed to ROADMAP**
 22. ~~`[PROCESS]` Add to global memory/AGENTS lessons: "drift sweeps cover all
     file types; line-number citations die on insertion."~~ → done (2026-09-13
     pass: root-caused instead — living docs no longer cite line numbers at
@@ -333,7 +333,7 @@ _content_, only of _reference_.
 49. ~~`[DOC]` CHANGELOG: when cutting the release, move the two pre-session
     `[Unreleased]` pins (nested fail-closed, OnExhausted-on-context-end)
     along with this session's entries — don't split the release.~~ → folded
-    into `TODO_LIST.md` (T21).
+    into `TODO_LIST.md` (T21). done — CHANGELOG `[0.6.0]` carries both pinning-test entries with the rest of that cut
 50. ~~`[PROCESS]` Session retro: skills-first flow (how-to-golang →
     verify-external-claims → go-release → docs-health) caught three
     would-be-mistakes (govulncheck-as-policy, /tmp-notes precedent,
@@ -348,7 +348,7 @@ _content_, only of _reference_.
    from tomorrow). Your repo, your push policy — I won't push without an
    explicit ask.~~ → Overtaken by events same day: the tree was pushed (auto
    daemon) and CI ran green for `691744b` (run 34755167105); remaining fuzz
-   verification is `TODO_LIST.md` (T16).
+   verification is `TODO_LIST.md` (T16). done — the scheduled fuzz workflow is verified green on real runners (FEATURES Fuzz-target row)
 2. ~~**Who owns action bumps — you or Dependabot?** `dependabot.yml` watches
    `github-actions` weekly, yet checkout sat stale on v4. Did you close its
    PRs, or do SHA+`# vX` pins silently not match? I can't distinguish "you
