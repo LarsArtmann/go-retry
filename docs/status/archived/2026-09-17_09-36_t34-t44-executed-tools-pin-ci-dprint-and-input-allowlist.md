@@ -91,7 +91,7 @@ tidy no-diff).
 5. ~~**CI observability of the `/tools` Dependabot flow end-to-end** — the
    updater workflow ran green; no bump PR has opened yet, so the
    bump-trace-append step of the new flow is unexercised.~~ → folded into
-   TODO_LIST T42 (watchlist row)
+   TODO_LIST T42 (watchlist row) **→ routed to TODO_LIST**
 
 ## d) TOTALLY FUCKED UP (honest ledger)
 
@@ -165,7 +165,7 @@ rather than being duplicated here).
    — v0.7.1 cut; the tagged page renders all three)
 2. ~~**T42** — observe the next actions-group Dependabot PR's post-merge
    auto-rebase; retire the watchlist row.~~ stays on TODO_LIST T42 (updated
-   with the `/tools` bump-flow step)
+   with the `/tools` bump-flow step) **→ routed to TODO_LIST**
 3. ~~**Key the allowlist to the pinned SHA** — store the verified SHA per
    action so any re-pin fails the test until the allowlist is re-verified
    against the new action.yml (closes the rename blind spot, b.2).~~ done
@@ -180,7 +180,7 @@ rather than being duplicated here).
    vulnerabilities; `govulncheck ./...` added to the AGENTS Session Ritual)
 6. ~~**First `/tools` Dependabot PR: execute the new bump flow end-to-end** —
    verify, merge, append the bump-trace row; the flow is designed but
-   unexercised.~~ → folded into TODO_LIST T42
+   unexercised.~~ → folded into TODO_LIST T42 **→ routed to TODO_LIST**
 7. ~~**Decide the local dprint posture** — accept the nixpkgs float (and
    document the divergence risk) or introduce a non-flake pin; local/CI
    disagreement will eventually bite a markdown-only diff.~~ → routed to

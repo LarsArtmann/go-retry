@@ -81,7 +81,7 @@ styled HTML dashboard — override honored, not propagated).
    get an entry; found unfinished at report time (§d.3).~~ **— done** (M1.1, `047f075`).
 7. ~~**ROADMAP matrix / DOMAIN_LANGUAGE v0.10.1 note** (§b.2).~~ **— done** (M1, `047f075`).
 8. ~~**Next docs-health pass** to annotate THIS report once §f resolves.~~ **— done** (this pass).
-9. ~~**Docs website** — post-v1.0 preconditions unchanged.~~ **— Open**: docs website stays post-v1.0 (`ROADMAP.md`).
+9. ~~**Docs website** — post-v1.0 preconditions unchanged.~~ **— Open**: docs website stays post-v1.0 (`ROADMAP.md`). **→ routed to ROADMAP**
 
 ## d) TOTALLY FUCKED UP
 

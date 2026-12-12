@@ -68,7 +68,7 @@ styled HTML dashboard — override honored, not propagated).
    ROADMAP → Open questions so they cannot rot in archives.~~ Updated
    2026-09-16: §g.2 (third local tool) and §g.3 (consumer-bump permission)
    joined them there, plus the `.config/metadata.yaml` keep-or-remove
-   question (§f.42); retention count refreshed to 12.
+   question (§f.42); retention count refreshed to 12. **→ routed to ROADMAP**
 
 ## c) NOT STARTED
 
@@ -81,8 +81,8 @@ styled HTML dashboard — override honored, not propagated).
    `WithRandomSource` landed `936d62d`; the jitter deferral is retired).
 3. ~~**Auto-PR crash-corpus loop** — designed, deliberately deferred until the
    first real crasher.~~ **— Open (by design)**: build when the first real
-   crasher appears.
-4. ~~**Docs website** — preconditions priced; launch stays post-v1.0.~~ **— Open (by design)**: post-v1.0.
+   crasher appears. **→ routed to ROADMAP**
+4. ~~**Docs website** — preconditions priced; launch stays post-v1.0.~~ **— Open (by design)**: post-v1.0. **→ routed to ROADMAP**
 5. ~~**Consumer propagation for v0.6.0** — `go-cqrs-lite/middleware/v4` (and
    any other consumer) has not been bumped to `go-retry v0.6.0`; the
    `go-ecosystem-upgrade` flow was not run post-release. (§f.2.)~~ **— done**:
@@ -91,7 +91,7 @@ styled HTML dashboard — override honored, not propagated).
 6. ~~**v0.6.1/v0.7.0** — `[Unreleased]` already holds 3 entries (sync test,
    fuzz hardening, shuffle); no release decision queued.~~ Count went stale:
    `[Unreleased]` holds 4 entries (the workflow-schema gate joined); the
-   decision is tracked as TODO_LIST T25.
+   decision is tracked as TODO_LIST T25. done — v0.6.1 and v0.7.0 were both cut (CHANGELOG `[0.6.1]`, `[0.7.0]`)
 
 ## d) TOTALLY FUCKED UP
 
@@ -235,7 +235,7 @@ styled HTML dashboard — override honored, not propagated).
 19. ~~`[VERIFY]` Track go-error-family releases; if `RetryPolicy`'s shape ever
     changes, execute the compat-matrix rule (go-retry minor bump + new row).~~
     → covered: the ROADMAP compat-matrix rule (2026-09-13) is the standing
-    mechanism; no separate tracker needed.
+    mechanism; no separate tracker needed. **→ routed to ROADMAP**
 20. ~~`[RELEASE]` Add a local `govulncheck` step to the pre-release ritual
     (currently CI-only; the skill's Phase 4 gate should mirror CI).~~ →
     routed to TODO_LIST T30.

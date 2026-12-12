@@ -85,16 +85,16 @@ along the way.
 
 ## b) PARTIALLY DONE
 
-1. **T77 consumer sweep — baselined, bump not yet applied.** Done: skills
-   loaded, consumer mapped, risk assessed, baseline green (see a.11).
-   Remaining: `GOWORK=off go get github.com/larsartmann/go-retry@v0.9.0` in
-   `middleware/` (then grep go.mod — never trust `go get` output), tidy if
-   needed, the four ritual suites with `-race` (`middleware`,
-   `commandlifecycle`, `integration`, `example/taskmanager`) through the
-   committed go.work, commit in go-cqrs-lite, ROADMAP bump-trace row here,
-   close T77. Blocker: none — the owner's report-and-wait order interrupted
-   mid-protocol. Effort: M (suites are the long pole; baseline took seconds,
-   integration may not).
+1. ~~**T77 consumer sweep — baselined, bump not yet applied.** Done: skills~~ done — the bump landed (`middleware/v4` pins v0.9.0, measured 2026-12-12); the ritual suites move to the v0.10.0 sweep (TODO_LIST T99)
+   ~~loaded, consumer mapped, risk assessed, baseline green (see a.11).~~
+   ~~Remaining: `GOWORK=off go get github.com/larsartmann/go-retry@v0.9.0` in~~
+   ~~`middleware/` (then grep go.mod — never trust `go get` output), tidy if~~
+   ~~needed, the four ritual suites with `-race` (`middleware`,~~
+   ~~`commandlifecycle`, `integration`, `example/taskmanager`) through the~~
+   ~~committed go.work, commit in go-cqrs-lite, ROADMAP bump-trace row here,~~
+   ~~close T77. Blocker: none — the owner's report-and-wait order interrupted~~
+   ~~mid-protocol. Effort: M (suites are the long pole; baseline took seconds,~~
+   ~~integration may not).~~
 2. **pkg.go.dev documentation page — triggered, not confirmed.** Both
    `pkg.go.dev/fetch/...@v0.9.0` and the version page returned 404 at
    ~23:50 CET (indexing lag is normal; the proxy had indexed within ~2 min of
@@ -104,15 +104,15 @@ along the way.
 
 ## c) NOT STARTED
 
-1. **go-paperless adoption of v0.9.0.** Named in T77's rationale as awaiting
-   the code-promotion fix; not inspected this session (explicitly out of the
-   "don't research unrelated stuff" scope). Priority: owner call — see g.2.
-2. **The rest of the open backlog** (T78–T94, the 22:08 report's remaining
-   `§f` rows 5–20, ROADMAP open questions g-1/g-2). Untouched this session by
-   design; the live `TODO_LIST.md` remains the source. Priority: as ranked
-   there.
-3. **HARVEST of this report's §f** into TODO_LIST/ROADMAP — deliberately not
-   done pending instruction (same posture as the 22:08 report).
+1. ~~**go-paperless adoption of v0.9.0.** Named in T77's rationale as awaiting~~ done — go-paperless pins v0.9.0 (measured 2026-12-12); its docs still describe the old surface (TODO_LIST T86)
+   ~~the code-promotion fix; not inspected this session (explicitly out of the~~
+   ~~"don't research unrelated stuff" scope). Priority: owner call — see g.2.~~
+2. ~~**The rest of the open backlog** (T78–T94, the 22:08 report's remaining~~ done — the backlog lives in TODO_LIST and ROADMAP (harvest of 2026-12-12)
+   ~~`§f` rows 5–20, ROADMAP open questions g-1/g-2). Untouched this session by~~
+   ~~design; the live `TODO_LIST.md` remains the source. Priority: as ranked~~
+   ~~there.~~
+3. ~~**HARVEST of this report's §f** into TODO_LIST/ROADMAP — deliberately not~~ done — harvested 2026-12-12
+   ~~done pending instruction (same posture as the 22:08 report).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -225,21 +225,21 @@ The honest fuckups, all recovered:
 
 ## g) Questions I can NOT figure out myself
 
-1. **Local toolchain policy:** may I update this machine's Go to the latest
-   1.26.x (1.26.9 today) so release-time scans run clean by default — or
-   should the `GOTOOLCHAIN` override stay the ritual (e.g. because the nix
-   or system install is intentionally frozen)? I scanned correctly with the
-   override, but I cannot know whether the local 1.26.8 is pinned on
-   purpose.
-2. **Sweep scope:** T77's rationale names go-paperless as awaiting this
+1. ~~**Local toolchain policy:** may I update this machine's Go to the latest~~ done — the ritual is the `GOTOOLCHAIN` override, written into AGENTS.md (2026-12-12); the local toolchain was not touched
+   ~~1.26.x (1.26.9 today) so release-time scans run clean by default — or~~
+   ~~should the `GOTOOLCHAIN` override stay the ritual (e.g. because the nix~~
+   ~~or system install is intentionally frozen)? I scanned correctly with the~~
+   ~~override, but I cannot know whether the local 1.26.8 is pinned on~~
+   ~~purpose.~~
+2. **Sweep scope:** T77's rationale names go-paperless as awaiting this **→ routed to ROADMAP Open questions, the "proactive or on-request" question (the scope question)**
    fix. Should the v0.9.0 adoption sweep extend beyond go-cqrs-lite's
    `middleware/` — to go-paperless and any other consumers you know of —
    and if a repo is not on this machine, where does it live? (I did not
    search the fleet, per your no-unrelated-research order.)
-3. **Sweep commit authorship in go-cqrs-lite:** let that repo's auto-commit
-   daemon absorb the middleware pin bump (simplest, matches how this repo
-   works), or make an explicit reviewed commit there? And does the bumped
-   middleware pin need a middleware-module release tag on their side for
-   you to consider T77 "done", or is the on-master pin enough?
+3. ~~**Sweep commit authorship in go-cqrs-lite:** let that repo's auto-commit~~ done — the bump landed through that repo; v0.9.0 is what the consumers pin (measured 2026-12-12)
+   ~~daemon absorb the middleware pin bump (simplest, matches how this repo~~
+   ~~works), or make an explicit reviewed commit there? And does the bumped~~
+   ~~middleware pin need a middleware-module release tag on their side for~~
+   ~~you to consider T77 "done", or is the on-master pin enough?~~
 
 _Report written 2026-10-28 00:20 CET. Waiting for instructions._

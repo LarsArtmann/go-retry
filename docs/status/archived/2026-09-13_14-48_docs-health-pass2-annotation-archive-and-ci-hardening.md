@@ -14,7 +14,7 @@ code/doc commits (`23192cd`, `28fe7e4`, `6e7a469`, `91d02a6`, + daemon
 commits); all gates green; both status reports annotated and archived;
 `docs/status/` holds only `README.md` + `archived/`.
 **Amended 14:58 CEST:** the daemon pushed the session's commits and CI went
-**red on master** (lint job): the action runs `golangci-lint config verify`,which rejects what plain `run` tolerated — the migrated `exhaustruct_v5`settings block used v4's `exclude` key, which v5's schema does not allow.Fixed at ~14:55 (block dropped — the `_test.go` exclusion rule is independent),`config verify` now passes locally (see d.6, e.8). Same hour, Dependabotopened its first-ever PR (#1, actions group) — invalidating the morning's"zero PRs ever" finding (see a.9 amendment, g.2).
+**red on master** (lint job): the action runs `golangci-lint config verify`, which rejects what plain `run` tolerated — the migrated `exhaustruct_v5` settings block used v4's `exclude` key, which v5's schema does not allow.Fixed at ~14:55 (block dropped — the `_test.go` exclusion rule is independent),`config verify` now passes locally (see d.6, e.8). Same hour, Dependabotopened its first-ever PR (#1, actions group) — invalidating the morning's"zero PRs ever" finding (see a.9 amendment, g.2).
 **Amended 18:40 CEST:** master is green again — runs `34766471885` (`cf3cd40`),
 `34766604503` (`b356f63`), `34766960403` (`9d6700a`), each 3/3 jobs incl. the
 `config verify` gate. See §f.1 annotation.
