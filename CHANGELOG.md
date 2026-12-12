@@ -9,7 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Nothing yet.
+- **The living docs must state the pinned Go version.**
+  `TestLivingDocsStateThePinnedGoVersion` anchors to the sentence in each
+  living doc that states the pin (README, CONTRIBUTING, FEATURES, AGENTS.md,
+  `docs/engineering-notes.md`, `.go-structure-linter.yaml`) and fails when it
+  states another version or no longer exists, so the guard cannot go blind.
+  Until 2026-12-11 nothing compared the docs with `go.mod`: the directive
+  moved to `go 1.27` on 2026-11-04 and the docs stated `go 1.26` for five
+  weeks. `dispositions_test.go` (`TestLivingDocsStateThePinnedGoVersion`).
+- **CHANGELOG compare links are checked on every push.** The CI lint job runs
+  `scripts/check-compare-links.sh` (the checkout fetches tags for it), so a
+  malformed or poisoned compare link fails the push instead of the release.
+  Proven against a CI-shaped shallow checkout: red without the tags, green
+  with them. `.github/workflows/ci.yml`.
 
 ### Changed
 
@@ -36,6 +48,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`84bad6749648`, one new input: `cache-save`); the stale v7.0.0 and v2.5
   entries are pruned. `workflows_test.go`
   (`TestRemoteActionInputsAreAllowlisted`).
+- **The remote-action allowlist guard reports every finding in one run.** A
+  typo'd input, a pin missing from the allowlist and a non-SHA pin are each
+  reported (the first `t.Fatalf` used to end the run); stale-entry findings
+  wait until every pin is known, because a re-pin leaves the old key unseen.
+  `workflows_test.go` (`TestRemoteActionInputsAreAllowlisted`).
+- **One constant is the Go pin.** `pinnedGoVersion` (`dispositions_test.go`)
+  now feeds the directive guard, the go-error-family floor guard and the
+  living-docs guard; `TestModuleGoDirectiveStaysPinned` moved there from
+  `retry_test.go` to sit with the other pin guards. `dispositions_test.go`
+  (`pinnedGoVersion`).
+- **CI triggers conform to the fleet CI-workflow policy.** `on.push` and
+  `on.pull_request` name `branches: [master]` (the policy check behind
+  BuildFlow's `cue-vet` step rejected the valueless `push:` mapping); no
+  behavior change on this single-branch repository.
+  `.github/workflows/ci.yml`.
 
 ### Fixed
 
