@@ -85,47 +85,47 @@ plans; `./scripts/check-docs.sh` all green; full battery green (below).
 
 ## b) PARTIALLY DONE
 
-1. **Concurrency reconciliation.** A second session landed owner-driven
-   changes mid-pass (the `.buildflow.yml` removal, guard deletions,
-   AGENTS/FEATURES/CHANGELOG/CONTRIBUTING rewrites). This session synced its
-   own outputs to the landed state but did not touch their in-flight work;
-   their CHANGELOG entry references upstream links "in ROADMAP.md" that are
-   not there yet, and `docs/drafts/` holds their verify-before-filing
-   BuildFlow issue drafts — both are theirs to finish.
+1. ~~**Concurrency reconciliation.** A second session landed owner-driven~~ done — finished 2026-10-27: the #77 link is in ROADMAP and the issue was filed from the drafts
+   ~~changes mid-pass (the `.buildflow.yml` removal, guard deletions,~~
+   ~~AGENTS/FEATURES/CHANGELOG/CONTRIBUTING rewrites). This session synced its~~
+   ~~own outputs to the landed state but did not touch their in-flight work;~~
+   ~~their CHANGELOG entry references upstream links "in ROADMAP.md" that are~~
+   ~~not there yet, and `docs/drafts/` holds their verify-before-filing~~
+   ~~BuildFlow issue drafts — both are theirs to finish.~~
 2. **Claim-level verification of the 17 pre-existing archived reports was
    deliberately skipped** per the docs-health canon (closed history):
    verified mechanically (every archived `.md` carries `~~` verdict markers;
    the HTML one exempt by design) and structurally (the archive gates pass),
    but no factual re-sweep of their contents.
-3. **The AGENTS budget holds by one edit.** 219 lines / 20 gotcha rows at
-   close: the one-in-one-out rule exists, but the next addition without a
-   fold still trips the doctor cap.
-4. **The go-pin endgame question is routed, not answered** (ROADMAP owner
-   question): hold `go 1.26` behind the guards + restore ritual, or
-   deliberately re-pin to `go 1.27` with the full doc sweep. The BuildFlow
-   config removal changes the cost side of this (see §g3).
-5. **The nightly stress verification is pending by construction:** the
-   first post-restore run fires 2026-10-28 04:33 UTC; predicted green, not
-   yet observed.
+3. ~~**The AGENTS budget holds by one edit.** 219 lines / 20 gotcha rows at~~ done — 218 lines on 2026-12-12
+   ~~close: the one-in-one-out rule exists, but the next addition without a~~
+   ~~fold still trips the doctor cap.~~
+4. ~~**The go-pin endgame question is routed, not answered** (ROADMAP owner~~ done — decided 2026-12-11, re-pin to `go 1.27` (ROADMAP decided record)
+   ~~question): hold `go 1.26` behind the guards + restore ritual, or~~
+   ~~deliberately re-pin to `go 1.27` with the full doc sweep. The BuildFlow~~
+   ~~config removal changes the cost side of this (see §g3).~~
+5. ~~**The nightly stress verification is pending by construction:** the~~ done — confirmed green, recorded in the notes ("Small verified facts")
+   ~~first post-restore run fires 2026-10-28 04:33 UTC; predicted green, not~~
+   ~~yet observed.~~
 
 ## c) NOT STARTED
 
-1. **Filing the two BuildFlow upstream issues (T85)** — the concurrent
+1. **Filing the two BuildFlow upstream issues (T85)** — the concurrent **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row**
    session's drafts sit in `docs/drafts/`; nothing filed by this session.
-2. **T77: the v0.9.0 cut + go-cqrs-lite middleware consumer sweep** — issue
-   #3's code promotion is still unreleased; jitter examples still unrendered
-   on pkg.go.dev; go-paperless still waiting.
-3. **T78: the red-master alarm** — 12 days of unread red (and this session's
+2. ~~**T77: the v0.9.0 cut + go-cqrs-lite middleware consumer sweep** — issue~~ done — v0.9.0 released 2026-10-27 at `b392900`; the sweep is complete at v0.9.0 (measured 2026-12-12)
+   ~~#3's code promotion is still unreleased; jitter examples still unrendered~~
+   ~~on pkg.go.dev; go-paperless still waiting.~~
+3. **T78: the red-master alarm** — 12 days of unread red (and this session's **→ routed to TODO_LIST, the "CI red-master alarm: required checks, a merge queue, or a watchdog workflow that pings on non-green master" row**
    discovery that the nightly stress failures were read by nobody) stand as
    evidence; no watchdog exists.
-4. **T79–T94** — the remaining harvested backlog (docs-gate scanner
-   self-tests, planning-dir marker gating, compare-links CI step,
-   structure-linter guard, benchmark re-run, suppression removal,
-   go-paperless docs, examples, errorfamilytest adoption, micro-benchmarks,
-   harness fold, consumer-docs sweep, dead-directive experiment,
-   PreCanceled comment, drift loudness).
-5. **The fourth docs-health point** — the drift-rate trend this session's
-   inline report feeds; not scheduled.
+4. ~~**T79–T94** — the remaining harvested backlog (docs-gate scanner~~ done — T81, T82, T83, T84, T92, T93 and T94 are done (2026-12-12); the other rows are routed in TODO_LIST
+   ~~self-tests, planning-dir marker gating, compare-links CI step,~~
+   ~~structure-linter guard, benchmark re-run, suppression removal,~~
+   ~~go-paperless docs, examples, errorfamilytest adoption, micro-benchmarks,~~
+   ~~harness fold, consumer-docs sweep, dead-directive experiment,~~
+   ~~PreCanceled comment, drift loudness).~~
+5. ~~**The fourth docs-health point** — the drift-rate trend this session's~~ done — run 2026-12-12 as a HARVEST and ANNOTATE pass (scores not recomputed)
+   ~~inline report feeds; not scheduled.~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -299,24 +299,24 @@ T77–T94 — 24 rows, all evidence-cited in `TODO_LIST.md`).
 
 ## g) QUESTIONS I CAN **NOT** FIGURE OUT MYSELF
 
-1. **Concurrent-session protocol:** the BuildFlow-config removal session ran
-   alongside this pass for roughly its second half (its commits landed
-   under my edits; my ROADMAP multiedit nearly overwrote its daemon-guard
-   update). Is that session yours, still running, and do you want doc-health
-   passes to stand down or checkpoint-and-wait when foreign commits land
-   mid-pass — or is optimistic merging like today's acceptable?
-2. **The BuildFlow issues (T85) and the drafts:** your session left
-   verify-before-filing drafts in `docs/drafts/` (go-mod-update pin-blind,
-   plus a second body). File them upstream as-is, review first, or hold?
-   Related: with repo-level BuildFlow config gone, are art-dupl's six
-   warnings (the three accepted clone groups) accepted noise until upstream
-   flips the default, or do you want the repo to pin/strict them (T94)?
-3. **Go-pin endgame, re-priced:** with `.buildflow.yml` gone, nothing stops
-   `buildflow update`/`--fix` from re-losing the `go 1.26` pin until the
-   upstream fix lands — the guards trip and a human/agent restores. Is the
-   restore-ritual posture the intended steady state, or does the removal
-   tip the balance toward the deliberate `go 1.27` re-pin + full doc sweep
-   (the ROADMAP question added today)?
+1. ~~**Concurrent-session protocol:** the BuildFlow-config removal session ran~~ done — moot since 2026-10-27: the concurrent work landed, and the collision rule is now in `docs/status/README.md`
+   ~~alongside this pass for roughly its second half (its commits landed~~
+   ~~under my edits; my ROADMAP multiedit nearly overwrote its daemon-guard~~
+   ~~update). Is that session yours, still running, and do you want doc-health~~
+   ~~passes to stand down or checkpoint-and-wait when foreign commits land~~
+   ~~mid-pass — or is optimistic merging like today's acceptable?~~
+2. ~~**The BuildFlow issues (T85) and the drafts:** your session left~~ done — filed as BuildFlow#77 (2026-10-27) and closed as fixed 2026-11-04; the accept directives are gone (2026-12-12)
+   ~~verify-before-filing drafts in `docs/drafts/` (go-mod-update pin-blind,~~
+   ~~plus a second body). File them upstream as-is, review first, or hold?~~
+   ~~Related: with repo-level BuildFlow config gone, are art-dupl's six~~
+   ~~warnings (the three accepted clone groups) accepted noise until upstream~~
+   ~~flips the default, or do you want the repo to pin/strict them (T94)?~~
+3. ~~**Go-pin endgame, re-priced:** with `.buildflow.yml` gone, nothing stops~~ done — decided 2026-12-11, re-pin to `go 1.27`; BuildFlow#77 is fixed
+   ~~`buildflow update`/`--fix` from re-losing the `go 1.26` pin until the~~
+   ~~upstream fix lands — the guards trip and a human/agent restores. Is the~~
+   ~~restore-ritual posture the intended steady state, or does the removal~~
+   ~~tip the balance toward the deliberate `go 1.27` re-pin + full doc sweep~~
+   ~~(the ROADMAP question added today)?~~
 
 ---
 
