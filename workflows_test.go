@@ -115,6 +115,7 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 				step.line,
 				pin,
 			)
+
 			unknownPin = true
 
 			continue

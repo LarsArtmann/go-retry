@@ -98,7 +98,10 @@ type pinnedGoVersionClaim struct {
 // the ROADMAP narratives) legitimately state older versions and are not listed.
 var pinnedGoVersionClaims = []pinnedGoVersionClaim{
 	{file: "README.md", claim: regexp.MustCompile(`Requires \*\*Go (\S+)\*\* or later`)},
-	{file: "CONTRIBUTING.md", claim: regexp.MustCompile(`\*\*Go (\S+)\*\* or later \(` + "`go.mod` pins the toolchain")},
+	{
+		file:  "CONTRIBUTING.md",
+		claim: regexp.MustCompile(`\*\*Go (\S+)\*\* or later \(` + "`go.mod` pins the toolchain"),
+	},
 	{file: "FEATURES.md", claim: regexp.MustCompile("relaxed `go (\\S+)` that the living docs state")},
 	{file: "AGENTS.md", claim: regexp.MustCompile("go directive is pinned at `go (\\S+)`")},
 	{file: ".go-structure-linter.yaml", claim: regexp.MustCompile(`pinned at (\d+\.\d+)`)},
