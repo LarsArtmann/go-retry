@@ -57,32 +57,32 @@ OPEN.
 
 ## b) PARTIALLY DONE
 
-1. **TODO_LIST accuracy pass.** T94 already carries today's art-dupl finding
-   (updated by the parallel session), but T60's premise is now stale (binary
-   == HEAD verified today) and T85's premise is half-stale (the second
-   2026-10-27 deletion was owner-ordered, not a daemon malfunction). Noticed
-   at session end; deliberately untouched because the parallel session was
-   mid-flight in that file.
-2. **HARVEST of this report's section (f)** into TODO_LIST/ROADMAP — deferred
-   pending instruction (standing order from the previous session).
-3. **Interim pin exposure handled as documentation, not automation.** Every
-   doc states the restore ritual; nothing repo-side can prevent the bump
-   (fleet-level; that is what BuildFlow#77 asks for). Nuance verified today:
-   with the local toolchain at 1.26.8 the bump case cannot even fire — the
-   exposure goes live the day the installed toolchain moves past 1.26.
+1. ~~**TODO_LIST accuracy pass.** T94 already carries today's art-dupl finding~~ done — T60 was rewritten as sweep-only and the T85 premise corrected (2026-10-27 22:10 harvest)
+   ~~(updated by the parallel session), but T60's premise is now stale (binary~~
+   ~~== HEAD verified today) and T85's premise is half-stale (the second~~
+   ~~2026-10-27 deletion was owner-ordered, not a daemon malfunction). Noticed~~
+   ~~at session end; deliberately untouched because the parallel session was~~
+   ~~mid-flight in that file.~~
+2. ~~**HARVEST of this report's section (f)** into TODO_LIST/ROADMAP — deferred~~ done — harvested 2026-12-12
+   ~~pending instruction (standing order from the previous session).~~
+3. ~~**Interim pin exposure handled as documentation, not automation.** Every~~ done — overtaken 2026-12-11 by the re-pin to `go 1.27`, and BuildFlow#77 is fixed, so no update run rewrites the pin (notes, pin section)
+   ~~doc states the restore ritual; nothing repo-side can prevent the bump~~
+   ~~(fleet-level; that is what BuildFlow#77 asks for). Nuance verified today:~~
+   ~~with the local toolchain at 1.26.8 the bump case cannot even fire — the~~
+   ~~exposure goes live the day the installed toolchain moves past 1.26.~~
 
 ## c) NOT STARTED
 
-1. The three standing owner questions (see g) — they gate release posture.
-2. v0.9.0 release pipeline (govulncheck root + `tools/`, CHANGELOG cut,
-   annotated tag, GitHub-only notes).
-3. Consumer sweep in go-cqrs-lite's `middleware/` module (pin bump + ritual
-   suites with `-race`; also check whether its docs/config carry
-   `.buildflow.yml` assumptions worth the same treatment).
-4. T85's remaining BuildFlow filing: the `--dry-run` that wrote
+1. ~~The three standing owner questions (see g) — they gate release posture.~~ done — one answered by the re-pin of 2026-12-11, one by the v0.9.0 cut, one routed to the ROADMAP SECURITY.md question
+2. ~~v0.9.0 release pipeline (govulncheck root + `tools/`, CHANGELOG cut,~~ done — v0.9.0 released 2026-10-27 at `b392900`
+   ~~annotated tag, GitHub-only notes).~~
+3. ~~Consumer sweep in go-cqrs-lite's `middleware/` module (pin bump + ritual~~ done — the sweep landed (`middleware/v4` pins v0.9.0, measured 2026-12-12); the consumer BuildFlow config holds an unrelated disposition and nothing about go-retry
+   ~~suites with `-race`; also check whether its docs/config carry~~
+   ~~`.buildflow.yml` assumptions worth the same treatment).~~
+4. T85's remaining BuildFlow filing: the `--dry-run` that wrote **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row**
    `.golangci.yml` (needs its own verify-before-filing repro).
-5. BuildFlow#77 follow-up watch (verify the fix when it lands, then strip the
-   interim-exposure notes from the docs).
+5. ~~BuildFlow#77 follow-up watch (verify the fix when it lands, then strip the~~ done — BuildFlow#77 is fixed; verified and the notes stripped on 2026-12-12
+   ~~interim-exposure notes from the docs).~~
 
 ## d) TOTALLY FUCKED UP!
 
@@ -143,21 +143,21 @@ OPEN.
 | ~~5~~                                                                                                                                           | ~~Consumer sweep: go-cqrs-lite `middleware/` bump + ritual suites `-race`; check its docs for config assumptions~~ done — v0.9.0 is what every direct consumer pins (measured 2026-12-12); the sweep after v0.10.0 is TODO_LIST T99 | ~~M~~ | ~~High~~ |
 | 6                                                                                                                                           | File the BuildFlow dry-mode-write issue (T85 remainder) after a clean repro **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row** | M                                    | High — unexplained writes erode trust in dry-run    |
 | ~~7~~                                                                                                                                           | ~~Update TODO_LIST T60 (stale: binary == HEAD since today) and T85 premise (second deletion owner-ordered)~~ done — T60 was rewritten as sweep-only and the T85 premise corrected in the 2026-10-27 22:10 harvest | ~~S~~ | ~~High — queue accuracy~~ |
-| 8                                                                                                                                           | Watch BuildFlow#77; on fix: verify, then strip interim-exposure notes from the docs                                    | S                                    | High                                                |
-| 9                                                                                                                                           | HARVEST this report's (f) into TODO_LIST/ROADMAP (docs-health, verify-before-routing)                                  | S                                    | Medium                                              |
-| 10                                                                                                                                          | Decide on a `TestBuildflowConfigStaysAbsent` guard (fail-loud if anything re-creates `.buildflow.yml`)                 | S                                    | Medium — decision already recorded in ROADMAP       |
-| 11                                                                                                                                          | Per-push CI `-count=2`/`-count=3` flake net (standing 2026-10-09 question)                                             | S                                    | Medium                                              |
-| 12                                                                                                                                          | T54: guard that living docs' stated Go version matches `go.mod`                                                        | S                                    | Medium                                              |
-| 13                                                                                                                                          | T83: re-run `BenchmarkComputeDelay` on the current toolchain, refresh FEATURES numbers                                 | S                                    | Medium                                              |
-| 14                                                                                                                                          | T92: dead-directive experiment (flip one accept-hash byte, observe art-dupl) — completes today's art-dupl verification | S                                    | Medium                                              |
-| 15                                                                                                                                          | T94: decide the warnings-gating stance for clone-hash drift (make it loud)                                             | S                                    | Medium                                              |
-| 16                                                                                                                                          | Fleet audit (owner call): which repos carry `.buildflow.yml` dispositions today's findings make unnecessary            | M                                    | Medium — art-dupl opt-in, respect_patch_floor       |
-| 17                                                                                                                                          | Verify docs/status/archived index integrity after the parallel archival sweep                                          | S                                    | Low                                                 |
-| 18                                                                                                                                          | Fold the `docs/drafts/*issue-body*` extract into the annotated draft (single artifact)                                 | S                                    | Low                                                 |
-| 19                                                                                                                                          | Raise the daemon-side-guard open question with BuildFlow/pma, now with the 12-day-red evidence                         | M                                    | Low — fleet-level                                   |
-| 20                                                                                                                                          | If pin endgame = 1.27: execute the prepared full doc sweep (list lives in ROADMAP)                                     | M                                    | Blocked by g-1                                      |
+| ~~8~~                                                                                                                                           | ~~Watch BuildFlow#77; on fix: verify, then strip interim-exposure notes from the docs~~ done — BuildFlow#77 closed as completed 2026-11-04; the fix was verified at source and in a scratch module and the interim-exposure notes were removed on 2026-12-12 | ~~S~~ | ~~High~~ |
+| ~~9~~                                                                                                                                           | ~~HARVEST this report's (f) into TODO_LIST/ROADMAP (docs-health, verify-before-routing)~~ done — harvested 2026-12-12 (docs-health HARVEST pass; the TODO_LIST "Last harvested" line says so) | ~~S~~ | ~~Medium~~ |
+| ~~10~~                                                                                                                                          | ~~Decide on a `TestBuildflowConfigStaysAbsent` guard (fail-loud if anything re-creates `.buildflow.yml`)~~ **NOT-DO — the owner decision of 2026-10-27 removed the file and its disposition guards together, so a stays-absent guard would be another disposition guard (ROADMAP decided record).** | ~~S~~ | ~~Medium — decision already recorded in ROADMAP~~ |
+| 11                                                                                                                                          | Per-push CI `-count=2`/`-count=3` flake net (standing 2026-10-09 question) **→ routed to ROADMAP Open questions, the "raise CI repetition or keep nightly-only" question** | S                                    | Medium                                              |
+| ~~12~~                                                                                                                                          | ~~T54: guard that living docs' stated Go version matches `go.mod`~~ done at `70ae0ef` | ~~S~~ | ~~Medium~~ |
+| ~~13~~                                                                                                                                          | ~~T83: re-run `BenchmarkComputeDelay` on the current toolchain, refresh FEATURES numbers~~ done — FEATURES states 28–36 ns/op, re-measured 2026-12-12 on go1.27.4 | ~~S~~ | ~~Medium~~ |
+| ~~14~~                                                                                                                                          | ~~T92: dead-directive experiment (flip one accept-hash byte, observe art-dupl) — completes today's art-dupl verification~~ done — recorded in `docs/engineering-notes.md`, section "The art-dupl accept directives guarded nothing" (2026-12-12) | ~~S~~ | ~~Medium~~ |
+| ~~15~~                                                                                                                                          | ~~T94: decide the warnings-gating stance for clone-hash drift (make it loud)~~ done — the directives and the clones are gone; BuildFlow and the standalone scan report nothing (2026-12-12) | ~~S~~ | ~~Medium~~ |
+| 16                                                                                                                                          | Fleet audit (owner call): which repos carry `.buildflow.yml` dispositions today's findings make unnecessary **→ routed to ROADMAP Open questions, the "Fleet audit of `.buildflow.yml` skips" question** | M                                    | Medium — art-dupl opt-in, respect_patch_floor       |
+| ~~17~~                                                                                                                                          | ~~Verify docs/status/archived index integrity after the parallel archival sweep~~ done — the index gate `TestStatusIndexCoversArchive` is green (2026-12-12) | ~~S~~ | ~~Low~~ |
+| ~~18~~                                                                                                                                          | ~~Fold the `docs/drafts/*issue-body*` extract into the annotated draft (single artifact)~~ **NOT-DO — BuildFlow#77 was filed with the annotated draft; both drafts stay in `docs/drafts/` as provenance.** | ~~S~~ | ~~Low~~ |
+| 19                                                                                                                                          | Raise the daemon-side-guard open question with BuildFlow/pma, now with the 12-day-red evidence **→ routed to ROADMAP Open questions, the "Should the auto-commit daemon run repo guard tests pre-commit" question** | M                                    | Low — fleet-level                                   |
+| ~~20~~                                                                                                                                          | ~~If pin endgame = 1.27: execute the prepared full doc sweep (list lives in ROADMAP)~~ done at `645f73d` | ~~M~~ | ~~Blocked by g-1~~ |
 | 21 **→ resolved 2026-10-27: proxy + `go get` + consumer build verified at `v0.9.0`; pkg.go.dev indexing pending**                           | S                                                                                                                      | Blocked by release                   |                                                     |
-| 22                                                                                                                                          | Revisit SECURITY.md wording once the SLA decision lands                                                                | S                                    | Blocked by g-2                                      |
+| 22                                                                                                                                          | Revisit SECURITY.md wording once the SLA decision lands **→ routed to ROADMAP Open questions, the "SECURITY.md response-time numbers" question** | S                                    | Blocked by g-2                                      |
 
 ## g) Questions I can NOT figure out myself
 
