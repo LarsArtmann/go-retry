@@ -130,7 +130,7 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
 3. go-retry: run the dead-directive experiment locally (flip one hash byte,
    observe what buildflow reports, restore) and record the answer in
    `docs/engineering-notes.md`. **→ routed to TODO_LIST.md (T92, harvested 2026-10-27)**
-   **done 2026-12-12: notes section "The art-dupl accept directives guarded nothing".**
+   **done 2026-12-12: recorded in the engineering-notes section on the art-dupl accept directives (`docs/engineering-notes.md`).**
 4. go-retry: one full `buildflow` run (no `-s`) to validate the new
    `tool_options` block end-to-end and confirm zero unknown-key warnings. **→ done 2026-10-27: full run exit 0**
 5. go-retry: shrink `AGENTS.md` under the 220-line doctor budget (candidate:
