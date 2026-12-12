@@ -190,28 +190,28 @@ plans; `./scripts/check-docs.sh` all green; full battery green (below).
 Ranked; the first block is the open TODO_LIST verbatim (T42, T51–T54, T60,
 T77–T94 — 24 rows, all evidence-cited in `TODO_LIST.md`).
 
-1. **T77 (P1)** — cut v0.9.0 (govulncheck root + `tools/`, CHANGELOG cut,
-   annotated tag, GitHub-only notes) and run the consumer sweep: bump
-   go-cqrs-lite `middleware/` to v0.9.0, its suite + `commandlifecycle` +
-   `integration` + `example/taskmanager` with `-race`, ROADMAP bump-trace row.
-2. **T78 (P2)** — CI red-master alarm: required checks, merge queue, or a
+1. ~~**T77 (P1)** — cut v0.9.0 (govulncheck root + `tools/`, CHANGELOG cut,~~ done — v0.9.0 released 2026-10-27 at `b392900`; the sweep is complete at v0.9.0 (measured 2026-12-12), the sweep after v0.10.0 is TODO_LIST T99
+   ~~annotated tag, GitHub-only notes) and run the consumer sweep: bump~~
+   ~~go-cqrs-lite `middleware/` to v0.9.0, its suite + `commandlifecycle` +~~
+   ~~`integration` + `example/taskmanager` with `-race`, ROADMAP bump-trace row.~~
+2. **T78 (P2)** — CI red-master alarm: required checks, merge queue, or a **→ routed to TODO_LIST, the "CI red-master alarm: required checks, a merge queue, or a watchdog workflow that pings on non-green master" row**
    watchdog workflow that pings on non-green master.
-3. **T85 (P2)** — file the two BuildFlow issues (verify-before-filing
+3. **T85 (P2)** — file the two BuildFlow issues (verify-before-filing **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row**
    first): the daemon-style file-deletion miscount and the dry-mode run that
    wrote `.golangci.yml`; the concurrent session's `docs/drafts/` already
    covers the go-mod-update pin-blind half.
-4. **T79 (P2)** — table-driven self-tests for the docs-gate scanner edges.
-5. **T80 (P2)** — extend marker gating to `docs/planning/archived/*.md`
+4. **T79 (P2)** — table-driven self-tests for the docs-gate scanner edges. **→ routed to TODO_LIST, the "Table-driven self-tests for the docs-gate scanner edges" row**
+5. **T80 (P2)** — extend marker gating to `docs/planning/archived/*.md` **→ routed to TODO_LIST, the "Extend marker gating to `docs/planning/archived/*.md`" row**
    (the four plans now stand outside `TestArchivedReportItemsCarryVerdicts`).
-6. **T81 (P2)** — `check-compare-links.sh` as a CI step (lint job, after
-   actionlint).
-7. **T82 (P3)** — guard test for `.go-structure-linter.yaml` (the
-   go-version suppression has no enforcement of its own).
-8. **T83 (P3)** — re-run `BenchmarkComputeDelay` on the current toolchain;
-   update FEATURES numbers if they moved.
-9. **T84 (P3)** — remove the `.go-structure-linter.yaml` go-version
-   suppression once the deployed structure-linter is ≥ v0.11.3.
-10. **T86 (P3)** — go-paperless: retire the `errors.AsType` workaround in
+6. ~~**T81 (P2)** — `check-compare-links.sh` as a CI step (lint job, after~~ done — `scripts/check-compare-links.sh` runs in the CI lint job (`f03837a`)
+   ~~actionlint).~~
+7. ~~**T82 (P3)** — guard test for `.go-structure-linter.yaml` (the~~ done — `TestStructureLinterKeepsFlatPreset` in `dispositions_test.go` guards the file (2026-12-12)
+   ~~go-version suppression has no enforcement of its own).~~
+8. ~~**T83 (P3)** — re-run `BenchmarkComputeDelay` on the current toolchain;~~ done — FEATURES states 28–36 ns/op, re-measured 2026-12-12
+   ~~update FEATURES numbers if they moved.~~
+9. ~~**T84 (P3)** — remove the `.go-structure-linter.yaml` go-version~~ done — suppression removed 2026-12-12; the deployed linter is detect-only and reported nothing
+   ~~suppression once the deployed structure-linter is ≥ v0.11.3.~~
+10. **T86 (P3)** — go-paperless: retire the `errors.AsType` workaround in **→ routed to TODO_LIST, the "go-paperless: retire the `errors.AsType` chain-digging workaround in its consumer docs" row**
     its consumer docs (the promotion is the fix it waited for).
 11. **T87 (P3)** — `ExampleDoWithValue` error-surface example (promoted code
     on failure).
