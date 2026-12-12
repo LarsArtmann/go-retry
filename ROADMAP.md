@@ -20,7 +20,7 @@ boundary: if a feature needs CQRS or OTel types, it belongs in
 
 ## v1.0 — what is the bar?
 
-The current release is **v0.9.0** (tagged 2026-10-27). The path to v1.0 is an
+The current release is **v0.9.0** (tagged 2026-10-27). The next cut is **v0.10.0**, a minor bump: the `go 1.27` re-pin raises the module's minimum Go version (see "Known consumers" below). The path to v1.0 is an
 **API-stability promise**, not a feature list. Open questions to resolve before
 v1.0:
 
@@ -210,18 +210,18 @@ v1.0:
   `Transient`/`Rejection` family constants (tests), and the `RetryPolicy`
   type consumed by `FromPolicy`.
 
-  | go-retry      | go-error-family | Notes                                                                                                   |
-  | ------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
-  | v0.1.0–v0.3.1 | v0.9.x          | pre-audit; unverified                                                                                   |
-  | v0.4.0        | v0.10.0         | family/code contract settled                                                                            |
-  | v0.5.0        | v0.10.0         | —                                                                                                       |
-  | v0.6.0        | v0.10.0         | surface above; minor bumps of go-error-family within v0.x are accepted ad hoc                           |
-  | v0.6.1        | v0.10.1         | patch bump, no PR — daemon commit `9eb87ee` (see bump trace below); surface unchanged, gates green      |
-  | v0.7.0        | v0.10.1         | options surface added; consumes no new go-error-family symbol                                           |
-  | v0.7.1        | v0.10.1         | docs/tooling patch; library code byte-identical to v0.7.0                                               |
-  | v0.8.0        | v0.11.0         | minor bump via daemon `e3c0492` (2026-09-29); surface grep unchanged (verified 2026-10-08), gates green |
-  | v0.9.0        | v0.11.0         | v0.12.0 (daemon, 2026-10-15) reverted: its `go 1.27` floor broke the `go 1.26` pin                      |
-  | Unreleased    | v0.12.0         | deliberate `go 1.27` re-pin (2026-12-11): v0.12.0 kept; the pin moved to its floor                      |
+  | go-retry      | go-error-family | Notes                                                                                                                           |
+  | ------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+  | v0.1.0–v0.3.1 | v0.9.x          | pre-audit; unverified                                                                                                           |
+  | v0.4.0        | v0.10.0         | family/code contract settled                                                                                                    |
+  | v0.5.0        | v0.10.0         | —                                                                                                                               |
+  | v0.6.0        | v0.10.0         | surface above; minor bumps of go-error-family within v0.x are accepted ad hoc                                                   |
+  | v0.6.1        | v0.10.1         | patch bump, no PR — daemon commit `9eb87ee` (see bump trace below); surface unchanged, gates green                              |
+  | v0.7.0        | v0.10.1         | options surface added; consumes no new go-error-family symbol                                                                   |
+  | v0.7.1        | v0.10.1         | docs/tooling patch; library code byte-identical to v0.7.0                                                                       |
+  | v0.8.0        | v0.11.0         | minor bump via daemon `e3c0492` (2026-09-29); surface grep unchanged (verified 2026-10-08), gates green                         |
+  | v0.9.0        | v0.11.0         | v0.12.0 (daemon, 2026-10-15) reverted: its `go 1.27` floor broke the `go 1.26` pin                                              |
+  | Unreleased    | v0.12.0         | deliberate `go 1.27` re-pin (2026-12-11): v0.12.0 kept; the pin moved to its floor; next cut v0.10.0 (minor: raised minimum Go) |
 
   Rule: a go-error-family **major** (post-v1) or any change to the surface
   above requires a go-retry minor bump and a new matrix row; the `RetryPolicy`
@@ -291,11 +291,22 @@ v1.0:
   contract, and a benchmark asserting nothing becomes a maintenance
   liability. Reopen only with a profiling trace showing `computeDelay` on a
   hot path. (Resolves the 2026-10-08 status report `§f.38`.)
+- **Doubled terminal message.** The promoted outer layer repeats the
+  terminal's message, so the exhaustion sentence appears twice in the error
+  string (README, "The last attempt's code is surfaced outermost"). Accepted
+  so every chain layer stays a native `error-family` error; revisit only after
+  consumer feedback on v0.9.0 or later, and then as an optional shorter
+  promoted-message constant. (Harvested 2026-12-12 from the 2026-10-27 22:10
+  report `§f.50`.)
 - **Doc-freshness scheduled CI job.** Run the doc gates (dprint, the
   marker/index gate once T45 lands, compare-links) on a schedule rather than
   only pre-push, so non-session writers cannot leave master stale between
   releases. Unscoped: schedule choice, failure routing, value vs the already-CI-gated
   dprint step. (Harvested 2026-09-17 from 08:47 §f.26 / 09:36 §f.12.)
+  Re-checked 2026-12-12: the docs-gates battery belongs in that job too. Four
+  of its gates sat red for five weeks because only BuildFlow runs it locally
+  (`nix run github:Artmann-Technologies/docs-gates -- run .`); re-check the
+  scope once T79 and T80 land.
 - **CI hardening ideas (unscoped, harvested 2026-09-16 from the 2026-09-14
   report §f).**
   - Remote-action input-allowlist test: the 6 pinned actions' inputs checked
@@ -371,6 +382,11 @@ status report.
   2026-09-16, owner): authorized** — after v0.7.0 ships, bump
   `go-cqrs-lite/middleware/v4` to it (the M9 sweep) without a further ask.
 
+  Scope question (raised 2026-10-28 `§g.2`, unanswered): the authorization
+  names `middleware/v4`; the consumer inventory under "Raw ideas" lists
+  fifteen further direct consumers. Bump them in the same sweep, or on
+  request?
+
 - **`.config/metadata.yaml`: keep or remove?** **Decided (asked 2026-09-16,
   owner): keep.** The external writer owns the file; the AGENTS do-not-edit
   note stands as the permanent convention, not a stopgap.
@@ -387,6 +403,9 @@ status report.
   uninformative (raised 2026-09-17 08:47 §g.1 and again 13:19 §f.18). Owner
   call: commit explicitly per task when authorized, constrain the daemon, or
   keep citations as "(daemon batch)". Cannot be decided agent-side.
+
+  Raised again 2026-12-11 and 2026-12-12: 37 heuristic commits carry two
+  sessions' work, and no `done at` hash names one reviewable change.
 
 - **Local dprint pinning posture.** CI pins 0.57.4 (`dprint/check`, version
   input); local runs float with nixpkgs (`nix run nixpkgs#dprint`) and aligned
@@ -406,6 +425,10 @@ status report.
   above the x/* floors, folding the pins in would no longer force a patch
   pin; the remaining question is whether tool dependencies belong in the
   library's `go.mod` at all.
+
+  If the nested module stays, its `go` line is the one pin without a guard
+  (`TestModuleGoDirectiveStaysPinned` reads the root `go.mod` only): an
+  optional follow-up, not a defect.
 
 - **Fleet lychee policy: authenticated checks or namespace exclusion?** This
   repo excludes the private LarsArtmann namespace in `lychee.toml` (guarded by
@@ -440,6 +463,20 @@ status report.
   push run to `-count=2`/`-count=3` costs roughly 1–2 extra minutes per
   push. Owner call (raised 2026-10-09 status report `§g.1`).
 
+- **Dependabot: merge path or noise?** Four of five Dependabot PRs (#2, #4,
+  #5, #7) were closed unmerged while the same bumps landed through daemon
+  commits, so the watcher's PRs neither gate nor carry the update; the v2.7
+  action bump that landed without its allowlist entry is what turned the
+  guard red from 2026-12-07. Owner call: merge the PRs from now on, disable
+  the watchers, or keep them as a watchlist (T42). (Raised 2026-12-11 status
+  report `§e.11`, `§f.18`.)
+
+- **Fleet audit of `.buildflow.yml` skips (owner call).** BuildFlow#77 is
+  fixed, so the go-mod-update skip no repo needs any more may still be
+  committed elsewhere. Owner call: sweep the fleet for those dispositions, or
+  leave each repo to notice on its own. (Raised 2026-10-27 22:08 report
+  `§f.16`.)
+
 _Decided (kept for the record): the repo deliberately uses raw `go` /
 `golangci-lint` commands instead of the LarsArtmann `flake.nix` convention —
 see `AGENTS.md` → Commands. Do not invent nix targets._
@@ -466,6 +503,12 @@ in the 2026-10-27 status reports). A Go 1.28 move is a fresh decision that
 repeats the sweep: both guard constants, every doc that states the pin, this
 record, a CHANGELOG entry. The 1.26 records above are kept for history only._
 
+_The decision stands by inference (the owner's 2026-11-29 sweep commit, the
+five-week-old root directive, the fleet state). An explicit owner
+confirmation was still being asked for on 2026-12-11 and 2026-12-12: if the
+answer is "hold 1.26", the sweep is reverted and go-error-family goes back to
+v0.11.0._
+
 _Decided (2026-10-27, owner): the repo carries **no `.buildflow.yml`** — it
 should need none. The file and its guard tests were removed; the go-line
 bump that made the skip necessary is filed upstream
@@ -480,6 +523,10 @@ the patch-floor concern is covered by go-mod-normalize's dependency-floor
 gate (`HeldBackByDepFloor`) plus go-version-auto-configure's detect-only
 warning. Until BuildFlow#77 lands, `buildflow update`/`--fix` may re-lose
 the pin: the guards trip, restore per `docs/engineering-notes.md`._
+_Corrected 2026-12-12: BuildFlow#77 is fixed (closed as completed 2026-11-04)
+and the deployed BuildFlow leaves a pinned go line alone, verified at source
+and in a scratch module (`docs/engineering-notes.md`, "The go-directive pin
+and the BuildFlow fight")._
 
 _Decided (kept for the record, 2026-09-13): no delay-sequence table in the
 README. Proposed repeatedly, never demanded; the formula is already documented
