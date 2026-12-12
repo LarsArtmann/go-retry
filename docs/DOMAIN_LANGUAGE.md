@@ -89,7 +89,7 @@ Every error carries a machine-readable string code. `go-retry`'s codes follow
 | `retry.invalid_initial_delay` | Rejection      | `InitialDelay must be positive, got <d>`       | `config.go` (`Validate`)           |
 | `retry.invalid_max_delay`     | Rejection      | `MaxDelay must be positive, got <d>`           | `config.go` (`Validate`)           |
 | `retry.invalid_multiplier`    | Rejection      | `Multiplier must be > 1, got <f>`              | `config.go` (`Validate`)           |
-| `retry.invalid_attempt`       | Rejection      | `attempt must be >= 1, got <n>`                | `backoff.go` (`ComputeDelay`)        |
+| `retry.invalid_attempt`       | Rejection      | `attempt must be >= 1, got <n>`                | `backoff.go` (`ComputeDelay`)      |
 
 Messages are single-sourced constants for the three terminal sentinels
 (`retry.go` const block) and formatted strings in `Validate`/`ComputeDelay`;
