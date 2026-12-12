@@ -63,6 +63,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   BuildFlow's `cue-vet` step rejected the valueless `push:` mapping); no
   behavior change on this single-branch repository.
   `.github/workflows/ci.yml`.
+- **Source and test files are split by theme.** No API or behavior change.
+  `retry.go` keeps the retry loop, the sentinels and the terminal-error
+  construction; the delay computation (`Backoff`, `ComputeDelay`,
+  `computeDelay`, `jitterValue`) moved to `backoff.go`. The test suite,
+  previously one 2571-line `retry_test.go`, lives in twelve themed files
+  (`context_test.go`, `promotion_test.go`, `callbacks_test.go`,
+  `options_test.go`, `value_test.go`, `backoff_test.go`, `fuzz_test.go`,
+  `jitter_test.go`, `config_test.go`, `example_test.go`, `stress_test.go`,
+  `helpers_test.go`), and the archive and status-index gates moved from
+  `docs_test.go` to `archive_test.go`. `TestFuzzCorpusMirrorsSeeds` now reads
+  the `f.Add` seeds from every test file, so the fuzz target no longer depends
+  on a file name, and two example doc comments that named `ExampleJitter_*`
+  now name their functions. `backoff.go`, `fuzz_test.go` (`fuzzSeedsFromSource`).
 
 ### Fixed
 
