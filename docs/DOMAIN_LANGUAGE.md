@@ -15,7 +15,7 @@ synonyms. Code is the source of truth — this glossary mirrors it.
   retries on top of the first call (`config.go` `Config`).
 - **Backoff** — the delay inserted _before_ a retry. Computed as
   `InitialDelay * Multiplier^(attempt-1)`, capped at `MaxDelay`
-  (`retry.go` `Backoff`; `ComputeDelay`).
+  (`backoff.go` `Backoff`; `ComputeDelay`).
 - **`DelayFunc`** — an optional callback that overrides the backoff delay for a
   single attempt. Receives the attempt number and the error from the failed
   attempt, so callers can honor server-provided delays (e.g. HTTP `Retry-After`)
@@ -24,7 +24,7 @@ synonyms. Code is the source of truth — this glossary mirrors it.
 - **Jitter** — random noise added _on top of_ the capped backoff delay, up to
   50% of it. **Additive, not symmetric**: the actual wait lands in
   `[delay, min(delay * 1.5, MaxDelay)]`, never below the base delay and never
-  above the cap (`retry.go` `computeDelay`).
+  above the cap (`backoff.go` `computeDelay`).
 - **Exhaustion** — the state where all `MaxAttempts` have been spent without a
   success. `Do` then fires `OnExhausted` and returns an error wrapping
   `ErrExhausted` (`retry.go` `Do`).
@@ -89,7 +89,7 @@ Every error carries a machine-readable string code. `go-retry`'s codes follow
 | `retry.invalid_initial_delay` | Rejection      | `InitialDelay must be positive, got <d>`       | `config.go` (`Validate`)           |
 | `retry.invalid_max_delay`     | Rejection      | `MaxDelay must be positive, got <d>`           | `config.go` (`Validate`)           |
 | `retry.invalid_multiplier`    | Rejection      | `Multiplier must be > 1, got <f>`              | `config.go` (`Validate`)           |
-| `retry.invalid_attempt`       | Rejection      | `attempt must be >= 1, got <n>`                | `retry.go` (`ComputeDelay`)        |
+| `retry.invalid_attempt`       | Rejection      | `attempt must be >= 1, got <n>`                | `backoff.go` (`ComputeDelay`)        |
 
 Messages are single-sourced constants for the three terminal sentinels
 (`retry.go` const block) and formatted strings in `Validate`/`ComputeDelay`;
