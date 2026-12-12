@@ -34,6 +34,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `TestStructureLinterKeepsFlatPreset` fails when the linter config loses the
   preset that lets the single-package library live at the repo root.
   `dispositions_test.go` (`TestStructureLinterKeepsFlatPreset`).
+- **Release order and scan toolchain are written down.** The Session Ritual in
+  `AGENTS.md` now carries the release sequence (cut CHANGELOG, battery,
+  commit, local annotated tag, doc battery, CI green on the tag commit, push
+  tag, proxy and `go get` checks, GitHub release, annotate) and the rule to
+  run `govulncheck` under the newest patch of the pinned Go minor; both had
+  been re-derived from memory at every cut since 2026-10-27. `AGENTS.md`.
+- **Known consumers are inventoried.** `ROADMAP.md` lists the twenty-two
+  modules that import the package directly (all on `go 1.27` or later), the
+  ninety that reach it indirectly, and the cost of the raised floor for a
+  `go 1.26` module, measured on a scratch consumer: `go mod tidy` raises its
+  directive, and a Go 1.26 toolchain then refuses the build. `ROADMAP.md`.
 
 ### Changed
 
@@ -105,6 +116,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   place, a stale hash changed no output, and the standalone tool hides those
   clones with or without them. Both scans are empty now. `helpers_test.go`
   (`contextEndingScenario`).
+- **BuildFlow's go-line fix is reflected in the docs.** BuildFlow#77 closed
+  as fixed on 2026-11-04: `go-mod-update` leaves a go line below the installed
+  toolchain alone unless a repo opts in. The warning that a `buildflow
+  update` run may re-lose the pin is gone; what still moves the directive is
+  a dependency's floor inside `go get`. Verified at source at BuildFlow
+  `b4156bb` and in a scratch module. `docs/engineering-notes.md`.
 
 ### Fixed
 
