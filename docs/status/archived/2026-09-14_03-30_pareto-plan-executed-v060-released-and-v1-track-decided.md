@@ -289,7 +289,7 @@ styled HTML dashboard — override honored, not propagated).
     map to new input classes (standing practice; the dispatch run found
     ≈43 new interesting inputs in cache, not corpus).~~ → covered: standing
     practice already pinned by the AGENTS corpus↔seeds gotcha and its
-    enforcing test; no new action.
+    enforcing test; no new action. **adopted — standing practice; the AGENTS.md corpus↔seeds gotcha and `TestFuzzCorpusMirrorsSeeds` still pin it (read 2026-12-13).**
 35. ~~`[DOC]` `docs/status/README.md`: add this report's row with its State
     column set, keeping the index honest.~~ done this pass: annotated +
     archived + indexed (2026-09-16).
@@ -337,7 +337,7 @@ styled HTML dashboard — override honored, not propagated).
     annotate per section and commit per section so the daemon's snapshots
     stay bisectable (this session had one 101-insertion blob).~~ Applied
     this pass: section-sized batches (§b/§g, then §f.1–17, §f.18–34,
-    §f.35–50).
+    §f.35–50). **adopted — applied that pass in section-sized batches.**
 50. ~~`[ROADMAP]` Revisit "Imported by: 0" after the consumer sweep — the v1.0
     API-freeze claim is stronger once ≥1 real consumer pins v0.6.0.~~ →
     routed to TODO_LIST T23 (folded into the consumer sweep).

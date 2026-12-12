@@ -271,7 +271,7 @@ Ordered by impact; the first block is the open TODO_LIST verbatim.
     render-diff — this pass verified status reports and one plan fully;
     the other two plans got full-file counts only.~~ covered by the static
     gates (they scan every repo `.md` including `docs/planning/`, v0.8.0);
-    the 2026-10-08 plan was annotated and archived under them 2026-10-27.
+    the 2026-10-08 plan was annotated and archived under them 2026-10-27. **resolved — covered by the static gates.**
 18. ~~Verify the archived HTML report renders its Status column correctly on
     GitHub (it is HTML — GitHub sanitizes some markup; never actually
     checked).~~ resolved: closed by T45's design call — the HTML report is

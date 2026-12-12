@@ -58,7 +58,7 @@ styled HTML dashboard — override honored, not propagated).
 4. ~~**Annotation hash attribution is coarse.** Verdicts for ROADMAP/TODO_LIST
    work cite "this pass" + TODO IDs rather than per-edit hashes — the daemon
    batches multi-file commits, making per-edit attribution impractical (same
-   accepted limitation as the 14:48 pass, noted there as §b.6).~~ **— accepted limitation**: verdicts cite the pass or a batched commit; per-edit attribution stays impractical (standing repo convention).
+   accepted limitation as the 14:48 pass, noted there as §b.6).~~ **— accepted limitation**: verdicts cite the pass or a batched commit; per-edit attribution stays impractical (standing repo convention). **adopted — accepted limitation, standing convention (confirmed 2026-12-13).**
 5. ~~**§b.1/§b.3/§c.1–5 of the archived report remain unmarked.** Deliberate
    (still-accurate narrative), but their routing pointers (T22/T23/T24) live
    only in TODO_LIST, not inline where a skimming reader would see them.~~ **— done** (this pass): the archived report's remaining §b/§c items are resolved inline.
