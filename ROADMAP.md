@@ -246,7 +246,30 @@ v1.0:
   AGENTS verify-then-merge flow) SHA-verifies each action/gomod change,
   runs the gates, merges when green, and appends a bump-trace line above.
   No one edits the pin by hand. The v0.10.1 bump predates a working gomod
-  PR and landed via the daemon instead (see the trace).
+  PR and landed via the daemon instead (see the trace). Practice since then
+  (measured 2026-12-12): PRs #2, #4, #5 and #7 were closed unmerged and the
+  same bumps landed through daemon commits, so the watcher's PRs neither gate
+  nor carry an update — the policy question is under Open questions.
+- **Known consumers and the cost of the raised floor (inventory 2026-12-12).**
+  Measured on the local fleet; pkg.go.dev counts four importing modules.
+  Twenty-two modules import the package directly, all on v0.9.0 and all
+  declaring `go 1.27` or a later patch: `go-cqrs-lite/middleware/v4` (the
+  CQRS wrapper the service trees inherit), `go-taskqueue` (`internal/retryx`,
+  `internal/executor`, `internal/worker`), `go-paperless`, `bank-sync`
+  (`bankclient-go`, `mercury-go`, `qonto-go`), `browser-history/api`,
+  `ChastityAPI`, `crush-daily`, `CV` (root and `career-pipeline`), `dnsblockd`,
+  `file-and-image-renamer`, `go-commit`, `lead-engine`, `media-atlas`,
+  `profileagent/cloudbrowser`, `webphone`, `wise-go`. Ninety further modules
+  reach it indirectly at v0.9.0, through those libraries. Three tools name the
+  module without importing it: `library-policy` (it bans `sethvargo/go-retry`
+  in favor of this module), the `doc-check` recipe in go-cqrs-lite, and the
+  `stack-selection` skill's validator fixture (v0.8.0, `go 1.26`).
+  **Cost of the raised floor (drilled 2026-12-12):** a module on `go 1.26`
+  that takes the next release has its directive raised to `go 1.27` by
+  `go mod tidy`, and a Go 1.26 toolchain then fails with `requires go >=
+  1.27`. No known first-party consumer is affected; external consumers of
+  the public module cannot be inventoried, and v0.9.0 is the last release
+  that builds on a `go 1.26` module.
 - **CI hardening ideas (unscoped).** A periodic `-race` fuzz short-run
   (throughput vs concurrency-bug tradeoff); pinning the govulncheck action's
   internal `go install …@latest` posture; an auto-PR loop that lands fuzz

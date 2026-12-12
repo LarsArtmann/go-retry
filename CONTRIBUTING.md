@@ -109,6 +109,11 @@ fails `golangci-lint run` / CI:
   `*emphasis*` or ragged tables, `dprint fmt` rewrites them; that drift in a
   diff you didn't author is dprint at work, not vandalism.
 
+Run `dprint fmt` immediately after a markdown edit, before the next one: the
+auto-commit daemon commits within minutes and pushes, and on 2026-12-12 it
+pushed a table that was one cell out of alignment (`a59c1f4`, red lint job)
+while the formatted version sat in the next commit.
+
 ## Lint policy
 
 The committed [`.golangci.yml`](.golangci.yml) enables the standard default
@@ -143,6 +148,10 @@ that fixture instead of copying a setup into a new test.
 `mnd` and `exhaustruct_v5` are excluded from `*_test.go` (see
 `.golangci.yml`), where partial struct literals and bare scalars are
 legitimate.
+
+The editor's Go LSP can show stale diagnostics; `golangci-lint run ./...` from
+the shell is the truth (2026-12-12: three LSP warnings on `citations_test.go`
+against `0 issues.` from the CLI).
 
 ## Config-disposition guard tests
 

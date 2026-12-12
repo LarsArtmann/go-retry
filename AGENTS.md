@@ -124,10 +124,9 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   owner's 2026-11-29 fleet sweep; `dispositions_test.go` guards it on three sides
   through one constant `pinnedGoVersion`: `go.mod`, the dependency floor, and the
   version the living docs state); there is deliberately **no `.buildflow.yml`**
-  (owner decision 2026-10-27). BuildFlow's `go-mod-update` bumps the directive to
-  the installed minor and its rewriters strip patch-form floors — both filed
-  upstream (links in `ROADMAP.md`); a 1.28 toolchain re-arms the bump: guards
-  trip, restore per `docs/engineering-notes.md`; the structure linter's
+  (owner decision 2026-10-27). BuildFlow no longer bumps a pinned go line
+  (BuildFlow#77 is fixed); only a dependency floor moves it, through `go get`:
+  guards trip = re-pin decision, never a constant edit. The structure linter's
   `go-version` rule is detect-only (no suppression); `tools/go.mod` is at 1.27.
 - **No `flake.nix` despite the global AGENTS.md convention.** Do not invent nix
   targets. Same stance for go-auto-upgrade's `lo.Map` suggestion: adding
