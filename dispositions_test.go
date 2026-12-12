@@ -50,15 +50,110 @@ func TestTerminalSentinelsStayInterfaceTyped(t *testing.T) {
 	}
 }
 
+// pinnedGoVersion is the Go directive this module pins and the single source
+// for every pin guard: `go.mod` (TestModuleGoDirectiveStaysPinned), the
+// go-error-family floor (TestErrorFamilyFloorStaysWithinGoPin) and the living
+// docs (TestLivingDocsStateThePinnedGoVersion) all compare against it. A real
+// re-pin changes this constant and every doc that states the version in the
+// same change.
+const pinnedGoVersion = "1.27"
+
+// TestModuleGoDirectiveStaysPinned guards the module's Go directive against
+// silent re-pinning by external tooling. The repo deliberately declares the
+// relaxed major.minor pin (never a patch pin) and every living doc states that
+// version, so a writer bumping go.mod without those docs would otherwise drift
+// the two apart unnoticed.
+func TestModuleGoDirectiveStaysPinned(t *testing.T) {
+	t.Parallel()
+
+	data, err := os.ReadFile("go.mod")
+	if err != nil {
+		t.Fatalf("read go.mod: %v", err)
+	}
+
+	directive := regexp.MustCompile(`(?m)^go (\S+)$`).FindStringSubmatch(string(data))
+	if directive == nil {
+		t.Fatal("go.mod has no `go` directive line")
+	}
+
+	if directive[1] != pinnedGoVersion {
+		t.Fatalf(
+			"go.mod declares `go %s`, want `go %s`: re-pin intentionally — change pinnedGoVersion and every doc that states the version — never silence this guard",
+			directive[1],
+			pinnedGoVersion,
+		)
+	}
+}
+
+// pinnedGoVersionClaim is one living doc plus the sentence in it that states
+// the Go pin; the claim's first capture group is the stated version.
+type pinnedGoVersionClaim struct {
+	file  string
+	claim *regexp.Regexp
+}
+
+// pinnedGoVersionClaims anchors the docs half of the go pin to exact wording,
+// because a generic `go (\d+.\d+)` scan cannot tell a current-state claim from
+// a dated history note. Historical records (the CHANGELOG, status reports and
+// the ROADMAP narratives) legitimately state older versions and are not listed.
+var pinnedGoVersionClaims = []pinnedGoVersionClaim{
+	{file: "README.md", claim: regexp.MustCompile(`Requires \*\*Go (\S+)\*\* or later`)},
+	{file: "CONTRIBUTING.md", claim: regexp.MustCompile(`\*\*Go (\S+)\*\* or later \(` + "`go.mod` pins the toolchain")},
+	{file: "FEATURES.md", claim: regexp.MustCompile("relaxed `go (\\S+)` that the living docs state")},
+	{file: "AGENTS.md", claim: regexp.MustCompile("go directive is pinned at `go (\\S+)`")},
+	{file: ".go-structure-linter.yaml", claim: regexp.MustCompile(`pinned at (\d+\.\d+)`)},
+	{file: "docs/engineering-notes.md", claim: regexp.MustCompile("The module pins `go (\\S+)` in `go.mod`")},
+}
+
+// TestLivingDocsStateThePinnedGoVersion guards the docs half of the go pin.
+// TestModuleGoDirectiveStaysPinned guards `go.mod`; until 2026-12-11 nothing
+// compared the docs with it, so they stated `go 1.26` for five weeks while
+// `go.mod` said `go 1.27`. A claim that states another version is drift, and
+// a claim that no longer matches means the guard went blind, so both fail.
+func TestLivingDocsStateThePinnedGoVersion(t *testing.T) {
+	t.Parallel()
+
+	for _, doc := range pinnedGoVersionClaims {
+		t.Run(doc.file, func(t *testing.T) {
+			t.Parallel()
+
+			data, err := os.ReadFile(doc.file)
+			if err != nil {
+				t.Fatalf("read %s: %v", doc.file, err)
+			}
+
+			claims := doc.claim.FindAllStringSubmatch(string(data), -1)
+			if len(claims) == 0 {
+				t.Fatalf(
+					"%s no longer matches %q, the sentence that states the Go pin: the guard is blind — re-anchor the claim to the sentence that now states the version",
+					doc.file,
+					doc.claim.String(),
+				)
+			}
+
+			for _, claim := range claims {
+				if claim[1] != pinnedGoVersion {
+					t.Errorf(
+						"%s states go %s, want go %s: a re-pin changes go.mod, pinnedGoVersion and every living doc in the same change",
+						doc.file,
+						claim[1],
+						pinnedGoVersion,
+					)
+				}
+			}
+		})
+	}
+}
+
 // TestErrorFamilyFloorStaysWithinGoPin guards the dependency side of the
-// go 1.27 pin: go-error-family must not declare a go directive above 1.27,
-// because a dependency's floor forces this module's directive to rise and
-// breaks every doc that states go 1.27. If it fires, re-pin deliberately (or
-// bump the pin with the full doc sweep) instead of silencing the test.
+// go pin: go-error-family must not declare a go directive above
+// pinnedGoVersion, because a dependency's floor forces this module's
+// directive to rise and breaks every doc that states the pin. If it fires,
+// re-pin deliberately (with the full doc sweep) instead of silencing the test.
 func TestErrorFamilyFloorStaysWithinGoPin(t *testing.T) {
 	t.Parallel()
 
-	const wantMinor = 27
+	pinMajor, pinMinor := goMajorMinor(t, pinnedGoVersion)
 
 	const dep = "github.com/larsartmann/go-error-family"
 
@@ -67,32 +162,39 @@ func TestErrorFamilyFloorStaysWithinGoPin(t *testing.T) {
 		t.Fatalf("go list go-error-family GoVersion: %v", err)
 	}
 
-	version := strings.TrimSpace(string(output))
+	major, minor := goMajorMinor(t, strings.TrimSpace(string(output)))
+
+	if major != pinMajor || minor > pinMinor {
+		t.Fatalf(
+			"go-error-family declares go %d.%d, want at most go %s: its floor forces this module's directive to rise; re-pin deliberately and update every doc that states go %s",
+			major,
+			minor,
+			pinnedGoVersion,
+			pinnedGoVersion,
+		)
+	}
+}
+
+// goMajorMinor parses the leading major.minor of a go directive value.
+func goMajorMinor(t *testing.T, version string) (int, int) {
+	t.Helper()
 
 	match := regexp.MustCompile(`^(\d+)\.(\d+)`).FindStringSubmatch(version)
 	if match == nil {
-		t.Fatalf("go-error-family declares unparsable go version %q", version)
+		t.Fatalf("unparsable go version %q: want major.minor", version)
 	}
 
 	major, err := strconv.Atoi(match[1])
 	if err != nil {
-		t.Fatalf("parse go-error-family major version %q: %v", match[1], err)
+		t.Fatalf("parse major of go version %q: %v", version, err)
 	}
 
 	minor, err := strconv.Atoi(match[2])
 	if err != nil {
-		t.Fatalf("parse go-error-family minor version %q: %v", match[2], err)
+		t.Fatalf("parse minor of go version %q: %v", version, err)
 	}
 
-	if major != 1 || minor > wantMinor {
-		t.Fatalf(
-			"go-error-family declares go %d.%d, want at most go 1.%d: its floor forces this module's directive to rise; re-pin deliberately and update every doc that states go 1.%d",
-			major,
-			minor,
-			wantMinor,
-			wantMinor,
-		)
-	}
+	return major, minor
 }
 
 // TestLycheeExcludesPrivateNamespace guards the `lychee.toml` disposition:
