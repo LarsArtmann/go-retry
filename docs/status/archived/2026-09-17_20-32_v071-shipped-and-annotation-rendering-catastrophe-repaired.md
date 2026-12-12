@@ -227,9 +227,9 @@ Ordered by impact; the first block is the open TODO_LIST verbatim.
    surface (tools module, dprint action, three Dependabot groups).~~ done
    2026-10-27 (Security Practices section; claims verified against `ci.yml`
    and `dependabot.yml`; SLA numbers await owner sign-off — ROADMAP OQ).
-7. **T51 (P3)** — safe probe fixtures so guard drills never touch live
-   `.github/workflows/`.
-   → routed to TODO_LIST.md (T51, still open 2026-10-27).
+7. ~~**T51 (P3)** — safe probe fixtures so guard drills never touch live~~ done — retired 2026-12-12 as satisfied by the drill rule in `CONTRIBUTING.md` (copy the tree, mutate the copy, run the guard there); T51 left the TODO_LIST in the 2026-12-12 harvest
+   ~~`.github/workflows/`.~~
+   ~~→ routed to TODO_LIST.md (T51, still open 2026-10-27).~~
 8. **T52 (P3)** — index/backlog conventions (planning State column, standing
    Verdict/Status format, planning README, keep "Last harvested" current).
    → routed to TODO_LIST.md (T52, still open 2026-10-27).

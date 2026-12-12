@@ -122,8 +122,8 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
 1. BuildFlow: decide the fleet default for `emit-suppressed-accepted` (honor
    accept directives by default, or warn when directives exist and the option
    is off). Unblocks removing this repo's opt-in if the default flips. **→ external to this repo: a BuildFlow-repo decision**
-2. BuildFlow: surface dead directives (stale hashes) in the provider path, not
-   only the CLI. **→ external to this repo: a BuildFlow provider-path change**
+2. ~~BuildFlow: surface dead directives (stale hashes) in the provider path, not~~ done — moot here since 2026-12-12 — the dead-directive experiment (T92) showed the accept directives changed no output, so this repo removed its three; no directive remains whose staleness a provider path could surface
+   ~~only the CLI. **→ external to this repo: a BuildFlow provider-path change**~~
 3. go-retry: run the dead-directive experiment locally (flip one hash byte,
    observe what buildflow reports, restore) and record the answer in
    `docs/engineering-notes.md`. **→ routed to TODO_LIST.md (T92, harvested 2026-10-27)**
