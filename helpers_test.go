@@ -87,8 +87,8 @@ func contextDeadlineDuringBackoff() (context.Context, context.CancelFunc) {
 // instead of four hand-copied setups leaves no clone group to accept.
 type contextEndingScenario struct {
 	newContext func() (context.Context, context.CancelFunc)
-	transient error
-	cfg       retry.Config
+	transient  error
+	cfg        retry.Config
 }
 
 // canceledDuringBackoffScenario returns the cancel variant of the scenario.
@@ -108,8 +108,8 @@ func newContextEndingScenario(
 ) contextEndingScenario {
 	return contextEndingScenario{
 		newContext: newContext,
-		transient: errorfamily.NewTransient("test.transient", "fail"),
-		cfg:       longBackoffConfig(),
+		transient:  errorfamily.NewTransient("test.transient", "fail"),
+		cfg:        longBackoffConfig(),
 	}
 }
 
