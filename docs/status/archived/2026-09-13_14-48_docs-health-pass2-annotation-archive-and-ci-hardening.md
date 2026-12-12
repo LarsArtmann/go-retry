@@ -241,7 +241,7 @@ commits); all gates green; both status reports annotated and archived;
     (verified from pinned action source; ROADMAP record).
 27. ~~`[ROADMAP]` Auto-PR loop: fuzz crasher → PR into `testdata/fuzz/`.~~
     designed, build deferred to first crasher (permissions cost recorded;
-    ROADMAP record).
+    ROADMAP record). **→ routed to ROADMAP**
 28. ~~`[ROADMAP]` Try `go test -shuffle=on` locally before proposing CI
     adoption (cheap order-dependency probe).~~ done: adopted (5 shuffled + 4
     fixed-seed runs green; CI test job now `-shuffle=on`, `518e6ca`).
@@ -263,7 +263,7 @@ commits); all gates green; both status reports annotated and archived;
     WORTH_CONSIDERING).~~ done: stay count-based (`MaxDelay` recipe for
     callers; FEATURES marked).
 36. ~~`[ROADMAP]` Docs website (Astro/Starlight) — post-API-freeze only.~~
-    preconditions priced (ROADMAP checklist); launch remains post-v1.0.
+    preconditions priced (ROADMAP checklist); launch remains post-v1.0. **→ routed to ROADMAP**
 37. ~~`[WISEGO]` Failsafe→go-retry adoption spike (other repo).~~ **— Won't implement here** (care of the wise-go repo).
 38. ~~`[WISEGO]` wise-go v1.0.0 tag (owner-gated).~~ **— Won't implement here** (care of the wise-go repo).
 39. ~~`[WISEGO]` wise-go sandbox integration tests (API-key-gated).~~ **— Won't implement here** (care of the wise-go repo).
