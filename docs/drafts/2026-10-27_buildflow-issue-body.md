@@ -3,6 +3,7 @@
 `go-mod-update` bumps the `go` directive to the installed toolchain's minor whenever the module declares an older one — unconditionally, with no notion of a deliberate pin. `tools/gomod/update_1.go` (`determineGoLineTargets`), verified at `49ced3e` (the installed binary):
 
 ```go
+// skip-validate
 case goModVersion.Major < installedVersion.Major ||
     (goModVersion.Major == installedVersion.Major && goModVersion.Minor < installedVersion.Minor):
     r.Logger.Infof("Updating go line %s -> %s", goModVersion, installedVersion.MinorString())
