@@ -12,19 +12,12 @@ import (
 )
 
 func TestDo_ContextCancellationDuringBackoff(t *testing.T) {
-	// Setup intentionally mirrors TestDo_OnExhaustedNotCalledOnCancel: same
-	// cancel-mid-backoff scenario, different pinned behavior.
-	// art-dupl:accept 1c7e182f8fd72922
 	t.Parallel()
 
-	ctx, cancel := contextCanceledDuringBackoff()
-	defer cancel()
+	scenario := canceledDuringBackoffScenario()
+	defer scenario.cancel()
 
-	transient := errorfamily.NewTransient("test.transient", "fail")
-
-	cfg := longBackoffConfig()
-
-	err := runAlwaysFailing(ctx, cfg, transient)
+	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
 
 	if !errors.Is(err, retry.ErrCanceled) {
 		t.Fatalf("expected ErrCanceled, got %v", err)
@@ -40,19 +33,12 @@ func TestDo_ContextCancellationDuringBackoff(t *testing.T) {
 }
 
 func TestDo_DeadlineExceededDuringBackoff(t *testing.T) {
-	// Setup intentionally mirrors TestDo_OnExhaustedNotCalledOnDeadline: same
-	// deadline-mid-backoff scenario, different pinned behavior.
-	// art-dupl:accept 3cf304f8e1f9a926
 	t.Parallel()
 
-	ctx, cancel := contextDeadlineDuringBackoff()
-	defer cancel()
+	scenario := deadlineDuringBackoffScenario()
+	defer scenario.cancel()
 
-	transient := errorfamily.NewTransient("test.transient", "fail")
-
-	cfg := longBackoffConfig()
-
-	err := runAlwaysFailing(ctx, cfg, transient)
+	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
 
 	if !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatalf("expected context.DeadlineExceeded in chain, got %v", err)
@@ -66,7 +52,7 @@ func TestDo_DeadlineExceededDuringBackoff(t *testing.T) {
 		t.Fatalf("deadline must not match ErrCanceled, got %v", err)
 	}
 
-	if !errors.Is(err, transient) {
+	if !errors.Is(err, scenario.transient) {
 		t.Fatalf("expected last attempt error in chain, got %v", err)
 	}
 }
