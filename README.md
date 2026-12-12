@@ -256,10 +256,12 @@ go test -cover ./...       # coverage (currently 100%)
 ./scripts/check-docs.sh    # doc battery: guard tests + dprint + compare-links
 ```
 
-CI (`.github/workflows/ci.yml`) runs `go vet` and the race-detector tests
-(shuffled with `-shuffle=on`), lints — including an
-[actionlint](https://github.com/rhysd/actionlint) workflow-schema gate — runs
-a `govulncheck` vulnerability scan, and enforces a **95% coverage
+CI (`.github/workflows/ci.yml`) runs on every push to `master` and every pull
+request against it: `go vet` and the race-detector tests (shuffled with
+`-shuffle=on`), lints — including an
+[actionlint](https://github.com/rhysd/actionlint) workflow-schema gate — a
+`govulncheck` vulnerability scan, a check that every CHANGELOG compare link
+resolves to a real tag, and a **95% coverage
 floor** — local coverage sits at 100%, the floor leaves deliberate room for
 hard-to-test edges. A separate daily workflow (`.github/workflows/fuzz.yml`)
 fuzzes `FuzzComputeDelayNeverPanics` for 30 minutes and uploads any crash

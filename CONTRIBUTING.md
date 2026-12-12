@@ -42,8 +42,8 @@ tails). Read it once; run it always. Two rituals from it deserve emphasis:
   guard tests (strikethrough rendering, archive verdicts, index consistency),
   the dprint format check, and
   [`scripts/check-compare-links.sh`](scripts/check-compare-links.sh), which
-  fails on a malformed or poisoned compare link and is part of the release
-  ritual.
+  fails on a malformed or poisoned compare link. CI runs the same check in
+  the lint job, so a poisoned link fails the push, not the release.
 - **Annotate as you land** — when a change completes an item from a plan or
   status report, the row gets its `done at <hash>` verdict **in the same
   change**, citing only the final hash of the work (never an intermediate

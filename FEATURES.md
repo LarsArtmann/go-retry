@@ -253,8 +253,10 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   lints via golangci-lint (version pinned in `.github/workflows/ci.yml`)
   behind an [actionlint](https://github.com/rhysd/actionlint)
   workflow-schema gate (built from the `tools/go.mod` pin), checks formatting
-  with dprint, and enforces a 95%
-  coverage floor on every push and pull request; each job carries a
+  with dprint, verifies every CHANGELOG compare-link tag pair against the
+  fetched tags, and enforces a 95%
+  coverage floor on every push to `master` and every pull request against
+  it; each job carries a
   10-minute timeout and pushes to the same ref cancel superseded runs.
   Verified green on real runners for the v0.8.0 tag commit (runs 37836295244
   master and 37836297624 tag, 2026-10-08 — both exercising the tools-pinned
