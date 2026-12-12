@@ -122,6 +122,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   update` run may re-lose the pin is gone; what still moves the directive is
   a dependency's floor inside `go get`. Verified at source at BuildFlow
   `b4156bb` and in a scratch module. `docs/engineering-notes.md`.
+- **The nested `tools/` module carries the license file.** `go-licenses`
+  reported `Unknown` for `github.com/larsartmann/go-retry/tools` because the
+  directory had no LICENSE; it now holds the same MIT text as the root, and
+  the report names MIT.
 
 ### Fixed
 
