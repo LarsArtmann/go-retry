@@ -213,87 +213,87 @@ T77–T94 — 24 rows, all evidence-cited in `TODO_LIST.md`).
    ~~suppression once the deployed structure-linter is ≥ v0.11.3.~~
 10. **T86 (P3)** — go-paperless: retire the `errors.AsType` workaround in **→ routed to TODO_LIST, the "go-paperless: retire the `errors.AsType` chain-digging workaround in its consumer docs" row**
     its consumer docs (the promotion is the fix it waited for).
-11. **T87 (P3)** — `ExampleDoWithValue` error-surface example (promoted code
+11. **T87 (P3)** — `ExampleDoWithValue` error-surface example (promoted code **→ routed to TODO_LIST, the "`ExampleDoWithValue` error-surface example: show the promoted outermost code on failure" row**
     on failure).
-12. **T88 (P3)** — adopt `errorfamilytest.AssertCode`/`AssertFamily` in the
+12. **T88 (P3)** — adopt `errorfamilytest.AssertCode`/`AssertFamily` in the **→ routed to TODO_LIST, the "Adopt `errorfamilytest.AssertCode`/`AssertFamily` in the promotion tests" row**
     promotion tests.
-13. **T89 (P3)** — benchmark the extra terminal-error allocation.
-14. **T90 (P3)** — stress harness: fold the DoWithValue check into the same
+13. **T89 (P3)** — benchmark the extra terminal-error allocation. **→ routed to TODO_LIST, the "Benchmark the extra terminal-error allocation" row**
+14. **T90 (P3)** — stress harness: fold the DoWithValue check into the same **→ routed to TODO_LIST, the "Stress harness: fold the `DoWithValue` consistency check into the same loop" row**
     loop (halves harness cost).
-15. **T91 (P3)** — go-cqrs-lite docs sweep for the stale go.work claim.
-16. **T92 (P3)** — the dead-directive experiment, recorded in
-    engineering-notes.
-17. **T93 (P3)** — one-line comment on `TestDo_PreCanceledContextReturnsErrCanceled`
-    (why hand-rolled values, not `longBackoffConfig()`).
-18. **T94 (P3)** — make clone-hash drift loud (directive-line guard or
-    strict art-dupl invocation); re-decide warnings-don't-gate in the same
-    change.
-19. **T42 (P3)** — Dependabot watchlist: next actions-group PR, post-merge
+15. ~~**T91 (P3)** — go-cqrs-lite docs sweep for the stale go.work claim.~~ done — nothing to fix: the committed go.work of go-cqrs-lite does not list go-retry and no living doc there claims it does (checked 2026-12-12)
+16. ~~**T92 (P3)** — the dead-directive experiment, recorded in~~ done — recorded in `docs/engineering-notes.md`, section "The art-dupl accept directives guarded nothing" (2026-12-12)
+    ~~engineering-notes.~~
+17. ~~**T93 (P3)** — one-line comment on `TestDo_PreCanceledContextReturnsErrCanceled`~~ done — the comment is in `context_test.go` (`TestDo_PreCanceledContextReturnsErrCanceled`)
+    ~~(why hand-rolled values, not `longBackoffConfig()`).~~
+18. ~~**T94 (P3)** — make clone-hash drift loud (directive-line guard or~~ done — the directives and the clones are gone; both art-dupl scans report nothing (2026-12-12)
+    ~~strict art-dupl invocation); re-decide warnings-don't-gate in the same~~
+    ~~change.~~
+19. **T42 (P3)** — Dependabot watchlist: next actions-group PR, post-merge **→ routed to TODO_LIST, the "Dependabot watchlist: observe the post-merge auto-rebase when the next actions-group PR opens" row**
     auto-rebase, the `/tools` bump flow end-to-end.
-20. **T51 (P3)** — safe probe fixtures for guard drills.
-21. **T52 (P3)** — index/backlog conventions (planning State column,
+20. ~~**T51 (P3)** — safe probe fixtures for guard drills.~~ done — the scratch-copy drill procedure is documented in CONTRIBUTING (2026-12-12); no fixture is needed
+21. **T52 (P3)** — index/backlog conventions (planning State column, **→ routed to TODO_LIST, the "Index/backlog conventions: a State convention for planning-file rows" row**
     Verdict/Status format, planning README).
-22. **T53 (P3)** — sweep archived plans for dangling `done at` hashes.
-23. **T54 (P3)** — go-directive guard's docs-match half (living docs' stated
-    Go version vs `go.mod`).
-24. **T60 (P3)** — rebuild/reinstall the BuildFlow binary; doctor.
-25. Confirm the nightly stress run green on 2026-10-28 04:33 UTC (first
-    post-fix execution) and record it in FEATURES' stress row.
-26. Finish the concurrent session's tails: the upstream links in ROADMAP
-    that the CHANGELOG entry promises, and the two issue drafts in
-    `docs/drafts/` (fold into T85 when filing).
-27. Decide the go-pin endgame (ROADMAP owner question) — now re-priced by
-    the BuildFlow config removal (see §g3).
-28. Decide the SECURITY.md response-time numbers (ROADMAP owner question);
+22. **T53 (P3)** — sweep archived plans for dangling `done at` hashes. **→ routed to TODO_LIST, the "hashes that point at unreachable pre-amend objects" row**
+23. ~~**T54 (P3)** — go-directive guard's docs-match half (living docs' stated~~ done at `70ae0ef`
+    ~~Go version vs `go.mod`).~~
+24. **T60 (P3)** — rebuild/reinstall the BuildFlow binary; doctor. **→ routed to TODO_LIST, the "Rebuild/reinstall the BuildFlow binary after concurrent sessions settle" row**
+25. ~~Confirm the nightly stress run green on 2026-10-28 04:33 UTC (first~~ done — the first post-restore run was the expected green (notes, "Small verified facts")
+    ~~post-fix execution) and record it in FEATURES' stress row.~~
+26. ~~Finish the concurrent session's tails: the upstream links in ROADMAP~~ done — ROADMAP carries the BuildFlow#77 link; the issue was filed on 2026-10-27
+    ~~that the CHANGELOG entry promises, and the two issue drafts in~~
+    ~~`docs/drafts/` (fold into T85 when filing).~~
+27. ~~Decide the go-pin endgame (ROADMAP owner question) — now re-priced by~~ done — decided 2026-12-11, re-pin to `go 1.27` (ROADMAP decided record)
+    ~~the BuildFlow config removal (see §g3).~~
+28. Decide the SECURITY.md response-time numbers (ROADMAP owner question); **→ routed to ROADMAP Open questions, the "SECURITY.md response-time numbers" question**
     edit or keep the committed sentence.
-29. Decide the per-push flake net (`-count=2`/`3` vs nightly-only; ROADMAP
+29. Decide the per-push flake net (`-count=2`/`3` vs nightly-only; ROADMAP **→ routed to ROADMAP Open questions, the "raise CI repetition or keep nightly-only" question**
     owner question).
-30. Fourth docs-health point (trend): rerun this audit shape and compute
-    the drift rate against today's inline scores (Accuracy 7.0, Fitness
-    7.75 as-found).
-31. Re-verify AGENTS stays at ≤220 lines / ≤20 gotcha rows on the next
-    gotcha (one-in-one-out, now written into the header).
-32. Consider a `docs/status/` convention for concurrent-session collisions
-    (two sessions annotating the same report within an hour is now a real
-    case; the 20:43 report's §b2 verdict was rewritten twice today).
-33. When T80 lands, backfill the four planning files into the marker gate
+30. ~~Fourth docs-health point (trend): rerun this audit shape and compute~~ done — run 2026-12-12 as a HARVEST and ANNOTATE pass over five reports; the Accuracy and Fitness scores were not recomputed
+    ~~the drift rate against today's inline scores (Accuracy 7.0, Fitness~~
+    ~~7.75 as-found).~~
+31. ~~Re-verify AGENTS stays at ≤220 lines / ≤20 gotcha rows on the next~~ done — held at every landing since; 218 lines on 2026-12-12
+    ~~gotcha (one-in-one-out, now written into the header).~~
+32. ~~Consider a `docs/status/` convention for concurrent-session collisions~~ done — convention written into `docs/status/README.md` ("Concurrent sessions", 2026-12-12)
+    ~~(two sessions annotating the same report within an hour is now a real~~
+    ~~case; the 20:43 report's §b2 verdict was rewritten twice today).~~
+33. When T80 lands, backfill the four planning files into the marker gate **→ routed to TODO_LIST, the "Extend marker gating to `docs/planning/archived/*.md`" row**
     and re-run the battery (`-count=1` — data files are not in Go's test
     cache key).
-34. Sample three more archived `done at` citations at the next archive pass
-    (standing drill; this pass sampled the 05:53 report).
-35. Check go-cqrs-lite's own docs for the stale go.work claim before its
-    next release (pairs with T91).
-36. Keep CHANGELOG `[Unreleased]` fed as work lands (currently carries the
-    code promotion, the pin restore, and the BuildFlow-config removal).
-37. After v0.9.0: confirm the corpus-mirror guard, the jitter examples, and
-    the promotion examples render on the pkg.go.dev page (standing
-    post-release ritual).
-38. Decide the fleet lychee policy (ROADMAP owner question; this repo's
+34. ~~Sample three more archived `done at` citations at the next archive pass~~ done — sampled 2026-12-12: `10a5566` and `9aaf52e` of the 2026-08-03 21:21 report resolve to commits
+    ~~(standing drill; this pass sampled the 05:53 report).~~
+35. ~~Check go-cqrs-lite's own docs for the stale go.work claim before its~~ done — no such claim in the living docs of go-cqrs-lite (checked 2026-12-12)
+    ~~next release (pairs with T91).~~
+36. ~~Keep CHANGELOG `[Unreleased]` fed as work lands (currently carries the~~ done — standing practice; `[Unreleased]` carries the 2026-12-11 and 2026-12-12 entries
+    ~~code promotion, the pin restore, and the BuildFlow-config removal).~~
+37. ~~After v0.9.0: confirm the corpus-mirror guard, the jitter examples, and~~ done — the pkg.go.dev page for v0.9.0 lists all ten examples, jitter included (read 2026-12-12)
+    ~~the promotion examples render on the pkg.go.dev page (standing~~
+    ~~post-release ritual).~~
+38. Decide the fleet lychee policy (ROADMAP owner question; this repo's **→ routed to ROADMAP Open questions, the "authenticated checks or namespace exclusion" question**
     exclusion is committed and guarded).
-39. Decide the daemon pre-commit guard (ROADMAP owner question; three-plus
+39. Decide the daemon pre-commit guard (ROADMAP owner question; three-plus **→ routed to ROADMAP Open questions, the "Should the auto-commit daemon run repo guard tests pre-commit" question**
     incident classes of evidence).
-40. Decide the tools-pin topology (ROADMAP owner question; gates the
+40. Decide the tools-pin topology (ROADMAP owner question; gates the **→ routed to ROADMAP Open questions, the "keep the nested `tools/` module or fold it in" question**
     tools-lint CI half).
-41. Decide the dprint local pinning posture (ROADMAP owner question; the
+41. Decide the dprint local pinning posture (ROADMAP owner question; the **→ routed to ROADMAP Open questions, the "Local dprint pinning posture" question**
     float-vs-CI divergence is live).
-42. Decide the daemon commit-message policy (ROADMAP owner question;
+42. Decide the daemon commit-message policy (ROADMAP owner question; **→ routed to ROADMAP Open questions, the "Daemon commit-message policy" question**
     `done at` citations still point at heuristic batches).
-43. Watch the next Dependabot actions-group PR: verify upload-artifact
+43. Watch the next Dependabot actions-group PR: verify upload-artifact **→ routed to TODO_LIST, the "Dependabot watchlist: observe the post-merge auto-rebase when the next actions-group PR opens" row**
     stays at the commit-verified v7.0.2 SHA; re-key the allowlist in the
     same change.
-44. After the next crush-config deploy, re-run the skill fan-out guard
-    (46 symlinks clean as of 2026-10-09's check).
-45. Consider a scheduled CI job for the lychee link scan (ROADMAP idea).
-46. Sweep the remaining 8 `context.WithCancel` test sites for dupl findings
-    (golangci dupl is currently silent at 150 tokens — confirmed this pass).
-47. Consider whether `reports/` (gitignored coverage output) should gain a
-    one-line mention in CONTRIBUTING's coverage section (it is now
-    documented in engineering-notes only).
-48. Re-check the ROADMAP "Doc-freshness scheduled CI job" raw idea once T79
-    and T80 land (its premise — gates worth scheduling — grows teeth).
-49. Fold the stress harness DoWithValue loop before the next harness edit
+44. ~~After the next crush-config deploy, re-run the skill fan-out guard~~ **NOT-DO — not a check of this repo; crush-config enforces the fan-out guard in its flake checks and a commit-time hook since 2026-11-25.**
+    ~~(46 symlinks clean as of 2026-10-09's check).~~
+45. Consider a scheduled CI job for the lychee link scan (ROADMAP idea). **→ routed to ROADMAP raw ideas, the "CI hardening ideas (unscoped)" entry**
+46. ~~Sweep the remaining 8 `context.WithCancel` test sites for dupl findings~~ done — art-dupl and golangci `dupl` report no clone (2026-12-12); the three accepted groups were removed
+    ~~(golangci dupl is currently silent at 150 tokens — confirmed this pass).~~
+47. ~~Consider whether `reports/` (gitignored coverage output) should gain a~~ done — the coverage section of CONTRIBUTING names `reports/`
+    ~~one-line mention in CONTRIBUTING's coverage section (it is now~~
+    ~~documented in engineering-notes only).~~
+48. ~~Re-check the ROADMAP "Doc-freshness scheduled CI job" raw idea once T79~~ done — re-checked 2026-12-12: the ROADMAP entry now includes the docs-gates battery and the T79 and T80 scope note
+    ~~and T80 land (its premise — gates worth scheduling — grows teeth).~~
+49. Fold the stress harness DoWithValue loop before the next harness edit **→ routed to TODO_LIST, the "Stress harness: fold the `DoWithValue` consistency check into the same loop" row**
     (T90) so the v0.9.0 cut's tests do not pay double cost.
-50. Revisit the doubled-message render cost after consumer feedback lands
+50. Revisit the doubled-message render cost after consumer feedback lands **→ routed to ROADMAP raw ideas, the "Doubled terminal message" entry**
     on v0.9.0 (the README now warns; the optional shorter promoted-message
     constant stays deferred pending owner taste).
 
