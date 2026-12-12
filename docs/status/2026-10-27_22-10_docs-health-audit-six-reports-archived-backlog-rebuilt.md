@@ -97,6 +97,7 @@ plans; `./scripts/check-docs.sh` all green; full battery green (below).
    verified mechanically (every archived `.md` carries `~~` verdict markers;
    the HTML one exempt by design) and structurally (the archive gates pass),
    but no factual re-sweep of their contents.
+   **→ resolved 2026-12-13: kept as closed history (docs-health canon); no factual re-sweep was made, and the annotate-gate findings those archived files carried were repaired on 2026-12-12/13 (the gate reports 0 findings).**
 3. ~~**The AGENTS budget holds by one edit.** 219 lines / 20 gotcha rows at~~ done — 218 lines on 2026-12-12
    ~~close: the one-in-one-out rule exists, but the next addition without a~~
    ~~fold still trips the doctor cap.~~
