@@ -66,7 +66,8 @@ first.
 ## The go-auto-upgrade lo.Map suggestion is a deliberate non-fix
 
 `go-auto-upgrade` (stdlib2lo migrator) suggests replacing a manual
-transform-and-append loop in `retry_test.go` with `lo.Map`. The suggestion is
+transform-and-append loop in `fuzzCorpusValues` (`fuzz_test.go`) with
+`lo.Map`. The suggestion is
 sound Go advice in general but wrong here: this library's design contract is
 dependency-lightness, `go-error-family` is the sole external dependency, and
 adopting `samber/lo` for one three-line test loop would land a new require
@@ -223,17 +224,34 @@ invocation is
 
 AGENTS.md is length-capped by `go-structure-linter` (`agent-config` rule,
 maximum 220 lines — the file is injected into every AI session and must stay
-concise), so the per-file responsibility table lives here:
+concise), so the per-file responsibility table lives here. The test files are
+themed (split 2026-12-12 so that every file stays under the 350-line cap the
+file-size check enforces); all of them are in the external `retry_test`
+package.
 
 | File                           | Responsibility                                                                                                                                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `retry.go`                     | `Do` + generic `DoWithValue` (loops), backoff helpers, `Backoff`, `ComputeDelay`, sentinels `ErrExhausted`/`ErrCanceled`/`ErrDeadlineExceeded`                                                           |
+| `retry.go`                     | `Do` + generic `DoWithValue` (the loops), `awaitBackoff`, `nextDelay`, `contextEnded`, `promoteLastAttemptCode`, the sentinels `ErrExhausted`/`ErrCanceled`/`ErrDeadlineExceeded` and their code/message constants |
+| `backoff.go`                  | Delay computation: `Backoff`, `ComputeDelay`, the panic-proof `computeDelay`, `jitterValue`                                                                                                              |
 | `config.go`                    | `Config` struct, `DefaultConfig()`, `FromPolicy()`, `Validate()`                                                                                                                                         |
 | `options.go`                   | `Option` funcs (`WithIsRetryable`, `WithDelayFunc`, `WithOnRetry`, `WithExhausted`) + `JitterStrategy` (`JitterAdditive`, `JitterNone`)                                                                  |
 | `doc.go`                       | Package doc stating the no-CQRS/no-OTel boundary                                                                                                                                                         |
-| `retry_test.go`                | External test package (`retry_test`)                                                                                                                                                                     |
+| `retry_test.go`                | The loop's contract: success, retries, exhaustion, non-retryable errors, the attempt counter, invalid config                                                                                            |
+| `context_test.go`              | Context endings (cancel, deadline, pre-canceled) and nested loops                                                                                                                                        |
+| `promotion_test.go`            | Last-attempt code promotion on terminal errors                                                                                                                                                           |
+| `callbacks_test.go`            | `OnRetry`, `OnExhausted` and `DelayFunc` behavior                                                                                                                                                        |
+| `options_test.go`              | Options tail, field and option coexistence, the `With*` constructors                                                                                                                                     |
+| `value_test.go`                | `DoWithValue`                                                                                                                                                                                           |
+| `backoff_test.go`              | `Backoff` and `ComputeDelay` (cap, panics, saturation) and `BenchmarkComputeDelay`                                                                                                                      |
+| `fuzz_test.go`                 | `FuzzComputeDelayNeverPanics`, the corpus-mirror test and its seed parser                                                                                                                               |
+| `jitter_test.go`               | `WithJitter` and `WithRandomSource`                                                                                                                                                                     |
+| `config_test.go`               | `DefaultConfig`, `FromPolicy`, one `Validate` case                                                                                                                                                      |
+| `example_test.go`              | The ten runnable godoc examples                                                                                                                                                                         |
+| `stress_test.go`               | The timer-versus-cancel stress harness                                                                                                                                                                  |
+| `helpers_test.go`              | Shared fixtures: `fastConfig`, the `longBackoffConfig` context helpers, call counters                                                                                                                    |
 | `dispositions_test.go`         | Disposition guards: interface-typed sentinels, the go pin (`go.mod`, the go-error-family floor, the living docs' stated version), `lychee.toml` private-namespace exclude (each proven failing on drift) |
-| `docs_test.go`                 | Markdown guard tests (strike rendering, table code spans, archive verdicts, status index)                                                                                                                |
+| `docs_test.go`                 | Markdown scanners and the repo-wide gates (strike rendering, table code spans)                                                                                                                           |
+| `archive_test.go`              | Archive gates: every archived report item carries a verdict; the status index covers the archive                                                                                                         |
 | `workflows_test.go`            | Input-allowlist guard: every pinned `uses:` action's `with:` keys checked against allowlists verified from action.yml at each SHA                                                                        |
 | `tools/`                       | Nested module pinning dev tools via Go `tool` directives                                                                                                                                                 |
 | `.go-structure-linter.yaml`    | `flat` preset — single-package library at repo root by design                                                                                                                                            |
