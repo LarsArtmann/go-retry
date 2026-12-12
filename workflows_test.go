@@ -1,6 +1,7 @@
 package retry_test
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -79,7 +80,8 @@ var (
 // a real input of that action at its pinned SHA. actionlint cannot see
 // remote-action inputs (the runner silently ignores unknown keys), so this
 // test is the only gate for that failure class; the SHA-keyed allowlist
-// additionally fails any re-pin until the inputs are re-verified.
+// additionally fails any re-pin until the inputs are re-verified, and reports
+// every offending `uses:` line in one run instead of stopping at the first.
 func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 	t.Parallel()
 
@@ -93,28 +95,32 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 	for _, step := range uses {
 		pin := step.action + "@" + step.ref
 
+		if !workflowShaRe.MatchString(step.ref) {
+			t.Errorf(
+				"%s:%d: %s is pinned as %q — repo convention is a 40-hex commit SHA",
+				step.workflow, step.line, step.action, step.ref,
+			)
+
+			continue
+		}
+
 		allowed, known := actionInputAllowlist[pin]
 		if !known {
-			t.Fatalf(
+			t.Errorf(
 				"%s:%d: %s is pinned but missing from actionInputAllowlist — verify its inputs from action.yml at the pinned SHA and add them under the \"action@SHA\" key (a re-pin to a new SHA always fails here until re-verified)",
 				step.workflow,
 				step.line,
 				pin,
 			)
+
+			continue
 		}
 
 		seen[pin] = true
 
-		if !workflowShaRe.MatchString(step.ref) {
-			t.Fatalf(
-				"%s:%d: %s is pinned as %q — repo convention is a 40-hex commit SHA",
-				step.workflow, step.line, step.action, step.ref,
-			)
-		}
-
 		for _, key := range step.inputs {
 			if !slices.Contains(allowed, key) {
-				t.Fatalf(
+				t.Errorf(
 					"%s:%d: input %q is not a valid input of %s@%s — typo'd key (the 2026-09-13 `namee:` class), or a stale allowlist after a re-pin",
 					step.workflow,
 					step.line,
@@ -126,9 +132,9 @@ func TestRemoteActionInputsAreAllowlisted(t *testing.T) {
 		}
 	}
 
-	for pin := range actionInputAllowlist {
+	for _, pin := range slices.Sorted(maps.Keys(actionInputAllowlist)) {
 		if !seen[pin] {
-			t.Fatalf(
+			t.Errorf(
 				"actionInputAllowlist entry %q matches no `uses:` in any workflow — prune it",
 				pin,
 			)
