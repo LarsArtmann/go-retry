@@ -178,9 +178,8 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
 - Concurrent call counting in tests uses `atomic.Int32` (`sync/atomic`), not
   mutexes. Follow the same style.
 - `fastConfig()` returns millisecond-scale delays — reuse it; real-second delays
-  only behind `contextEndingScenario` (`helpers_test.go`), whose `5s` initial
-  delay lets a context end mid-backoff; `TestDo_PreCanceledContextReturnsErrCanceled`
-  is the one hand-rolled exception.
+  only in `helpers_test.go` (`longBackoffConfig`, `contextEndingScenario`) and
+  the hand-rolled `TestDo_PreCanceledContextReturnsErrCanceled`.
 - Assertions use `t.Fatalf` with the actual value; error identity via
   `errors.Is`, family via `errorfamily.Classify(err) == errorfamily.<Family>`.
 - **Repo-level doc/code invariants get a guard test** (shape:
