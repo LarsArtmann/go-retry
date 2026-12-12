@@ -232,9 +232,21 @@ erraudit now moves no directive and needs no extra toolchain download; the
 pseudo-version pin (no stable release) is the remaining blocker, and the
 local-gate disposition stands until one exists. Until then the working
 invocation is
-`erraudit lint ./... --type legacy_as` (exits 0 on root and `tools/`;
-`--type-aware` additionally reports six sentinel `errors.Is` advisories in
-`retry_test.go` — the keep-as-is class its own message describes).
+`erraudit lint ./... --type legacy_as` (exits 0 on root and `tools/`).
+**Measured 2026-12-12** (binary `d86e6a2`): the local gate prints nothing in
+the default, `--type legacy_as` and `--type-aware` modes; the six sentinel
+`errors.Is` advisories `--type-aware` used to report are gone, and which of
+the test-file split and the newer binary removed them is no longer
+traceable. BuildFlow's erraudit step is the only surface that still speaks:
+two warnings on `retry.go` (`contextEnded`), both the documented design.
+`generic_return` objects to the bare `error` return, which the signature
+needs because the function answers with one of two terminal sentinels.
+`stdlib_constructor` objects to the `fmt.Errorf("%w; last attempt: %w")` link
+between the terminal and its two causes: go-error-family v0.12.0 models one
+cause per error (`WithCause` replaces it, `Unwrap` returns one error, and
+`Compose` is `errors.Join` underneath), so a context error and a last-attempt
+error can only both stay reachable through a stdlib join. Both are accepted;
+revisit when go-error-family grows a native multi-cause constructor.
 
 ## File-by-file map (moved out of AGENTS.md 2026-10-27)
 
@@ -262,7 +274,7 @@ package.
 | `fuzz_test.go`                 | `FuzzComputeDelayNeverPanics`, the corpus-mirror test and its seed parser                                                                                                                                          |
 | `jitter_test.go`               | `WithJitter` and `WithRandomSource`                                                                                                                                                                                |
 | `config_test.go`               | `DefaultConfig`, `FromPolicy`, one `Validate` case                                                                                                                                                                 |
-| `examples_test.go`              | The ten runnable godoc examples                                                                                                                                                                                    |
+| `examples_test.go`             | The ten runnable godoc examples                                                                                                                                                                                    |
 | `stress_test.go`               | The timer-versus-cancel stress harness                                                                                                                                                                             |
 | `helpers_test.go`              | Shared fixtures: `fastConfig`, the `longBackoffConfig` context helpers, call counters                                                                                                                              |
 | `dispositions_test.go`         | Disposition guards: interface-typed sentinels, the go pin (`go.mod`, the go-error-family floor, the living docs' stated version), `lychee.toml` private-namespace exclude (each proven failing on drift)           |
