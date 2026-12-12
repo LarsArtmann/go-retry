@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The living docs must state the pinned Go version.**
   `TestLivingDocsStateThePinnedGoVersion` anchors to the sentence in each
   living doc that states the pin (README, CONTRIBUTING, FEATURES, AGENTS.md,
-  `docs/engineering-notes.md`, `.go-structure-linter.yaml`) and fails when it
+  `docs/engineering-notes.md`) and fails when it
   states another version or no longer exists, so the guard cannot go blind.
   Until 2026-12-11 nothing compared the docs with `go.mod`: the directive
   moved to `go 1.27` on 2026-11-04 and the docs stated `go 1.26` for five
@@ -22,6 +22,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   malformed or poisoned compare link fails the push instead of the release.
   Proven against a CI-shaped shallow checkout: red without the tags, green
   with them. `.github/workflows/ci.yml`.
+- **File citations in the living docs must resolve.**
+  `TestFileCitationsResolve` reads every `file` (`Symbol`) citation in
+  AGENTS.md, the CHANGELOG, CONTRIBUTING, FEATURES, the README, the ROADMAP
+  and the two documents under `docs/` and fails when the file is missing or
+  a Go file does not declare the symbol. The 2026-12-12 file split left
+  about fifty citations naming the old files; nothing caught them, because
+  the docs-gates citations check reads the glossary only.
+  `citations_test.go` (`TestFileCitationsResolve`).
+- **The structure linter's `flat` preset is guarded.**
+  `TestStructureLinterKeepsFlatPreset` fails when the linter config loses the
+  preset that lets the single-package library live at the repo root.
+  `dispositions_test.go` (`TestStructureLinterKeepsFlatPreset`).
 
 ### Changed
 
@@ -63,6 +75,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   BuildFlow's `cue-vet` step rejected the valueless `push:` mapping); no
   behavior change on this single-branch repository.
   `.github/workflows/ci.yml`.
+- **The structure-linter suppression for `go.mod` is removed.** The deployed
+  go-structure-linter is detect-only (its rule doc: "the pin is repo policy",
+  no auto-fix) and stays silent while the directive's minor equals the
+  installed toolchain's; run with the suppression removed, it reported no
+  `go-version` finding. `.go-structure-linter.yaml`.
 - **Source and test files are split by theme.** No API or behavior change.
   `retry.go` keeps the retry loop, the sentinels and the terminal-error
   construction; the delay computation (`Backoff`, `ComputeDelay`,
@@ -75,7 +92,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs_test.go` to `archive_test.go`. `TestFuzzCorpusMirrorsSeeds` now reads
   the `f.Add` seeds from every test file, so the fuzz target no longer depends
   on a file name, and two example doc comments that named `ExampleJitter_*`
-  now name their functions. `backoff.go`, `fuzz_test.go` (`fuzzSeedsFromSource`).
+  now name their functions. The examples file is named `examples_test.go`
+  because the structure linter flags a file named exactly `example_test.go`,
+  while godoc examples must stay in the package's own test files.
+  `backoff.go`, `fuzz_test.go` (`fuzzSeedsFromSource`).
 
 ### Fixed
 
