@@ -31,7 +31,7 @@ rewrites the first. The annotation writer refuses lines that already carry a
 verdict, so a second pass re-runs its dry-run and skips those lines instead
 of forcing the write.
 
-**How to read an archived report** (2026-09-17): `~~struck text~~ done at`hash`` marks the item shipped; `**Won't implement — reason**` and
+**How to read an archived report** (2026-09-17): `~~struck text~~ done at` `hash` marks the item shipped; `**Won't implement — reason**` and
 `NOT-DO/DUPLICATE` mark it closed without shipping; `→ routed to <file>`
 means the open work moved to a living doc (follow the pointer, not the
 archive); untouched numbered items are still open. Table rows carrying
