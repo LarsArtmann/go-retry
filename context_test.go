@@ -179,6 +179,9 @@ func TestDo_PreCanceledContextReturnsErrCanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel() // canceled before Do starts
 
+	// Hand-rolled on purpose, not longBackoffConfig(): the context is already
+	// canceled, so one 5s initial delay makes the backoff select deterministic;
+	// the helper's ten attempts and 10s cap serve contexts that end mid-sleep.
 	cfg := retry.Config{
 		MaxAttempts:  3,
 		InitialDelay: 5 * time.Second, // long delay so the pre-cancel deterministically wins the select
