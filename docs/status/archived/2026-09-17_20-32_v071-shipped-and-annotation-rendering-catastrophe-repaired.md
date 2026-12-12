@@ -113,6 +113,7 @@ archives; dprint check; compare-links; `go test -race -shuffle=on -count=3`.
    await owner sign-off (ROADMAP open question, 2026-10-27).
 7. **T51** — safe probe fixtures for guard drills.
    → routed to TODO_LIST.md (T51, still open 2026-10-27).
+   **done 2026-12-12: retired as satisfied by the drill rule in `CONTRIBUTING.md` (copy the tree, mutate the copy); see §f.7.**
 8. **T52** — index/backlog conventions (planning State column, standing
    Verdict/Status format, planning README decision).
    → routed to TODO_LIST.md (T52, still open 2026-10-27).

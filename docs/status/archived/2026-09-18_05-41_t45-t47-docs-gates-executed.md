@@ -167,6 +167,7 @@ found the prior summary wrong about push state; that correction is §d.1.
    → resolved by split: T48 done 2026-10-09 (`f02e613`), T49 done
    2026-10-09 (`d76d439`), T50 done 2026-10-27; T51/T52/T53/T54 still open
    → routed to TODO_LIST.md (T51–T54).
+   **2026-12-12: T51 retired (satisfied by the drill rule in `CONTRIBUTING.md`), T54 done at `70ae0ef`; T52 and T53 remain in `TODO_LIST.md`.**
 3. **T42 (Dependabot watch):** still open; no Dependabot PR appeared during
    the window.
    → routed to TODO_LIST.md (T42, still open — none observed through
@@ -324,6 +325,7 @@ Release-ordered first, then gates, then hygiene. Tags: `[PUSH]` · `[GATE]`
     gitignored scratch convention so future prove-fail drills never touch
     live workflow/doc files even briefly.
     → routed to TODO_LIST.md (T51, still open 2026-10-27).
+    **done 2026-12-12: retired as satisfied by the drill rule in `CONTRIBUTING.md` (copy the tree, mutate the copy, run the guard there).**
 11. `[DOC]` **T52: index/backlog conventions** — State-cell format for the
     status index, planning-file row conventions, whether
     `docs/planning/` earns its own README.

@@ -53,11 +53,13 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
    default findings gate does not trip on. So drift is visible only to someone
    reading buildflow output. A loud-failure path (strict gate or guard) was
    considered and consciously deferred — see §f.6. **→ routed to TODO_LIST.md (T94, harvested 2026-10-27 — the opt-in is guarded; drift loudness is undecided)**
+   **done 2026-12-12 (T94): decided — the baseline is now zero art-dupl warnings, so the next one is itself the loud signal; accept directives are banned (`docs/engineering-notes.md`).**
 2. **Dead-directive surfacing unverified.** art-dupl's CLI detects accept
    directives that matched zero groups (stale hashes); whether the BuildFlow
    provider path surfaces that is **unknown** — I noticed the question
    mid-session, wrote "unverified" in my notes, and then dropped it without
    the 30-second experiment (flip one hash byte, observe, restore). **→ routed to TODO_LIST.md (T92, harvested 2026-10-27 — the experiment covers this)**
+   **done 2026-12-12 (T92): measured — a flipped hash byte changes no output in either tool; there is no dead-directive report (`docs/engineering-notes.md`).**
 
 ## c) NOT STARTED
 
@@ -122,11 +124,13 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
 1. BuildFlow: decide the fleet default for `emit-suppressed-accepted` (honor
    accept directives by default, or warn when directives exist and the option
    is off). Unblocks removing this repo's opt-in if the default flips. **→ external to this repo: a BuildFlow-repo decision**
+   **moot for this repo 2026-12-12: nothing here uses an accept directive any more.**
 2. ~~BuildFlow: surface dead directives (stale hashes) in the provider path, not~~ done — moot here since 2026-12-12 — the dead-directive experiment (T92) showed the accept directives changed no output, so this repo removed its three; no directive remains whose staleness a provider path could surface
    ~~only the CLI. **→ external to this repo: a BuildFlow provider-path change**~~
 3. go-retry: run the dead-directive experiment locally (flip one hash byte,
    observe what buildflow reports, restore) and record the answer in
    `docs/engineering-notes.md`. **→ routed to TODO_LIST.md (T92, harvested 2026-10-27)**
+   **done 2026-12-12: notes section "The art-dupl accept directives guarded nothing".**
 4. go-retry: one full `buildflow` run (no `-s`) to validate the new
    `tool_options` block end-to-end and confirm zero unknown-key warnings. **→ done 2026-10-27: full run exit 0**
 5. go-retry: shrink `AGENTS.md` under the 220-line doctor budget (candidate:
@@ -136,6 +140,7 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
 6. go-retry: make clone-hash drift loud — either CI runs art-dupl strict
    (`--fail-on warning`) or a guard pins the three directive lines; decide
    which, in the same change re-decide the warnings-don't-gate stance. **→ routed to TODO_LIST.md (T94, harvested 2026-10-27)**
+   **done 2026-12-12 (T94): the directives and the clones are gone; a returning warning against the now-zero baseline is the alarm.**
 7. docs-health HARVEST this §f into `TODO_LIST.md`/`ROADMAP.md`
    (verify-before-routing). **→ done 2026-10-27: this pass**
 8. go-retry: open `TODO_LIST.md`, check for duplication-related items this
@@ -149,11 +154,13 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
 11. If BuildFlow flips the default (item 1), remove this repo's now-redundant
     opt-in and update `TestArtDuplAcceptDirectivesStayHonored` in the same
     change. **→ conditional on the external BuildFlow decision (§f.1)**
+    **moot 2026-12-12: the repo-level BuildFlow config and its opt-in were removed by the owner on 2026-10-27, and the guard, the directives and the clones are gone.**
 12. Re-verify HEAD is the tested tree: one `go test ./... -race -count=10`
     after the daemon's commits settle (hash-verification ritual). **→ verified 2026-10-27: the full battery is green in this pass**
 13. Consider whether `TestDo_PreCanceledContextReturnsErrCanceled` (hand-rolled
     near-`longBackoffConfig` literal, deliberately different values) deserves
     a comment stating why it does not use the helper — cheap drift-proofing. **→ routed to TODO_LIST.md (T93, harvested 2026-10-27)**
+    **done 2026-12-12 (T93): the comment is in `context_test.go` (`TestDo_PreCanceledContextReturnsErrCanceled`).**
 
 ## g) Questions I cannot answer myself
 
@@ -161,10 +168,12 @@ taken by the auto-commit daemon as `10f92a3`, `441c584`, `af2b90b`).
    `//art-dupl:accept` directives **by default** (making every covered repo's
    directives work opt-out), or is per-repo opt-in the deliberate design?
    This decides §f.1 and whether this repo's opt-in is temporary. **→ external BuildFlow-repo decision (owner)**
+   **moot for this repo 2026-12-12: no directive remains here and the rule is now "never with an accept directive" (`docs/engineering-notes.md`).**
 2. **Drift loudness policy:** do you want clone-hash drift to FAIL CI (e.g.
    art-dupl at `--fail-on warning`), accepting that future intentional clones
    must land a directive in the same change? Or is "visible in buildflow
    output, gate stays green" the intended posture? **→ routed to TODO_LIST.md (T94, harvested 2026-10-27)**
+   **decided 2026-12-12 (T94): warnings still do not gate, but the baseline is zero art-dupl warnings, so any returning warning is the alarm.**
 3. **AGENTS.md budget:** it is at 237 lines against the doctor's 220 max (and
    I made it worse this session). Compress by folding lint-gate quirks into
    `docs/engineering-notes.md`, or do you want the budget raised because this
