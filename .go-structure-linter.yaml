@@ -3,16 +3,10 @@
 # consumers, and pkg/ would churn the import path for no benefit.
 presets:
   - flat
-# The go directive is deliberately pinned at 1.27 (guarded by
-# TestModuleGoDirectiveStaysPinned; every doc states it). The go-version rule
-# bumps it to the installed toolchain minor, which silently re-lost the pin —
-# the same fight filed upstream for BuildFlow's go-mod-update (see
-# docs/engineering-notes.md).
-# UPSTREAM NOTE (2026-10-08): go-structure-linter 32754000 made the rule
-# detect-only with minor-granularity comparison (no repair, no patch-form
-# flagging). This suppression stays while the deployed binary (9720578c)
-# predates that commit; remove it once the deployed version is >= 32754000.
-suppressions:
-  - rule: go-version
-    file: go.mod
-    reason: "go directive is deliberately pinned at 1.27; a real re-pin updates every doc in the same change"
+# No suppression for the go-version rule (removed 2026-12-12, T84): the
+# deployed linter is detect-only ("the pin is repo policy", no auto-fix) and
+# stays silent while go.mod's minor equals the installed toolchain's —
+# verified by running the linter with the suppression removed: no finding.
+# The go pin itself is guarded by TestModuleGoDirectiveStaysPinned in
+# dispositions_test.go; a newer toolchain surfaces here as a warning, which
+# is the signal to re-check the pin deliberately (see docs/engineering-notes.md).
