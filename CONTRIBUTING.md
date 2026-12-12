@@ -120,21 +120,23 @@ restructuring the code:
 
 - `config.go` (`DefaultConfig`) — `//nolint:exhaustruct_v5`: `OnRetry` and
   `OnExhausted` are intentionally omitted (they are optional callbacks).
-- `retry.go` (`computeDelay`) — `//nolint:gosec`: the jitter source uses a
+- `backoff.go` (`jitterValue`) — `//nolint:gosec`: the jitter source uses a
   weak RNG on purpose; this is jitter, not security-sensitive randomness
-  (`mnd` does not fire — the divisor `2` is in its ignored-numbers).
-- `retry_test.go` (`TestDo_DoesNotRetryNonRetryableError`) —
-  `//nolint:errorlint`: the whole point of the assertion is the identity
-  comparison `err != rejection`, which `errorlint` would otherwise flag.
+  (`mnd` does not fire — the divisor `2` in `computeDelay` is in its
+  ignored-numbers).
+- `retry_test.go` (`TestDo_DoesNotRetryNonRetryableError`) and
+  `options_test.go` (`TestWithIsRetryable`) — `//nolint:errorlint`: the whole
+  point of the assertion is the identity comparison `err != rejection`, which
+  `errorlint` would otherwise flag.
 
 The same deliberate-marker policy covers the three hash-precision
-`// art-dupl:accept <hash>` directives in `retry_test.go`: the four
-context-ending tests (cancel/deadline crossed with classification vs
-`OnExhausted` suppression) intentionally share their scenario setup, and the
-directives record that review. The hashes are content hashes of the clone
-groups, so if a setup drifts far enough the findings return and the
-directive must be re-reviewed. art-dupl suppresses these clone groups
-standalone — verified 2026-10-27 with no BuildFlow config: findings
+`// art-dupl:accept <hash>` directives in `context_test.go` and
+`callbacks_test.go`: the four context-ending tests (cancel/deadline crossed
+with classification vs `OnExhausted` suppression) intentionally share their
+scenario setup, and the directives record that review. The hashes are content
+hashes of the clone groups, so if a setup drifts far enough the findings
+return and the directive must be re-reviewed. art-dupl suppresses these clone
+groups standalone — verified 2026-10-27 with no BuildFlow config: findings
 suppressed, gate green. No repo config is required.
 
 `mnd` and `exhaustruct_v5` are excluded from `*_test.go` (see
@@ -144,14 +146,19 @@ legitimate.
 ## Config-disposition guard tests
 
 Deliberate tooling/config decisions are enforced, not just documented:
-`dispositions_test.go` pins the interface-typed terminal sentinels, the
-dependency go floor, and the `lychee.toml` private-namespace exclude;
-`retry_test.go` pins the `go.mod` go directive; `workflows_test.go`
-allowlists remote-action inputs. When a
+`dispositions_test.go` pins the interface-typed terminal sentinels, the go pin
+on three sides (`go.mod`, the dependency go floor, the version the living
+docs state), and the `lychee.toml` private-namespace exclude;
+`workflows_test.go` allowlists remote-action inputs. When a
 disposition must change, re-decide it deliberately and update the guard in
 the same change — every guard was proven failing on injected drift before
 it landed, so a failure means the disposition moved, not that the test is
 broken.
+
+Prove a new guard the same way, and never in the live tree: copy the tree
+(`rsync -a --exclude .git ./ /tmp/<name>/`), mutate the copy, and run the
+guard there with `-count=1`. The auto-commit daemon may commit mid-drill, so a
+mutation in the repository itself can become a fossilized broken commit.
 
 ## Testing conventions
 

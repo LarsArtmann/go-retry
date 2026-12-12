@@ -121,14 +121,14 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   string repeats the terminal message — accepted cost of every layer staying a
   native `errorfamily.Error`.
 - **The go directive is pinned at `go 1.27`** (deliberate re-pin 2026-12-11 on the
-  owner's 2026-11-29 fleet sweep; guarded by `TestModuleGoDirectiveStaysPinned`;
-  every doc states it); there is deliberately **no `.buildflow.yml`** (owner
-  decision 2026-10-27). BuildFlow's `go-mod-update` bumps the directive to the
-  installed minor and its rewriters strip patch-form floors — both filed
+  owner's 2026-11-29 fleet sweep; `dispositions_test.go` guards it on three sides
+  through one constant `pinnedGoVersion`: `go.mod`, the dependency floor, and the
+  version the living docs state); there is deliberately **no `.buildflow.yml`**
+  (owner decision 2026-10-27). BuildFlow's `go-mod-update` bumps the directive to
+  the installed minor and its rewriters strip patch-form floors — both filed
   upstream (links in `ROADMAP.md`); a 1.28 toolchain re-arms the bump: guards
   trip, restore per `docs/engineering-notes.md`. `.go-structure-linter.yaml`
-  suppresses its `go-version` rule; `tools/go.mod` declares `go 1.27` too;
-  dep side: `TestErrorFamilyFloorStaysWithinGoPin` (v0.12.0 declares `go 1.27`).
+  suppresses its `go-version` rule; `tools/go.mod` declares `go 1.27` too.
 - **No `flake.nix` despite the global AGENTS.md convention.** Do not invent nix
   targets. Same stance for go-auto-upgrade's `lo.Map` suggestion: adding
   `samber/lo` breaks the dependency-light contract for one test loop — see
@@ -161,10 +161,10 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   `golangci-lint config verify` (plain `run` tolerates settings the strict CI
   schema rejects — `exhaustruct_v5` accepts no `exclude` key, it bit once);
   the in-source `//nolint:` markers (per-marker rationale in
-  `CONTRIBUTING.md`) and the hash-precision `// art-dupl:accept` directives in
-  `retry_test.go` (reviewed clones; they suppress standalone — verified
-  2026-10-27 with no BuildFlow config, findings gate green) are deliberate —
-  removing any produces a real finding.
+  `CONTRIBUTING.md`) and the hash-precision `// art-dupl:accept` directives
+  in `context_test.go` and `callbacks_test.go` (reviewed clones; they suppress
+  standalone — verified 2026-10-27 with no BuildFlow config, findings gate
+  green) are deliberate — removing any produces a real finding.
 - **Terminal-error codes/messages are single-sourced constants** at the top of
   `retry.go`; the sentinels and their `WrapInfrastructure` call sites must use
   them — never re-inline the strings.
@@ -174,8 +174,8 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
 
 ## Testing Patterns
 
-- External test package (`package retry_test`) — test the public API only.
-  Every test calls `t.Parallel()`; table-driven subtests use `t.Run`.
+- External test package (`package retry_test`), split into themed files; test
+  the public API only. Every test calls `t.Parallel()`; subtests use `t.Run`.
 - Concurrent call counting in tests uses `atomic.Int32` (`sync/atomic`), not
   mutexes. Follow the same style.
 - `fastConfig()` returns millisecond-scale delays — reuse it; real-second delays
@@ -184,8 +184,8 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   `errors.Is`, family via `errorfamily.Classify(err) == errorfamily.<Family>`.
 - **Repo-level doc/code invariants get a guard test** (shape:
   `TestModuleGoDirectiveStaysPinned`). A new guard must be shown to fail on the
-  drift it guards; drill with `-count=1` (data-file mutations are not in Go's
-  test cache key, so a cached PASS can hide them).
+  drift it guards: drill with `-count=1` in a scratch copy of the tree, never in
+  the live one (data files are not in Go's test cache key).
 - **Consumer sweeps bump the pin, then run through go-cqrs-lite's committed
   `go.work`.** The retry consumer there is the separate `middleware` module
   (its own `go.mod`, pinning go-retry); the workspace `use` list does **not**

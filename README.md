@@ -87,7 +87,7 @@ user, err := retry.DoWithValue(ctx, cfg,
 ```
 
 A runnable, output-pinned version lives in `ExampleDoWithValue`
-(`retry_test.go`).
+(`example_test.go`).
 
 ## Configuration
 
@@ -107,7 +107,7 @@ A runnable, output-pinned version lives in `ExampleDoWithValue`
 When `DelayFunc` is set, it is called after each failed retryable attempt with the
 attempt number and the last error. A return greater than 0 overrides the
 computed backoff entirely; a return of 0 means "use the default exponential
-backoff" (see [`Backoff`](retry.go) / [`ComputeDelay`](retry.go)). This lets
+backoff" (see [`Backoff`](backoff.go) / [`ComputeDelay`](backoff.go)). This lets
 callers honor server-provided delays (e.g. HTTP "Retry-After") only when present.
 Both exported helpers return `(time.Duration, error)` and reject attempts below 1.
 
