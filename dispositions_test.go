@@ -239,7 +239,10 @@ func TestStructureLinterKeepsFlatPreset(t *testing.T) {
 
 	presets, found := linterPresets(string(data))
 	if !found {
-		t.Fatal(".go-structure-linter.yaml has no `presets:` list — the flat-layout disposition is gone; restore `presets:` with `- flat`")
+		t.Fatal(
+			".go-structure-linter.yaml has no `presets:` list — " +
+				"the flat-layout disposition is gone; restore `presets:` with `- flat`",
+		)
 	}
 
 	if !slices.Contains(presets, "flat") {
