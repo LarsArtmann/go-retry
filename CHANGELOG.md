@@ -167,7 +167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `TestDo_PreCanceledContextReturnsErrCanceled` follows the documented
   5-second-delay pattern for context-ending tests. Both were exposed by
   `-race -count=10` sweeps when the goroutine was descheduled past the 1 ms
-  backoff timer. `retry_test.go`.
+  backoff timer. `jitter_test.go`, `context_test.go`.
 - **CI artifact upload re-pinned** to `actions/upload-artifact` v7.0.2
   (commit-verified against upstream `action.yml`); the
   `TestRemoteActionInputsAreAllowlisted` allowlist re-keyed in the same
@@ -184,11 +184,11 @@ set and the new guarantees ship on a tagged page.
 - **Post-v0.7.0 godoc examples.** `ExampleBackoff` (the `Rejection` path for
   `attempt < 1`) and `ExampleComputeDelay` (the hard-cap determinism case) are
   output-pinned; they landed after the v0.7.0 tag, so v0.7.0's pkg.go.dev page
-  does not carry them and they surface with the next cut. `retry_test.go`.
+  does not carry them and they surface with the next cut. `example_test.go`.
 - **Module go-directive guard.** `TestModuleGoDirectiveStaysPinned` fails when
   `go.mod`'s `go` directive drifts from the deliberately relaxed `go 1.26`
   that every living doc states, so external tooling can no longer re-pin it
-  silently. `retry_test.go`.
+  silently. `dispositions_test.go`.
 - **Pinned development-tools module.** A nested `tools/` module pins
   `actionlint` (v1.7.12) and `govulncheck` (v1.8.0) with Go `tool`
   directives — the classic blank-import `tools.go` is rejected by the Go
@@ -211,7 +211,7 @@ set and the new guarantees ship on a tagged page.
   spot. `workflows_test.go`.
 - **`ExampleDo_withOptions`.** The options tail gets its output-pinned godoc
   counterpart to the README's verified snippet: `WithOnRetry` plus
-  `WithJitter(JitterNone)` with deterministic exact delays. `retry_test.go`.
+  `WithJitter(JitterNone)` with deterministic exact delays. `example_test.go`.
 
 ### Changed
 
@@ -249,18 +249,18 @@ set and the new guarantees ship on a tagged page.
   exponential — deterministic delays for tests and previews). Unknown
   strategy values fall back to additive without panicking.
   `Backoff`/`ComputeDelay` always preview the additive default.
-  `options.go`, `retry.go` (`computeDelay`).
+  `options.go`, `backoff.go` (`computeDelay`).
 - **Deterministic RNG (`WithRandomSource`).** Inject a `math/rand/v2`
   `Source` (e.g. seeded `rand.NewPCG`) to reproduce exact jittered delay
   sequences; nil keeps the goroutine-safe global generator.
-  `options.go`, `retry.go` (`jitterValue`).
+  `options.go`, `backoff.go` (`jitterValue`).
 
 ### Changed
 
 - **`TestBackoff_IncreasesExponentially` asserts real delays.** With
   `JitterNone` making delays deterministic, the test verifies the exact
   computed sequence through the public API instead of re-deriving the
-  formula inside the test. `retry_test.go`.
+  formula inside the test. `backoff_test.go`.
 
 ## [0.6.1] - 2026-09-16
 
@@ -276,7 +276,7 @@ set and the new guarantees ship on a tagged page.
   and the committed corpus files, normalizes both (including the constant
   expressions `time.Millisecond`, `math.MaxInt64`, …), and fails naming the
   offending entry when either side drifts. The hand-discipline documented in
-  `AGENTS.md` is now machine-checked. `retry_test.go`.
+  `AGENTS.md` is now machine-checked. `fuzz_test.go`.
 
 ### Changed
 
@@ -325,19 +325,19 @@ set and the new guarantees ship on a tagged page.
   makes exactly one attempt when an inner loop returns `ErrExhausted`
   (`Infrastructure` is not retryable by default) — the guarantee was
   documented in the README and godoc but previously enforced by nothing.
-  `TestDo_NestedRetriesAreFailClosed`. `retry_test.go`.
+  `TestDo_NestedRetriesAreFailClosed`. `context_test.go`.
 - **`OnExhausted` is pinned to never fire on context end.** Cancellation and
   deadline termination return without the exhaustion callback.
   `TestDo_OnExhaustedNotCalledOnCancel` /
-  `TestDo_OnExhaustedNotCalledOnDeadline`. `retry_test.go`.
+  `TestDo_OnExhaustedNotCalledOnDeadline`. `callbacks_test.go`.
 - **`ExampleDoWithValue` godoc example.** The value-returning API — v0.5.0's
   headline — now has a runnable, output-pinned example rendering on
-  `pkg.go.dev`; the README snippet is its verified form. `retry_test.go`.
+  `pkg.go.dev`; the README snippet is its verified form. `example_test.go`.
 - **Nested amplification is pinned in the override direction.** A deliberate
   `IsRetryable` override re-enables nested retries exactly as documented:
   `outer(3) × inner(3) = 9` attempts
   (`TestDo_NestedRetriesAmplifyWhenOverridden`), completing the fail-closed
-  pin from the default-predicate side. `retry_test.go`.
+  pin from the default-predicate side. `context_test.go`.
 
 ### Changed
 
@@ -370,7 +370,7 @@ set and the new guarantees ship on a tagged page.
 - **`DoWithValue[T]`** — generic companion to `Do` for retries that produce a
   value: returns the successful attempt's result with a nil error, and the
   zero value with the same error `Do` would produce on any failure
-  (non-retryable, exhaustion, context end). `retry.go`, `retry_test.go`.
+  (non-retryable, exhaustion, context end). `retry.go`, `value_test.go`.
 - **CI coverage floor** — a dedicated `coverage` job fails below 95% statement
   coverage (local coverage is 100%; the floor leaves room for a legitimately
   hard-to-test edge). `.github/workflows/ci.yml`.
@@ -384,10 +384,10 @@ set and the new guarantees ship on a tagged page.
 ### Changed
 
 - **`BenchmarkComputeDelay` uses `b.Loop()`** — the Go 1.24+ idiom; timer
-  reset and allocation reporting are now framework-owned. `retry_test.go`.
+  reset and allocation reporting are now framework-owned. `backoff_test.go`.
 - **Fuzz seed corpus widened** — the original three `f.Add` seeds grew to
   seven, distilling the four input classes the 5-minute campaign discovered
-  (see Added). `retry_test.go` (`FuzzComputeDelayNeverPanics`).
+  (see Added). `fuzz_test.go` (`FuzzComputeDelayNeverPanics`).
 
 ### Fixed
 
@@ -405,7 +405,7 @@ set and the new guarantees ship on a tagged page.
   MaxDelay)`. Migration: if you sized timeouts or SLAs around the old
   (buggy) upper bound, re-check them — worst-case delays are now up to a
   third shorter. Pinned by `TestComputeDelay_NeverExceedsMaxDelay`
-  (20 000 samples). `retry.go` (`computeDelay`).
+  (20 000 samples). `backoff.go` (`computeDelay`).
 - **Deadline-exceeded was mislabeled as cancellation.** A context whose
   deadline expired during a backoff delay returned `ErrCanceled`,
   indistinguishable from an explicit shutdown cancel — yet operators debug
@@ -433,7 +433,7 @@ set and the new guarantees ship on a tagged page.
 - **Godoc examples** — `ExampleDo_delayFunc` (honoring a server-provided
   Retry-After via `DelayFunc`) and `ExampleFromPolicy` (error-family
   `RetryPolicy` → `Config`), both deterministic with `// Output:` blocks.
-  `retry_test.go`.
+  `example_test.go`.
 - **README "Exhaustion and nesting" section** — documents that exhaustion
   errors unwrap to the last attempt's error (`errors.Is` reaches it) and
   that nested retry loops are fail-closed: an outer loop does not amplify
@@ -468,7 +468,7 @@ set and the new guarantees ship on a tagged page.
   return `> 0` overrides; `0` means "use the default." `config.go`.
 - Test renamed: `TestDo_DelayFuncZeroMeansNoWait` →
   `TestDo_DelayFuncZeroFallsBackToExponential` (asserts positive backoff, not
-  near-instant completion). `retry_test.go`.
+  near-instant completion). `callbacks_test.go`.
 
 ## [0.3.0] - 2026-08-07
 
@@ -488,13 +488,13 @@ set and the new guarantees ship on a tagged page.
   (`TestDo_ConcurrentInvocationsShareNoMutableState`).
 - **Fuzz target for `ComputeDelay`** — `FuzzComputeDelayNeverPanics` with seeds
   for ordinary, zero-cap, overflow, and near-`MaxInt64` inputs.
-  `retry_test.go`.
+  `fuzz_test.go`.
 - **`FromPolicy` tests** — field mapping, default-preservation, and
-  non-retryable-family validation. `retry_test.go`.
+  non-retryable-family validation. `config_test.go`.
 - **`DelayFunc` tests** — override behavior, error-receiving, zero-return
-  fallback, and `OnRetry` integration. `retry_test.go`.
+  fallback, and `OnRetry` integration. `callbacks_test.go`.
 - **API cross-links** — `Backoff` and `ComputeDelay` doc comments now reference
-  each other. `retry.go`.
+  each other. `backoff.go`.
 
 ## [0.2.0] - 2026-08-07
 
@@ -505,7 +505,7 @@ set and the new guarantees ship on a tagged page.
   error (`retry.invalid_attempt`) instead of computing a meaningless value via
   a negative exponent. The internal `Do` loop is unaffected — it calls an
   unexported `computeDelay` directly, so validation is enforced only at the
-  external boundary where untrusted values arrive. `retry.go`.
+  external boundary where untrusted values arrive. `backoff.go`.
 - `Config.Validate()` now rejects `MaxDelay <= 0` with a `Rejection`-family
   error (`retry.invalid_max_delay`). Previously an unset `MaxDelay` was the
   most common trigger for the B1 panic below. `config.go`.
@@ -525,7 +525,7 @@ set and the new guarantees ship on a tagged page.
     at attempt 38) the `float64 → time.Duration` conversion wrapped to
     `INT64_MIN`; the comparison is now done in float space and saturates to
     `MaxDelay` instead of wrapping.
-    `retry.go`. All three were reproduced against `v0.1.0` source before fixing.
+    `backoff.go`. All three were reproduced against `v0.1.0` source before fixing.
 
 ### Added
 
@@ -555,7 +555,7 @@ Initial public release. Signed annotated tag `v0.1.0`.
   and the dependency-free `ComputeDelay(initial, max, mult, attempt)` compute
   `initial * mult^(n-1)`, capped at `MaxDelay`, plus random jitter up to 50% of
   the capped delay. Exported so callers can preview/log the planned delay.
-  `retry.go`.
+  `backoff.go`.
 - **`Config` with defaults** — `MaxAttempts` (3), `InitialDelay` (100ms),
   `MaxDelay` (5s), `Multiplier` (2.0), plus `IsRetryable`, `OnRetry`, and
   `OnExhausted` hooks. `config.go`.
@@ -569,15 +569,15 @@ Initial public release. Signed annotated tag `v0.1.0`.
 - **Context cancellation during backoff** — canceling the context during a
   backoff delay returns an error wrapping `ErrCanceled`. `retry.go`.
 - **Test suite** — external `retry_test` package, `t.Parallel()` on every test,
-  table-driven validation tests, 100% statement coverage. `retry_test.go`.
+  table-driven validation tests, 100% statement coverage. The `*_test.go` files.
 - **Behavioral-guarantee tests** — assert that `OnRetry` does not fire after the
   final failed attempt, that a pre-canceled context yields `ErrCanceled`, and
   that `OnExhausted` receives the exact last error by identity.
-  `retry_test.go`.
+  `callbacks_test.go`, `context_test.go`.
 - godoc **`ExampleDo`** and **`ExampleDo_customIsRetryable`** — runnable,
-  deterministic examples that render on `pkg.go.dev`. `retry_test.go`.
+  deterministic examples that render on `pkg.go.dev`. `example_test.go`.
 - **`BenchmarkComputeDelay`** — surfaces the backoff path's cost (~18 ns/op,
-  0 allocations; the jitter path is allocation-free). `retry_test.go`.
+  0 allocations; the jitter path is allocation-free). `backoff_test.go`.
 - `.golangci.yml` — pins the golangci-lint **v2** config: default linters plus
   `gosec`, `mnd`, and `exhaustruct` (the linters the in-source `//nolint:`
   markers already reference), with `mnd`/`exhaustruct` excluded from `_test.go`.
