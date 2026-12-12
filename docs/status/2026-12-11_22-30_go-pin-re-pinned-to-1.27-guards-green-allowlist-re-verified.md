@@ -160,53 +160,53 @@ reds.
 
 ## b) PARTIALLY DONE
 
-1. **The fix is local only.** Works: all guards green at `df95b09`. Open:
-   `origin/master` is `e8347d1` and Stress fails on schedule. Blocker: a push
-   needs an explicit instruction. S.
-2. **Annotate-as-you-land is open (T95).** Works: `ROADMAP.md` holds the
-   decision. Open: seven go-pin-endgame items in the three live reports
-   (2026-10-27 22:08 `§f.1`, `§f.20`, `§g.1`; 22:10 `§b.4`, `§f.27`, `§g.3`;
-   2026-10-28 00:20 `§f.14`) still read as an open owner call. Blocker: the
-   docs-health skill requires asking before touching reports the owner did
-   not name, and no single final hash exists. S/M.
-3. **HARVEST of this report's section f): not run.** The owner ordered
-   report, then wait. Measured after the report landed (`docs-gates run .`):
-   3 of its 38 rows are unharvested (14, 27, 38). The other 35 pass on token
-   overlap, which for the rows marked "existing" is a real TODO row and for
-   the new ones may be coincidence; HARVEST still has to route every new row
-   properly. S.
-4. **docs-gates: better, still red.** Before this report: UNHARVESTED lines
-   15 → 13, freshness 5 → 4, audit-all 10 → 9. With this report's three
-   unharvested rows added, audit-all reads 12 and freshness (now reading this
-   report) reads 3; `annotate` and `cadence` were red before and stay red. M.
-5. **Commit history.** Ten heuristic daemon commits, `aa2f8b0`…`df95b09`,
-   carry the work with no descriptive message. Only `aa2f8b0` was tested on
-   its own. Open: squash or keep. S.
-6. **ROADMAP bump trace reads `Unreleased`** for v0.12.0; it needs the
-   release row once a version is cut. S.
+1. ~~**The fix is local only.** Works: all guards green at `df95b09`. Open:~~ done — pushed by the daemon 2026-12-12; CI green on `1329277`, Stress and Fuzz green on 2026-12-12
+   ~~`origin/master` is `e8347d1` and Stress fails on schedule. Blocker: a push~~
+   ~~needs an explicit instruction. S.~~
+2. ~~**Annotate-as-you-land is open (T95).** Works: `ROADMAP.md` holds the~~ done — 2026-12-12 (T95)
+   ~~decision. Open: seven go-pin-endgame items in the three live reports~~
+   ~~(2026-10-27 22:08 `§f.1`, `§f.20`, `§g.1`; 22:10 `§b.4`, `§f.27`, `§g.3`;~~
+   ~~2026-10-28 00:20 `§f.14`) still read as an open owner call. Blocker: the~~
+   ~~docs-health skill requires asking before touching reports the owner did~~
+   ~~not name, and no single final hash exists. S/M.~~
+3. ~~**HARVEST of this report's section f): not run.** The owner ordered~~ done — harvested 2026-12-12
+   ~~report, then wait. Measured after the report landed (`docs-gates run .`):~~
+   ~~3 of its 38 rows are unharvested (14, 27, 38). The other 35 pass on token~~
+   ~~overlap, which for the rows marked "existing" is a real TODO row and for~~
+   ~~the new ones may be coincidence; HARVEST still has to route every new row~~
+   ~~properly. S.~~
+4. ~~**docs-gates: better, still red.** Before this report: UNHARVESTED lines~~ done — closed 2026-12-12 by the harvest and the archive pass; measured green in the late session
+   ~~15 → 13, freshness 5 → 4, audit-all 10 → 9. With this report's three~~
+   ~~unharvested rows added, audit-all reads 12 and freshness (now reading this~~
+   ~~report) reads 3; `annotate` and `cadence` were red before and stay red. M.~~
+5. ~~**Commit history.** Ten heuristic daemon commits, `aa2f8b0`…`df95b09`,~~ done — moot: pushed as is by the daemon
+   ~~carry the work with no descriptive message. Only `aa2f8b0` was tested on~~
+   ~~its own. Open: squash or keep. S.~~
+6. ~~**ROADMAP bump trace reads `Unreleased`** for v0.12.0; it needs the~~ done — the matrix row reads "next cut v0.10.0" (2026-12-12); the bump-trace row is rewritten at the cut (TODO_LIST T98)
+   ~~release row once a version is cut. S.~~
 
 ## c) NOT STARTED
 
-1. **Release v0.10.0.** The raised minimum Go version is a consumer-visible
+1. **Release v0.10.0.** The raised minimum Go version is a consumer-visible **→ routed to TODO_LIST, the "a minor bump, because the `go 1.27` re-pin raises the module" row**
    change, so the next release is a minor bump via the `go-release` skill.
    Not started: needs an owner instruction.
-2. **Consumer sweep after that release.** go-cqrs-lite `middleware/v4` pins
+2. **Consumer sweep after that release.** go-cqrs-lite `middleware/v4` pins **→ routed to TODO_LIST, the "Consumer sweep after v0.10.0" row**
    v0.9.0 today (already `go 1.27`); go-appkit `cqrs` pins it indirectly.
    Not started: blocked by the release.
-3. **The pre-existing findings-gate reds.** file-size-check (three files over
-   the 350-line cap), cue-vet (`on: push:` against the fleet cue-policy), and
-   the docs-gates `annotate` and `cadence` gates. Not started: outside the
-   pasted failure, and two of them touch owner-level policy.
-4. **Harvest of the older reports.** Four rows of the 2026-10-28 report (7, 8,
-   10, 30) and nine audit-all items are still unrepresented in the living
-   docs. Not started: not part of this run.
-5. **T54 and T78**, the two guards that would have prevented or exposed this
-   failure class. Not started.
-6. **BuildFlow-side observations, not filed.** Listed in e) 14; filing needs
+3. ~~**The pre-existing findings-gate reds.** file-size-check (three files over~~ done — all three fixed 2026-12-12 (file split, cue-policy conformance, annotate and harvest pass)
+   ~~the 350-line cap), cue-vet (`on: push:` against the fleet cue-policy), and~~
+   ~~the docs-gates `annotate` and `cadence` gates. Not started: outside the~~
+   ~~pasted failure, and two of them touch owner-level policy.~~
+4. ~~**Harvest of the older reports.** Four rows of the 2026-10-28 report (7, 8,~~ done — harvested 2026-12-12
+   ~~10, 30) and nine audit-all items are still unrepresented in the living~~
+   ~~docs. Not started: not part of this run.~~
+5. ~~**T54 and T78**, the two guards that would have prevented or exposed this~~ done — T54 done at `70ae0ef`; T78 stays in TODO_LIST
+   ~~failure class. Not started.~~
+6. **BuildFlow-side observations, not filed.** Listed in e) 14; filing needs **→ routed to TODO_LIST, the "File the BuildFlow run-noise observations upstream after verify-before-filing" row**
    verify-before-filing and was out of scope.
-7. **md-go-validator warnings** on two `docs/drafts/2026-10-27_` files whose
-   Go blocks are illustrative fragments. Not started.
-8. **Two owner calls the re-pin unblocked** (tools-pin topology, erraudit as
+7. ~~**md-go-validator warnings** on two `docs/drafts/2026-10-27_` files whose~~ done — `skip-validate` on the Go blocks of the two drafts (2026-12-12)
+   ~~Go blocks are illustrative fragments. Not started.~~
+8. **Two owner calls the re-pin unblocked** (tools-pin topology, erraudit as **→ routed to ROADMAP Open questions, the "keep the nested `tools/` module or fold it in" question (erraudit is a recorded disposition in the notes)**
    a CI gate). Documented as premise updates only; no decision, no TODO row.
 
 ## d) TOTALLY FUCKED UP!
@@ -322,61 +322,61 @@ Rows marked "existing" are already TODO rows and need dedupe, not a new row.
 
 | #  | Task                                                                                                                                                                                                                                  | Size | Impact / note                                                                         |
 | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------- |
-| 1  | Owner: confirm the `go 1.27` re-pin (g) 1); if the answer is "hold 1.26", revert the sweep and downgrade go-error-family to v0.11.0 in the same change                                                                                | S    | Critical; every other row assumes the re-pin stands                                   |
-| 2  | Owner: decide the commit shape (g) 2): squash the 10 heuristic commits into one descriptive commit while still unpushed, or keep them                                                                                                 | S    | High; a squash needs an explicit commit instruction                                   |
-| 3  | Push the fix and read back `ci.yml` plus the next nightly Stress run on the new tip                                                                                                                                                   | S    | Critical; remote `master` is red today                                                |
-| 4  | (existing T78) Red-master alarm: required status checks or a watchdog workflow that pings on a non-green `master`                                                                                                                     | M    | Critical; the only fix for the 12-day and 37-day red windows                          |
-| 5  | HARVEST this table into `TODO_LIST.md` / `ROADMAP.md` (docs-health, verify-before-routing)                                                                                                                                            | S    | High; until then docs-gates freshness counts these rows as unharvested                |
-| 6  | (existing T95) Annotate the seven go-pin-endgame items in the three live status reports with a pointer to the ROADMAP decided record                                                                                                  | S    | High; the reports still read as an open owner call                                    |
-| 7  | Make `TestRemoteActionInputsAreAllowlisted` report every finding in one run (`t.Errorf` plus `continue` for unknown pin, non-SHA ref, invalid key, stale entry)                                                                       | S    | High; today it stops at the first                                                     |
-| 8  | One constant for the pin, shared by `TestModuleGoDirectiveStaysPinned` and `TestErrorFamilyFloorStaysWithinGoPin`                                                                                                                     | S    | Medium; two literals must move together on every re-pin                               |
-| 9  | (existing T54) Guard that the Go version the living docs state matches `go.mod`                                                                                                                                                       | S    | Medium; would have flagged the docs on 2026-11-04                                     |
-| 10 | Cut v0.10.0 with the re-pin via the `go-release` skill, then replace the `Unreleased` wording in the ROADMAP matrix and bump trace                                                                                                    | M    | High; owner instruction needed                                                        |
-| 11 | Consumer sweep after v0.10.0: go-cqrs-lite `middleware/v4` and the indirect pin in go-appkit `cqrs`, ritual suites with `-race`                                                                                                       | M    | High; blocked by row 10                                                               |
-| 12 | Consumer inventory for go-retry in AGENTS.md or ROADMAP (row 8 of the 2026-10-28 report)                                                                                                                                              | S    | High; Go 1.26 consumers are dropped by the next release and nobody knows who they are |
-| 13 | Owner: pick the in-repo fixes for the findings gate (g) 3), starting with file-size-check: split `retry_test.go`, `docs_test.go` and `retry.go` into themed files, keeping the fuzz function in the file the corpus-mirror test reads | M    | Medium; clears 3 of the 8 error findings                                              |
-| 14 | cue-vet: conform the `on: push:` keys in `ci.yml` to the fleet cue-policy, or get the policy changed in the cue-policy repo                                                                                                           | S    | Medium; clears 1 error finding                                                        |
-| 15 | docs-gates `annotate`: give the struck item in the archived 2026-09-17 20:32 report a verdict marker docs-gates recognizes                                                                                                            | S    | Medium; 1 of the 4 red gates                                                          |
-| 16 | docs-gates `cadence`: run a docs-health ANNOTATE pass over the three 2026-10-27/28 reports and archive the fully resolved ones                                                                                                        | M    | Medium; 1 of the 4 red gates                                                          |
-| 17 | HARVEST the four unharvested rows of the 2026-10-28 report (7, 8, 10, 30) and the nine audit-all items                                                                                                                                | M    | Medium; clears the freshness and audit-all gates                                      |
-| 18 | Decide the Dependabot policy: merge the PRs or disable the gomod and actions watchers, then correct the notes                                                                                                                         | S    | Medium; four PRs closed unmerged so far                                               |
-| 19 | (existing T96) Write the release-ordering paragraph into the AGENTS.md Session Ritual (fold one line)                                                                                                                                 | S    | Medium                                                                                |
-| 20 | Add the release-time `GOTOOLCHAIN` scan rule to the Session Ritual (scan under the newest 1.27.x)                                                                                                                                     | S    | Medium; row 7 of the 2026-10-28 report                                                |
-| 21 | Owner: re-weigh the tools-pin topology now that both modules sit at `go 1.27`                                                                                                                                                         | S    | Medium; ROADMAP premise update                                                        |
-| 22 | Re-weigh pinning erraudit in `tools/` as a CI gate; the floor objection is void                                                                                                                                                       | S    | Medium                                                                                |
-| 23 | Record the consumer impact of the raised floor in ROADMAP (Go 1.26 consumers cannot import the next release)                                                                                                                          | S    | Medium                                                                                |
-| 24 | Add two rules to the doc-edit step in the engineering notes: pre-flight new living-doc lines with `docs-gates freshness --pre-flight`, and verify a claim before writing it                                                           | S    | Medium; both were learned the hard way this session                                   |
-| 25 | Verify in a scratch module whether BuildFlow's `go-mod-update` is a no-op at an equal minor, and record the answer in the engineering notes                                                                                           | S    | Low; the notes state it as an inference                                               |
-| 26 | File the BuildFlow noise upstream after verify-before-filing (e) 14)                                                                                                                                                                  | S    | Low; repo: BuildFlow                                                                  |
-| 27 | md-go-validator: mark the two illustrative Go blocks under `docs/drafts/2026-10-27_` so the validator stops warning                                                                                                                   | S    | Low                                                                                   |
-| 28 | erraudit warnings in `retry.go` (`contextEnded` returns a bare error; the `%w` chain is built outside go-error-family): re-decide or record as accepted                                                                               | S    | Low; 2 warnings, no gate                                                              |
-| 29 | Owner: SECURITY.md response-time commitment (securitymd warning; ROADMAP g-2)                                                                                                                                                         | S    | Medium; public document                                                               |
-| 30 | (existing T81) Run `scripts/check-compare-links.sh` as a CI step in the lint job                                                                                                                                                      | S    | Medium                                                                                |
-| 31 | (existing T60) Rebuild the BuildFlow binary; the binary-freshness warning fired again                                                                                                                                                 | S    | Low                                                                                   |
-| 32 | (existing T84) Remove the `.go-structure-linter.yaml` go-version suppression once the deployed linter is detect-only                                                                                                                  | S    | Low; doubly moot now that pin and toolchain minor agree                               |
-| 33 | (existing T82) Guard test for `.go-structure-linter.yaml`                                                                                                                                                                             | S    | Low                                                                                   |
-| 34 | (existing T79) Table-driven self-tests for the docs-gate scanner edges                                                                                                                                                                | M    | Medium                                                                                |
-| 35 | (existing T80) Extend marker gating to `docs/planning/archived`                                                                                                                                                                       | S    | Medium                                                                                |
-| 36 | (existing T85) File the two BuildFlow issues after verify-before-filing                                                                                                                                                               | M    | Medium                                                                                |
-| 37 | (existing T42, T51, T52, T53) The remaining 2026-09/10 P3 rows                                                                                                                                                                        | S    | Low                                                                                   |
-| 38 | (existing T86 to T94) The 2026-10-27 P3 rows                                                                                                                                                                                          | S    | Low                                                                                   |
+| ~~1~~  | ~~Owner: confirm the `go 1.27` re-pin (g) 1); if the answer is "hold 1.26", revert the sweep and downgrade go-error-family to v0.11.0 in the same change~~ done — decided by inference 2026-12-11, re-pin to `go 1.27`; the ROADMAP record notes that an explicit owner confirmation was still pending on 2026-12-12 | ~~S~~ | ~~Critical; every other row assumes the re-pin stands~~ |
+| ~~2~~  | ~~Owner: decide the commit shape (g) 2): squash the 10 heuristic commits into one descriptive commit while still unpushed, or keep them~~ done — moot: the daemon pushed the commits (origin at `a59c1f4` on 2026-12-12); no squash was made | ~~S~~ | ~~High; a squash needs an explicit commit instruction~~ |
+| ~~3~~  | ~~Push the fix and read back `ci.yml` plus the next nightly Stress run on the new tip~~ done — pushed by the daemon 2026-12-12; CI is green on `1329277`, and the Stress and Fuzz runs of 2026-12-12 are green | ~~S~~ | ~~Critical; remote `master` is red today~~ |
+| 4  | (existing T78) Red-master alarm: required status checks or a watchdog workflow that pings on a non-green `master` **→ routed to TODO_LIST, the "CI red-master alarm: required checks, a merge queue, or a watchdog workflow that pings on non-green master" row** | M    | Critical; the only fix for the 12-day and 37-day red windows                          |
+| ~~5~~  | ~~HARVEST this table into `TODO_LIST.md` / `ROADMAP.md` (docs-health, verify-before-routing)~~ done — harvested 2026-12-12 | ~~S~~ | ~~High; until then docs-gates freshness counts these rows as unharvested~~ |
+| ~~6~~  | ~~(existing T95) Annotate the seven go-pin-endgame items in the three live status reports with a pointer to the ROADMAP decided record~~ done — T95 done 2026-12-12: the go-pin items carry their verdicts | ~~S~~ | ~~High; the reports still read as an open owner call~~ |
+| ~~7~~  | ~~Make `TestRemoteActionInputsAreAllowlisted` report every finding in one run (`t.Errorf` plus `continue` for unknown pin, non-SHA ref, invalid key, stale entry)~~ done — `workflows_test.go` reports every finding in one run (2026-12-12) | ~~S~~ | ~~High; today it stops at the first~~ |
+| ~~8~~  | ~~One constant for the pin, shared by `TestModuleGoDirectiveStaysPinned` and `TestErrorFamilyFloorStaysWithinGoPin`~~ done — one constant `pinnedGoVersion` in `dispositions_test.go` (2026-12-12) | ~~S~~ | ~~Medium; two literals must move together on every re-pin~~ |
+| ~~9~~  | ~~(existing T54) Guard that the Go version the living docs state matches `go.mod`~~ done at `70ae0ef` | ~~S~~ | ~~Medium; would have flagged the docs on 2026-11-04~~ |
+| 10 | Cut v0.10.0 with the re-pin via the `go-release` skill, then replace the `Unreleased` wording in the ROADMAP matrix and bump trace **→ routed to TODO_LIST, the "a minor bump, because the `go 1.27` re-pin raises the module" row** | M    | High; owner instruction needed                                                        |
+| 11 | Consumer sweep after v0.10.0: go-cqrs-lite `middleware/v4` and the indirect pin in go-appkit `cqrs`, ritual suites with `-race` **→ routed to TODO_LIST, the "Consumer sweep after v0.10.0" row** | M    | High; blocked by row 10                                                               |
+| ~~12~~ | ~~Consumer inventory for go-retry in AGENTS.md or ROADMAP (row 8 of the 2026-10-28 report)~~ done — ROADMAP entry "Known consumers and the cost of the raised floor" (2026-12-12) | ~~S~~ | ~~High; Go 1.26 consumers are dropped by the next release and nobody knows who they are~~ |
+| ~~13~~ | ~~Owner: pick the in-repo fixes for the findings gate (g) 3), starting with file-size-check: split `retry_test.go`, `docs_test.go` and `retry.go` into themed files, keeping the fuzz function in the file the corpus-mirror test reads~~ done — the three files are split (2026-12-12) and cue-vet is green | ~~M~~ | ~~Medium; clears 3 of the 8 error findings~~ |
+| ~~14~~ | ~~cue-vet: conform the `on: push:` keys in `ci.yml` to the fleet cue-policy, or get the policy changed in the cue-policy repo~~ done — `ci.yml` names `branches: [master]` (`f03837a`) | ~~S~~ | ~~Medium; clears 1 error finding~~ |
+| ~~15~~ | ~~docs-gates `annotate`: give the struck item in the archived 2026-09-17 20:32 report a verdict marker docs-gates recognizes~~ done — the archive repair pass of 2026-12-12 resolved the annotate-gate findings | ~~S~~ | ~~Medium; 1 of the 4 red gates~~ |
+| ~~16~~ | ~~docs-gates `cadence`: run a docs-health ANNOTATE pass over the three 2026-10-27/28 reports and archive the fully resolved ones~~ done — the three reports of 2026-10-27 and 2026-10-28 are annotated and archived (2026-12-12) | ~~M~~ | ~~Medium; 1 of the 4 red gates~~ |
+| ~~17~~ | ~~HARVEST the four unharvested rows of the 2026-10-28 report (7, 8, 10, 30) and the nine audit-all items~~ done — harvested 2026-12-12 | ~~M~~ | ~~Medium; clears the freshness and audit-all gates~~ |
+| 18 | Decide the Dependabot policy: merge the PRs or disable the gomod and actions watchers, then correct the notes **→ routed to ROADMAP Open questions, the "merge path or noise" question** | S    | Medium; four PRs closed unmerged so far                                               |
+| ~~19~~ | ~~(existing T96) Write the release-ordering paragraph into the AGENTS.md Session Ritual (fold one line)~~ done — AGENTS.md carries the release order ("Releases" bullet, 2026-12-12) | ~~S~~ | ~~Medium~~ |
+| ~~20~~ | ~~Add the release-time `GOTOOLCHAIN` scan rule to the Session Ritual (scan under the newest 1.27.x)~~ done — AGENTS.md gate order runs `govulncheck` under the newest patch of the pinned minor (2026-12-12) | ~~S~~ | ~~Medium; row 7 of the 2026-10-28 report~~ |
+| 21 | Owner: re-weigh the tools-pin topology now that both modules sit at `go 1.27` **→ routed to ROADMAP Open questions, the "keep the nested `tools/` module or fold it in" question** | S    | Medium; ROADMAP premise update                                                        |
+| ~~22~~ | ~~Re-weigh pinning erraudit in `tools/` as a CI gate; the floor objection is void~~ done — the local-gate disposition stands; the pseudo-version pin is the remaining blocker (notes, erraudit section) | ~~S~~ | ~~Medium~~ |
+| ~~23~~ | ~~Record the consumer impact of the raised floor in ROADMAP (Go 1.26 consumers cannot import the next release)~~ done — ROADMAP entry "Known consumers and the cost of the raised floor" (2026-12-12) | ~~S~~ | ~~Medium~~ |
+| ~~24~~ | ~~Add two rules to the doc-edit step in the engineering notes: pre-flight new living-doc lines with `docs-gates freshness --pre-flight`, and verify a claim before writing it~~ done — notes section "Editing the living docs: pre-flight, verify, format" (2026-12-12) | ~~S~~ | ~~Medium; both were learned the hard way this session~~ |
+| ~~25~~ | ~~Verify in a scratch module whether BuildFlow's `go-mod-update` is a no-op at an equal minor, and record the answer in the engineering notes~~ done — answered 2026-12-12 at source (BuildFlow `b4156bb`) and in a scratch module: a go line at or below the installed toolchain stays pinned (notes, pin section) | ~~S~~ | ~~Low; the notes state it as an inference~~ |
+| 26 | File the BuildFlow noise upstream after verify-before-filing (e) 14) **→ routed to TODO_LIST, the "File the BuildFlow run-noise observations upstream after verify-before-filing" row** | S    | Low; repo: BuildFlow                                                                  |
+| ~~27~~ | ~~md-go-validator: mark the two illustrative Go blocks under `docs/drafts/2026-10-27_` so the validator stops warning~~ done — `skip-validate` on the Go blocks of the two drafts (2026-12-12); md-go-validator reports nothing | ~~S~~ | ~~Low~~ |
+| ~~28~~ | ~~erraudit warnings in `retry.go` (`contextEnded` returns a bare error; the `%w` chain is built outside go-error-family): re-decide or record as accepted~~ done — recorded as accepted design (notes, erraudit section, 2026-12-12) | ~~S~~ | ~~Low; 2 warnings, no gate~~ |
+| 29 | Owner: SECURITY.md response-time commitment (securitymd warning; ROADMAP g-2) **→ routed to ROADMAP Open questions, the "SECURITY.md response-time numbers" question** | S    | Medium; public document                                                               |
+| ~~30~~ | ~~(existing T81) Run `scripts/check-compare-links.sh` as a CI step in the lint job~~ done — `scripts/check-compare-links.sh` runs in the CI lint job (`f03837a`) | ~~S~~ | ~~Medium~~ |
+| 31 | (existing T60) Rebuild the BuildFlow binary; the binary-freshness warning fired again **→ routed to TODO_LIST, the "Rebuild/reinstall the BuildFlow binary after concurrent sessions settle" row** | S    | Low                                                                                   |
+| ~~32~~ | ~~(existing T84) Remove the `.go-structure-linter.yaml` go-version suppression once the deployed linter is detect-only~~ done — suppression removed 2026-12-12; the linter is detect-only and reported nothing | ~~S~~ | ~~Low; doubly moot now that pin and toolchain minor agree~~ |
+| ~~33~~ | ~~(existing T82) Guard test for `.go-structure-linter.yaml`~~ done — `TestStructureLinterKeepsFlatPreset` (2026-12-12) | ~~S~~ | ~~Low~~ |
+| 34 | (existing T79) Table-driven self-tests for the docs-gate scanner edges **→ routed to TODO_LIST, the "Table-driven self-tests for the docs-gate scanner edges" row** | M    | Medium                                                                                |
+| 35 | (existing T80) Extend marker gating to `docs/planning/archived` **→ routed to TODO_LIST, the "Extend marker gating to `docs/planning/archived/*.md`" row** | S    | Medium                                                                                |
+| 36 | (existing T85) File the two BuildFlow issues after verify-before-filing **→ routed to TODO_LIST, the "File the two BuildFlow issues (verify-before-filing first, at source)" row** | M    | Medium                                                                                |
+| 37 | (existing T42, T51, T52, T53) The remaining 2026-09/10 P3 rows **→ routed to TODO_LIST, the "Dependabot watchlist: observe the post-merge auto-rebase when the next actions-group PR opens" row (T52 and T53 beside it; T51 is done)** | S    | Low                                                                                   |
+| 38 | (existing T86 to T94) The 2026-10-27 P3 rows **→ routed to TODO_LIST, the "go-paperless: retire the `errors.AsType` chain-digging workaround in its consumer docs" row (T87 to T90 beside it; T91 to T94 are done)** | S    | Low                                                                                   |
 
 ## g) Questions I can NOT figure out myself
 
-1. **Does the `go 1.27` re-pin stand?** I found no explicit owner statement in
-   this repo; `ROADMAP.md` listed the direction as an open owner call. I
-   inferred "yes" from your 2026-11-29 commit `6aa2551` ("build: declare go
-   1.27…"), the root directive at `go 1.27` since 2026-11-04, and 570 of 625
-   fleet `go.mod` files on 1.27. If you meant to hold 1.26, the sweep is
-   reverted and go-error-family goes back to v0.11.0. Which is it?
-2. **What should the commit history look like, and may it be pushed?** The
-   work sits in ten daemon commits (`aa2f8b0`…`df95b09`), 11 ahead of origin,
-   none with a message that says what changed. Remote `master` stays red
-   until a push. I cannot commit or push without an explicit instruction:
-   squash into one descriptive commit and push, or leave as is?
-3. **Which of the pre-existing findings-gate reds do you want fixed in this
-   repo?** All eight error findings predate this session. Options I see:
-   split the three oversized files, conform `ci.yml` to the cue-policy, and
-   run an ANNOTATE and HARVEST pass over the three live reports (which also
-   closes T95). The alternative is dispositioning them outside the repo; the
-   recorded decision says no `.buildflow.yml`, so I did not touch them.
+1. ~~**Does the `go 1.27` re-pin stand?** I found no explicit owner statement in~~ done — stands by inference; the ROADMAP record notes the pending explicit confirmation
+   ~~this repo; `ROADMAP.md` listed the direction as an open owner call. I~~
+   ~~inferred "yes" from your 2026-11-29 commit `6aa2551` ("build: declare go~~
+   ~~1.27…"), the root directive at `go 1.27` since 2026-11-04, and 570 of 625~~
+   ~~fleet `go.mod` files on 1.27. If you meant to hold 1.26, the sweep is~~
+   ~~reverted and go-error-family goes back to v0.11.0. Which is it?~~
+2. ~~**What should the commit history look like, and may it be pushed?** The~~ done — moot: pushed as is by the daemon
+   ~~work sits in ten daemon commits (`aa2f8b0`…`df95b09`), 11 ahead of origin,~~
+   ~~none with a message that says what changed. Remote `master` stays red~~
+   ~~until a push. I cannot commit or push without an explicit instruction:~~
+   ~~squash into one descriptive commit and push, or leave as is?~~
+3. ~~**Which of the pre-existing findings-gate reds do you want fixed in this~~ done — answered by the standing instruction of 2026-12-12: all three were fixed in this repo
+   ~~repo?** All eight error findings predate this session. Options I see:~~
+   ~~split the three oversized files, conform `ci.yml` to the cue-policy, and~~
+   ~~run an ANNOTATE and HARVEST pass over the three live reports (which also~~
+   ~~closes T95). The alternative is dispositioning them outside the repo; the~~
+   ~~recorded decision says no `.buildflow.yml`, so I did not touch them.~~

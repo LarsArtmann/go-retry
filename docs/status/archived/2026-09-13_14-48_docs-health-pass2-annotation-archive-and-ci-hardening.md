@@ -49,9 +49,9 @@ commits); all gates green; both status reports annotated and archived;
    runner (local master is unpushed). Tracked as TODO T16.~~ **— done** (T16 closed; green runs `34766471885`/`34766604503`/`34766960403`).
 2. ~~**Hash attributions in annotations** — `258c1fd`, `a89ad17`, `28fe7e4`
    verified via `git show` (diff-level); `9d7efa1`, `3ec60b0`, `23192cd`
-   verified at stat level only (right files, right shape — not per-hunk).~~ **— accepted limitation**: stat-level where diff-level was unavailable; standing convention.
+   verified at stat level only (right files, right shape — not per-hunk).~~ **— accepted limitation**: stat-level where diff-level was unavailable; standing convention. **adopted — accepted limitation, standing convention (confirmed 2026-12-13).**
 3. ~~**Fuzz smoke ran 20 s**, not the 1 minute the source item asked. Economy,
-   not capability; the daily 30-minute campaign subsumes it.~~ **— accepted**: the daily 30-minute campaign subsumes the shortened smoke.
+   not capability; the daily 30-minute campaign subsumes it.~~ **— accepted**: the daily 30-minute campaign subsumes the shortened smoke. **adopted — the daily 30-minute campaign in `.github/workflows/fuzz.yml` subsumes it (read 2026-12-13).**
 4. ~~**dprint** — `dprint.json` configures markdown; this session's new/edited
    `.md` files (incl. hand-aligned tables) were never run through it.~~ **— done** (M2, `f65ee77`): dprint identified, documented, gated.
 5. ~~**AGENTS gotchas at 18/20** — added 2 this session (line-citation ban,
@@ -59,7 +59,7 @@ commits); all gates green; both status reports annotated and archived;
 6. ~~**Doc-work verdicts in annotations cite "the 2026-09-13 pass"** or `23192cd`
    where code — the doc edits themselves landed inside multi-file daemon
    "chore" commits; per-edit hash attribution is impractical there. Accepted,
-   noted here.~~ **— accepted limitation**: doc edits rode batched daemon commits; the pass label is the honest attribution.
+   noted here.~~ **— accepted limitation**: doc edits rode batched daemon commits; the pass label is the honest attribution. **adopted — accepted limitation, standing convention (confirmed 2026-12-13).**
 7. ~~**`docs/status/README.md` State column** for the two new archives was
    written by the same session that annotated them — self-graded (though the
    marker-coverage checker backs it).~~ **— done**: the State column stays current (this pass added the 16:55 and 17:53 rows).
@@ -178,7 +178,7 @@ commits); all gates green; both status reports annotated and archived;
 5. ~~`[VERIFY]` T16: watch for exhaustruct_v5 findings drift vs the old linter
    (v5 may flag structs v4 didn't).~~ closed: no drift across all runs on
    2026-09-13 incl. the sync-test's new composite code (only finding class
-   remains the deliberate nolint'd one); observation satisfied.
+   remains the deliberate nolint'd one); observation satisfied. **resolved — observation satisfied.**
 6. ~~`[RELEASE]` T21: decide v0.5.1 vs v0.6.0 — the exhaustion-message wording
    is user-visible → minor-leaning.~~ done (v0.6.0 cut 2026-09-13; rationale
    in release commit `6105848`).
@@ -279,11 +279,11 @@ commits); all gates green; both status reports annotated and archived;
     (current practice: only user-observable ones).~~ done (policy recorded in
     CONTRIBUTING).
 46. ~~`[TEST]` Keep `-race -count=10` in the personal gate for any jitter-adjacent
-    change (standing).~~ **— standing practice** (kept in the Session Ritual).
+    change (standing).~~ **— standing practice** (kept in the Session Ritual). **adopted — standing practice; the AGENTS.md Session Ritual gate order still carries `-race -count=10` (read 2026-12-13).**
 47. ~~`[CI]` If T16's timeout of 10 min proves tight on slow runners (coverage
-    job), bump before it bites.~~ **— not triggered**: every run has stayed well inside the 10-minute limit.
-48. `[DOC]` Superseded — the manual-bumps gotcha was updated the same hour
-    (Dependabot fired, PR #1).
+    job), bump before it bites.~~ **— not triggered**: every run has stayed well inside the 10-minute limit. **moot — never triggered: the 12 newest runs each finished within two minutes (read 2026-12-13).**
+48. ~~`[DOC]` Superseded — the manual-bumps gotcha was updated the same hour~~ **Superseded — §f item 12 — the gotcha rewrite is recorded there as done (`c0fab05`).**
+    ~~(Dependabot fired, PR #1).~~
 49. ~~`[PROCESS]` Next docs-health pass: HARVEST this report's §f (route →
     TODO_LIST/ROADMAP; drop the `[WISEGO]` block for this repo).~~ done
     (this execution pass, 2026-09-13; leftovers that stay owner-gated are
