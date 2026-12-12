@@ -282,7 +282,7 @@ v1.0:
 - **Jitter-path benchmark.** Whether `nextDelay`/`computeDelay` deserve a
   fast-path benchmark (the jitter adds one `rand.Int64N` and one compare per
   retry). **Resolved (2026-10-08, harvest verification): already covered.**
-  `BenchmarkComputeDelay` exists (`retry_test.go`), documents ~20–35 ns/op
+  `BenchmarkComputeDelay` exists (`backoff_test.go`), documents ~20–35 ns/op
   with 0 allocations, and an archived 2026-08-03 item ("heap allocations in
   the hot path") was closed by exactly that benchmark. The remaining ask —
   benchmarking the internal `nextDelay` separately from the exported
