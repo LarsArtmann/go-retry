@@ -148,8 +148,10 @@ legitimate.
 Deliberate tooling/config decisions are enforced, not just documented:
 `dispositions_test.go` pins the interface-typed terminal sentinels, the go pin
 on three sides (`go.mod`, the dependency go floor, the version the living
-docs state), and the `lychee.toml` private-namespace exclude;
-`workflows_test.go` allowlists remote-action inputs. When a
+docs state), the structure linter's `flat` preset, and the `lychee.toml`
+private-namespace exclude; `workflows_test.go` allowlists remote-action
+inputs; `citations_test.go` resolves every `file` (`Symbol`) citation in the
+living docs. When a
 disposition must change, re-decide it deliberately and update the guard in
 the same change — every guard was proven failing on injected drift before
 it landed, so a failure means the disposition moved, not that the test is
@@ -162,7 +164,8 @@ mutation in the repository itself can become a fossilized broken commit.
 
 ## Testing conventions
 
-- External test package (`package retry_test`) — exercise the public API only.
+- External test package (`package retry_test`), split into themed files —
+  exercise the public API only.
 - Every test calls `t.Parallel()`.
 - Counters use `sync/atomic` (`atomic.Int32`), not mutexes.
 - Keep delays millisecond-scale (see the `fastConfig()` helper) so the suite
