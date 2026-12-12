@@ -234,7 +234,8 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
   v0.7.1; the two jitter examples landed 2026-10-08 and surface from the
   next cut (v0.9.0) onward. `examples_test.go`.
 - **Backoff benchmark** — `BenchmarkComputeDelay` documents the hot-path cost
-  (~20–35 ns/op depending on machine load; 0 allocations — the jitter path
+  (28–36 ns/op, measured 2026-12-12 on go1.27.4 with an AMD Ryzen AI Max+ 395;
+  0 allocations — the jitter path
   allocates nothing). Re-check when the Go toolchain or the reference machine
   changes — the absolute number is hardware-bound, the 0-allocs claim is the
   invariant. `backoff_test.go` (`BenchmarkComputeDelay`).
