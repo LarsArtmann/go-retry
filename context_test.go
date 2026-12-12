@@ -14,10 +14,7 @@ import (
 func TestDo_ContextCancellationDuringBackoff(t *testing.T) {
 	t.Parallel()
 
-	scenario := canceledDuringBackoffScenario()
-	defer scenario.cancel()
-
-	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
+	err := canceledDuringBackoffScenario().run()
 
 	if !errors.Is(err, retry.ErrCanceled) {
 		t.Fatalf("expected ErrCanceled, got %v", err)
@@ -36,9 +33,8 @@ func TestDo_DeadlineExceededDuringBackoff(t *testing.T) {
 	t.Parallel()
 
 	scenario := deadlineDuringBackoffScenario()
-	defer scenario.cancel()
 
-	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
+	err := scenario.run()
 
 	if !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatalf("expected context.DeadlineExceeded in chain, got %v", err)

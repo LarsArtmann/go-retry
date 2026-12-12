@@ -65,11 +65,9 @@ func TestDo_OnExhaustedNotCalledOnCancel(t *testing.T) {
 	t.Parallel()
 
 	scenario := canceledDuringBackoffScenario()
-	defer scenario.cancel()
-
 	exhaustedCalls := countOnExhausted(&scenario.cfg)
 
-	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
+	err := scenario.run()
 
 	if !errors.Is(err, retry.ErrCanceled) {
 		t.Fatalf("expected ErrCanceled, got %v", err)
@@ -84,11 +82,9 @@ func TestDo_OnExhaustedNotCalledOnDeadline(t *testing.T) {
 	t.Parallel()
 
 	scenario := deadlineDuringBackoffScenario()
-	defer scenario.cancel()
-
 	exhaustedCalls := countOnExhausted(&scenario.cfg)
 
-	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
+	err := scenario.run()
 
 	if !errors.Is(err, retry.ErrDeadlineExceeded) {
 		t.Fatalf("expected ErrDeadlineExceeded, got %v", err)

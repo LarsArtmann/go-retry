@@ -82,36 +82,42 @@ func contextDeadlineDuringBackoff() (context.Context, context.CancelFunc) {
 }
 
 // contextEndingScenario is the shared opening of the four context-ending
-// tests: a context that ends during the first backoff sleep, the error every
-// attempt fails with, and the long-backoff config. One fixture instead of
-// four hand-copied setups leaves no clone group to accept.
+// tests: how to build a context that ends during the first backoff sleep, the
+// error every attempt fails with, and the long-backoff config. One fixture
+// instead of four hand-copied setups leaves no clone group to accept.
 type contextEndingScenario struct {
-	ctx       context.Context
-	cancel    context.CancelFunc
+	newContext func() (context.Context, context.CancelFunc)
 	transient error
 	cfg       retry.Config
 }
 
 // canceledDuringBackoffScenario returns the cancel variant of the scenario.
 func canceledDuringBackoffScenario() contextEndingScenario {
-	return newContextEndingScenario(contextCanceledDuringBackoff())
+	return newContextEndingScenario(contextCanceledDuringBackoff)
 }
 
 // deadlineDuringBackoffScenario returns the deadline variant of the scenario.
 func deadlineDuringBackoffScenario() contextEndingScenario {
-	return newContextEndingScenario(contextDeadlineDuringBackoff())
+	return newContextEndingScenario(contextDeadlineDuringBackoff)
 }
 
-// newContextEndingScenario pairs a context-ending context with the failing
+// newContextEndingScenario pairs a context-ending constructor with the failing
 // error and the long-backoff config the context-ending tests run with.
 func newContextEndingScenario(
-	ctx context.Context,
-	cancel context.CancelFunc,
+	newContext func() (context.Context, context.CancelFunc),
 ) contextEndingScenario {
 	return contextEndingScenario{
-		ctx:       ctx,
-		cancel:    cancel,
+		newContext: newContext,
 		transient: errorfamily.NewTransient("test.transient", "fail"),
 		cfg:       longBackoffConfig(),
 	}
+}
+
+// run builds the ending context, runs an always-failing retry on it, and
+// returns the error Do ended with.
+func (s contextEndingScenario) run() error {
+	ctx, cancel := s.newContext()
+	defer cancel()
+
+	return runAlwaysFailing(ctx, s.cfg, s.transient)
 }
