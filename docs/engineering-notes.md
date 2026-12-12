@@ -225,26 +225,26 @@ AGENTS.md is length-capped by `go-structure-linter` (`agent-config` rule,
 maximum 220 lines — the file is injected into every AI session and must stay
 concise), so the per-file responsibility table lives here:
 
-| File                           | Responsibility                                                                                                                                                          |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `retry.go`                     | `Do` + generic `DoWithValue` (loops), backoff helpers, `Backoff`, `ComputeDelay`, sentinels `ErrExhausted`/`ErrCanceled`/`ErrDeadlineExceeded`                          |
-| `config.go`                    | `Config` struct, `DefaultConfig()`, `FromPolicy()`, `Validate()`                                                                                                        |
-| `options.go`                   | `Option` funcs (`WithIsRetryable`, `WithDelayFunc`, `WithOnRetry`, `WithExhausted`) + `JitterStrategy` (`JitterAdditive`, `JitterNone`)                                 |
-| `doc.go`                       | Package doc stating the no-CQRS/no-OTel boundary                                                                                                                        |
-| `retry_test.go`                | External test package (`retry_test`)                                                                                                                                    |
-| `dispositions_test.go`         | Disposition guards: interface-typed sentinels, the go pin (`go.mod`, the go-error-family floor, the living docs' stated version), `lychee.toml` private-namespace exclude (each proven failing on drift)     |
-| `docs_test.go`                 | Markdown guard tests (strike rendering, table code spans, archive verdicts, status index)                                                                               |
-| `workflows_test.go`            | Input-allowlist guard: every pinned `uses:` action's `with:` keys checked against allowlists verified from action.yml at each SHA                                       |
-| `tools/`                       | Nested module pinning dev tools via Go `tool` directives                                                                                                                |
-| `.go-structure-linter.yaml`    | `flat` preset — single-package library at repo root by design                                                                                                           |
-| `lychee.toml`                  | Link-check excludes: private LarsArtmann repos 404 unauthenticated                                                                                                      |
-| `.golangci.yml`                | Lint config: standard defaults + ~100 extra linters; `mnd`/`exhaustruct_v5` and friends excluded from `_test.go`                                                        |
-| `.github/workflows/ci.yml`     | Push-to-`master` and PR CI: vet (root + `tools/`), race tests, govulncheck, 95% coverage floor, actionlint, CHANGELOG compare links, dprint check, golangci-lint          |
-| `.github/workflows/fuzz.yml`   | Daily 03:17 UTC 30-min fuzz campaign; crash-corpus artifact on failure                                                                                                  |
-| `.github/workflows/stress.yml` | Daily 04:33 UTC 10-sweep shuffled race suite (`-count=10`); per-push CI stays `-count=1` — the 2026-10-08 select-race flakes were invisible at 1 and reproducible at 10 |
-| `testdata/fuzz/...`            | Committed fuzz corpus (mirrors the `f.Add` seeds)                                                                                                                       |
-| `docs/engineering-notes.md`    | Long-form narratives behind the compressed AGENTS.md gotchas                                                                                                            |
-| `docs/status/`                 | Point-in-time session reports; resolved ones annotated inline, moved to `docs/status/archived/` (index: `docs/status/README.md`)                                        |
+| File                           | Responsibility                                                                                                                                                                                           |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `retry.go`                     | `Do` + generic `DoWithValue` (loops), backoff helpers, `Backoff`, `ComputeDelay`, sentinels `ErrExhausted`/`ErrCanceled`/`ErrDeadlineExceeded`                                                           |
+| `config.go`                    | `Config` struct, `DefaultConfig()`, `FromPolicy()`, `Validate()`                                                                                                                                         |
+| `options.go`                   | `Option` funcs (`WithIsRetryable`, `WithDelayFunc`, `WithOnRetry`, `WithExhausted`) + `JitterStrategy` (`JitterAdditive`, `JitterNone`)                                                                  |
+| `doc.go`                       | Package doc stating the no-CQRS/no-OTel boundary                                                                                                                                                         |
+| `retry_test.go`                | External test package (`retry_test`)                                                                                                                                                                     |
+| `dispositions_test.go`         | Disposition guards: interface-typed sentinels, the go pin (`go.mod`, the go-error-family floor, the living docs' stated version), `lychee.toml` private-namespace exclude (each proven failing on drift) |
+| `docs_test.go`                 | Markdown guard tests (strike rendering, table code spans, archive verdicts, status index)                                                                                                                |
+| `workflows_test.go`            | Input-allowlist guard: every pinned `uses:` action's `with:` keys checked against allowlists verified from action.yml at each SHA                                                                        |
+| `tools/`                       | Nested module pinning dev tools via Go `tool` directives                                                                                                                                                 |
+| `.go-structure-linter.yaml`    | `flat` preset — single-package library at repo root by design                                                                                                                                            |
+| `lychee.toml`                  | Link-check excludes: private LarsArtmann repos 404 unauthenticated                                                                                                                                       |
+| `.golangci.yml`                | Lint config: standard defaults + ~100 extra linters; `mnd`/`exhaustruct_v5` and friends excluded from `_test.go`                                                                                         |
+| `.github/workflows/ci.yml`     | Push-to-`master` and PR CI: vet (root + `tools/`), race tests, govulncheck, 95% coverage floor, actionlint, CHANGELOG compare links, dprint check, golangci-lint                                         |
+| `.github/workflows/fuzz.yml`   | Daily 03:17 UTC 30-min fuzz campaign; crash-corpus artifact on failure                                                                                                                                   |
+| `.github/workflows/stress.yml` | Daily 04:33 UTC 10-sweep shuffled race suite (`-count=10`); per-push CI stays `-count=1` — the 2026-10-08 select-race flakes were invisible at 1 and reproducible at 10                                  |
+| `testdata/fuzz/...`            | Committed fuzz corpus (mirrors the `f.Add` seeds)                                                                                                                                                        |
+| `docs/engineering-notes.md`    | Long-form narratives behind the compressed AGENTS.md gotchas                                                                                                                                             |
+| `docs/status/`                 | Point-in-time session reports; resolved ones annotated inline, moved to `docs/status/archived/` (index: `docs/status/README.md`)                                                                         |
 
 ## The 2026-10-15 errorfamily bump that broke the go pin (restored 2026-10-27)
 
