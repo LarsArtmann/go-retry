@@ -140,8 +140,10 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   (`TestFuzzCorpusMirrorsSeeds` fails naming the offender); a seed's new
   constant expression needs its corpus file in the same change; the daily fuzz
   workflow adds crashers to the corpus AND as distilled seeds.
-- **Release notes are GitHub-only**, composed at release time from the
-  CHANGELOG section; there is deliberately no `docs/releases/` directory.
+- **Releases:** notes are GitHub-only, composed from the CHANGELOG section (no
+  `docs/releases/`). Order: cut CHANGELOG → battery → commit → local annotated
+  tag → `check-docs.sh` (compare links need the tag) → CI green on the tag
+  commit → push tag → proxy and `go get` checks → GitHub release → annotate.
   **Go files use tabs** (`.editorconfig`); YAML/JSON/Nix use 2 spaces.
 - **Remote-action `with:` keys are SHA-keyed allowlisted.** actionlint cannot
   see remote-action inputs; `TestRemoteActionInputsAreAllowlisted` fails any
@@ -149,14 +151,12 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   `actionInputAllowlist` is updated in the same change (last: setup-go `v7.1.0`
   and dprint/check `v2.7`, 2026-12-11); the parser is fail-closed on unattributable YAML.
 - **`setup-go`'s version manifest lags `go.dev` by hours.** A fresh patch
-  release can resolve to the previous patch; fix with `GOTOOLCHAIN: go1.27.x`
-  when it bites. With `go-version-file: go.mod` and the minor-only directive
-  it cannot produce a wrong-toolchain build (narrative:
-  `docs/engineering-notes.md`).
-- **No pre-commit hook by decision (2026-10-08).** The auto-commit daemon
-  commits every few minutes; a gate-running hook would run the full battery
-  on each daemon tick. Fossilized red states are a fleet-level problem —
-  see the ROADMAP open question on a daemon-side guard.
+  release can resolve to the previous patch; fix with `GOTOOLCHAIN: go1.27.x`.
+  A minor-only directive plus `go-version-file` cannot build a wrong
+  toolchain (narrative: `docs/engineering-notes.md`).
+- **No pre-commit hook by decision (2026-10-08).** The daemon commits every
+  few minutes; a gate hook would run the full battery per tick. Fossilized red
+  states are a fleet problem — ROADMAP open question on a daemon-side guard.
 - **Lint-gate quirks:** after touching `.golangci.yml`, run
   `golangci-lint config verify` (plain `run` tolerates settings the strict CI
   schema rejects — `exhaustruct_v5` accepts no `exclude` key, it bit once);
@@ -199,12 +199,12 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
 
 - **Gate order:** `gofmt -l .` → `go vet ./...` → `go -C tools vet ./...` →
   `go test ./... -race -count=10` → `golangci-lint run ./...` →
-  `golangci-lint config verify` (mandatory after any `.golangci.yml` touch) →
-  coverage if tests changed → `govulncheck ./...` (release cuts scan root +
-  `tools/`) → `./scripts/check-docs.sh` (after any doc edit).
-- **Coverage canonical format:** `go test -cover ./...` — read the
-  `coverage: 100.0% of statements` line; the CI floor is 95%. Never quote
-  coverage from `go tool cover` output without the `go test -cover` line.
+  `golangci-lint config verify` (after any `.golangci.yml` touch) → `go test
+  -cover ./...` if tests changed (read its `coverage:` line; CI floor 95%;
+  never quote `go tool cover`) → `govulncheck ./...` under the newest patch
+  of the pinned minor (`GOTOOLCHAIN`; a stale local toolchain reports fixed
+  stdlib CVEs; release cuts scan root + `tools/`) → `./scripts/check-docs.sh`.
+  `dprint fmt` right after each markdown edit: the daemon commits in minutes.
 - **Hash verification:** verify every cited commit hash with `git show`/`git
   log`; never trust stale status-report claims or handoff summaries — open
   sessions with fresh `git status --branch` before acting on repo state.
