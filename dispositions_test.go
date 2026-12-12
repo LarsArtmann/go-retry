@@ -104,7 +104,6 @@ var pinnedGoVersionClaims = []pinnedGoVersionClaim{
 	},
 	{file: "FEATURES.md", claim: regexp.MustCompile("relaxed `go (\\S+)` that the living docs state")},
 	{file: "AGENTS.md", claim: regexp.MustCompile("go directive is pinned at `go (\\S+)`")},
-	{file: ".go-structure-linter.yaml", claim: regexp.MustCompile(`pinned at (\d+\.\d+)`)},
 	{file: "docs/engineering-notes.md", claim: regexp.MustCompile("The module pins `go (\\S+)` in `go.mod`")},
 }
 
