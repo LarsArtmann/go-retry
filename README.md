@@ -87,7 +87,7 @@ user, err := retry.DoWithValue(ctx, cfg,
 ```
 
 A runnable, output-pinned version lives in `ExampleDoWithValue`
-(`example_test.go`).
+(`examples_test.go`).
 
 ## Configuration
 

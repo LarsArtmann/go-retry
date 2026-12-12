@@ -232,7 +232,7 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
   backoff) are deterministic, carry `// Output:` comments, and render on
   `pkg.go.dev`. The last three landed after the v0.7.0 tag and shipped in
   v0.7.1; the two jitter examples landed 2026-10-08 and surface from the
-  next cut (v0.9.0) onward. `example_test.go`.
+  next cut (v0.9.0) onward. `examples_test.go`.
 - **Backoff benchmark** — `BenchmarkComputeDelay` documents the hot-path cost
   (~20–35 ns/op depending on machine load; 0 allocations — the jitter path
   allocates nothing). Re-check when the Go toolchain or the reference machine

@@ -70,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   previously one 2571-line `retry_test.go`, lives in twelve themed files
   (`context_test.go`, `promotion_test.go`, `callbacks_test.go`,
   `options_test.go`, `value_test.go`, `backoff_test.go`, `fuzz_test.go`,
-  `jitter_test.go`, `config_test.go`, `example_test.go`, `stress_test.go`,
+  `jitter_test.go`, `config_test.go`, `examples_test.go`, `stress_test.go`,
   `helpers_test.go`), and the archive and status-index gates moved from
   `docs_test.go` to `archive_test.go`. `TestFuzzCorpusMirrorsSeeds` now reads
   the `f.Add` seeds from every test file, so the fuzz target no longer depends
@@ -197,7 +197,7 @@ set and the new guarantees ship on a tagged page.
 - **Post-v0.7.0 godoc examples.** `ExampleBackoff` (the `Rejection` path for
   `attempt < 1`) and `ExampleComputeDelay` (the hard-cap determinism case) are
   output-pinned; they landed after the v0.7.0 tag, so v0.7.0's pkg.go.dev page
-  does not carry them and they surface with the next cut. `example_test.go`.
+  does not carry them and they surface with the next cut. `examples_test.go`.
 - **Module go-directive guard.** `TestModuleGoDirectiveStaysPinned` fails when
   `go.mod`'s `go` directive drifts from the deliberately relaxed `go 1.26`
   that every living doc states, so external tooling can no longer re-pin it
@@ -224,7 +224,7 @@ set and the new guarantees ship on a tagged page.
   spot. `workflows_test.go`.
 - **`ExampleDo_withOptions`.** The options tail gets its output-pinned godoc
   counterpart to the README's verified snippet: `WithOnRetry` plus
-  `WithJitter(JitterNone)` with deterministic exact delays. `example_test.go`.
+  `WithJitter(JitterNone)` with deterministic exact delays. `examples_test.go`.
 
 ### Changed
 
@@ -345,7 +345,7 @@ set and the new guarantees ship on a tagged page.
   `TestDo_OnExhaustedNotCalledOnDeadline`. `callbacks_test.go`.
 - **`ExampleDoWithValue` godoc example.** The value-returning API — v0.5.0's
   headline — now has a runnable, output-pinned example rendering on
-  `pkg.go.dev`; the README snippet is its verified form. `example_test.go`.
+  `pkg.go.dev`; the README snippet is its verified form. `examples_test.go`.
 - **Nested amplification is pinned in the override direction.** A deliberate
   `IsRetryable` override re-enables nested retries exactly as documented:
   `outer(3) × inner(3) = 9` attempts
@@ -446,7 +446,7 @@ set and the new guarantees ship on a tagged page.
 - **Godoc examples** — `ExampleDo_delayFunc` (honoring a server-provided
   Retry-After via `DelayFunc`) and `ExampleFromPolicy` (error-family
   `RetryPolicy` → `Config`), both deterministic with `// Output:` blocks.
-  `example_test.go`.
+  `examples_test.go`.
 - **README "Exhaustion and nesting" section** — documents that exhaustion
   errors unwrap to the last attempt's error (`errors.Is` reaches it) and
   that nested retry loops are fail-closed: an outer loop does not amplify
@@ -588,7 +588,7 @@ Initial public release. Signed annotated tag `v0.1.0`.
   that `OnExhausted` receives the exact last error by identity.
   `callbacks_test.go`, `context_test.go`.
 - godoc **`ExampleDo`** and **`ExampleDo_customIsRetryable`** — runnable,
-  deterministic examples that render on `pkg.go.dev`. `example_test.go`.
+  deterministic examples that render on `pkg.go.dev`. `examples_test.go`.
 - **`BenchmarkComputeDelay`** — surfaces the backoff path's cost (~18 ns/op,
   0 allocations; the jitter path is allocation-free). `backoff_test.go`.
 - `.golangci.yml` — pins the golangci-lint **v2** config: default linters plus
