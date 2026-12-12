@@ -316,9 +316,11 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
 30. ~~Version-compatibility matrix with `go-error-family`.~~ → tracked
     (`ROADMAP.md` raw ideas). **→ routed to ROADMAP**
 31. ~~Deterministic-RNG option decision (FEATURES WORTH_CONSIDERING).~~ →
-    tracked (`FEATURES.md` WORTH_CONSIDERING).
+    tracked (`FEATURES.md` WORTH_CONSIDERING). **done — landed 2026-09-16 as
+    `WithRandomSource` (ROADMAP decision record; confirmed 2026-12-13).**
 32. ~~Deadline-aware attempt-budgeting decision (FEATURES WORTH_CONSIDERING).~~
-    → tracked (`FEATURES.md` WORTH_CONSIDERING).
+    → tracked (`FEATURES.md` WORTH_CONSIDERING). **decided — stay count-based
+    (FEATURES.md and ROADMAP.md decision records; confirmed 2026-12-13).**
 33. ~~Docs website (Astro/Starlight/Firebase) — post-API-freeze only.~~ →
     tracked (`ROADMAP.md` raw ideas). **→ routed to ROADMAP**
 34. ~~v1.0 readiness checklist + freeze.~~ → tracked (`ROADMAP.md` v1.0
@@ -341,7 +343,7 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
 40. ~~Confirm archive retention policy (keep forever vs prune — g.2 below).~~ →
     default decided: keep forever (files are small and fully annotated);
     index at `docs/status/README.md`. Owner may still override.
-41. ~~/mnt/buildcache`verified alive; drop any remaining`/tmp` cache
+41. ~~`/mnt/buildcache` verified alive; drop any remaining `/tmp` cache
     workarounds in shells.~~ → done (verified in this session itself).
 42. ~~Confirm annotation-variant policy for future passes (g.3 below).~~ →
     decided 2026-09-13: explicit hand-written variants (`done at`, `routed
@@ -353,13 +355,14 @@ most P2/P3 tail items are ROADMAP fuel, not commitments.
 43. Configurable jitter factor — deferred twice (2026-08-08, 2026-08-22);
     recorded in AGENTS.md as a gotcha.
 44. `OnSuccess(attempts)` hook — deferred (no consumer; derivable).
-45. Go Report Card — service sunset; nothing to do.
+45. ~~Go Report Card — service sunset; nothing to do.~~ moot — the sunset is
+    confirmed on goreportcard.com (read 2026-12-13); nothing to do.
 46. `errors.AsType` migration — no-op (package uses `errors.Is` only).
 47. Flake.nix — decided: raw Go commands (ROADMAP decision record).
 48. Phantom `Attempt` type — Won't-implement (validation errors shipped).
 49. `MaxAttempts: 1` dedicated test — covered by success/exhaustion paths.
-50. Badges/CODEOWNERS/issue-templates/PR-templates — solo-maintainer repo;
-    Won't-implement until external contributors appear.
+50. ~~Badges/CODEOWNERS/issue-templates/PR-templates — solo-maintainer repo;~~ **Won't implement — solo-maintainer repo; re-open only if an external contributor appears.**
+    ~~Won't-implement until external contributors appear.~~
 
 ---
 
