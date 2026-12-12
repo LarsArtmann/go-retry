@@ -161,10 +161,10 @@ OPEN.
 
 ## g) Questions I can NOT figure out myself
 
-1. **Go-pin endgame:** hold `go 1.26` (and absorb a guard fight every time
-   go-error-family ships a `go 1.27` floor), or re-pin to `1.27` deliberately
-   with the full doc sweep? (standing question from the 20:43 report, g-1)
-2. **SECURITY.md response-time numbers** ("acknowledged within two business
+1. ~~**Go-pin endgame:** hold `go 1.26` (and absorb a guard fight every time~~ done — resolved 2026-12-11 by the re-pin to `go 1.27` (ROADMAP decided record; it notes that an explicit owner confirmation was still pending on 2026-12-12)
+   ~~go-error-family ships a `go 1.27` floor), or re-pin to `1.27` deliberately~~
+   ~~with the full doc sweep? (standing question from the 20:43 report, g-1)~~
+2. **SECURITY.md response-time numbers** ("acknowledged within two business **→ routed to ROADMAP Open questions, the "SECURITY.md response-time numbers" question**
    days, triaged within five" — invented by the agent on a public doc): keep,
    adjust, or drop? (g-2)
 3. ~~**v0.9.0 now or batched?** The last-attempt code promotion and the

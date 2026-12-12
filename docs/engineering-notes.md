@@ -88,6 +88,9 @@ loop would land a new require
 line in the module every consumer resolves. The finding is warning-severity
 and does not trip the findings gate. If it ever becomes an error, revisit the
 disposition (skip the step or adopt lo deliberately), do not suppress blindly.
+The same disposition covers the two `lo.SliceToMap` suggestions on
+`citations_test.go` (`declaredNames`), reported since the citation guard
+landed on 2026-12-12.
 
 ## go-structure-linter: the flat preset is deliberate
 
