@@ -13,9 +13,10 @@ researched.
 **Verified here** (commands run in this session; exit codes read from the
 shell):
 
-- Guard baseline: `go test -count=1 -run 'TestModuleGoDirectiveStaysPinned
-  |TestErrorFamilyFloorStaysWithinGoPin|TestRemoteActionInputsAreAllowlisted
-  |TestLivingDocsStateThePinnedGoVersion' -v .` → PASS (four tests, six
+- Guard baseline: the four guards run together with `go test -count=1 -run`
+  and a pattern naming `TestModuleGoDirectiveStaysPinned`,
+  `TestErrorFamilyFloorStaysWithinGoPin`, `TestRemoteActionInputsAreAllowlisted`
+  and `TestLivingDocsStateThePinnedGoVersion` → PASS (four tests, six
   subtests).
 - Guard drills, each run in a scratch copy (`rsync` of the tree to
   `/tmp/go-retry-drill`; the mutations never touched the repository).
@@ -237,14 +238,20 @@ All stopped by the status order, none blocked:
 2. **HEAD `965606a` fails lint.** Two findings in the guard code; the fix is
    in the working tree and uncommitted at report time, so the next daemon
    commit clears it. Severity low, but a push of exactly `965606a` would be
-   red.
+   red. **Update 2026-12-12 17:36:** committed by the daemon as `4bbf99c`;
+   `golangci-lint run ./...` read `0 issues.` after the fix.
 3. **The nightly Stress workflow is red and nobody looks.** Four consecutive
    scheduled runs failed on `e8347d1` (2026-12-08 to 12-11). Cause unknown:
    the logs were never opened, in either session. Mitigation: none. This is
-   the T78 class a second time.
+   the T78 class a second time. **Update 2026-12-12 17:36:** the scheduled
+   run of 2026-12-12 (`04:41Z`) succeeded on `1329277`, read from
+   `gh run list --limit 8`; the four failures all sat on `e8347d1`, the
+   commit with the red pin guards. The logs are still unopened, so the guards
+   as the cause is an inference.
 4. **docs-gates is red on four gates** (2026-12-11 reading) and this report
    adds to the freshness count. The archive is overdue by the cadence rule
-   (oldest live report 47 days on 2026-12-12, threshold 21).
+   (oldest live report 46 days on 2026-12-12, as `docs-gates run .` measured
+   it; threshold 21).
 5. **The `go 1.27` re-pin is still an inference.** Every doc, guard and the
    CHANGELOG now state it; if the owner meant to hold 1.26, the sweep is
    undone again.
