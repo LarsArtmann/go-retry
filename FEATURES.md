@@ -22,7 +22,7 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
   for retries that produce a value: returns the successful attempt's result
   with a nil error, and the zero value with the same error `Do` would produce
   on any failure (non-retryable, exhaustion, context end). `retry.go`
-  (`DoWithValue`), `retry_test.go`.
+  (`DoWithValue`), `value_test.go`.
 - **Per-call options (`Option` tail)** — `Do` and `DoWithValue` accept a
   variadic `opts ...Option` tail applied left-to-right after the caller's
   `Config` and before `Validate`; nil options are ignored; the passed `Config`
@@ -35,21 +35,21 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
   historical default: up to +50%, hard-capped at `MaxDelay`) and `JitterNone`
   (pure capped exponential, deterministic). Unknown strategy values fall back
   to additive without panicking. Exported `Backoff`/`ComputeDelay` always
-  preview the additive default. `options.go`, `retry.go` (`computeDelay`).
+  preview the additive default. `options.go`, `backoff.go` (`computeDelay`).
 - **Deterministic RNG (`WithRandomSource`)** — inject a `math/rand/v2`
   `Source` (e.g. seeded `rand.NewPCG`) to reproduce exact jittered delay
   sequences; nil keeps the goroutine-safe global generator.
-  `options.go`, `retry.go` (`jitterValue`).
+  `options.go`, `backoff.go` (`jitterValue`).
 - **Exponential backoff with additive jitter, hard-capped** — delay for
   attempt `n` is `min(InitialDelay * Multiplier^(n-1) + jitter, MaxDelay)`
   where jitter is up to 50% of the capped exponential delay; the returned
   value never exceeds `MaxDelay` (20 000-sample regression test).
-  `retry.go` (`Backoff`, `ComputeDelay`).
+  `backoff.go` (`Backoff`, `ComputeDelay`), `backoff_test.go`.
 - **Backoff is previewable without running the loop** — `Backoff(config, n)` and
   the dependency-free `ComputeDelay(...)` are exported (both return
   `(time.Duration, error)`; an `attempt < 1` yields a `Rejection` error) so
   callers can log/preview the planned delay. The two doc comments cross-link
-  to each other. `retry.go` (`Backoff`, `ComputeDelay`).
+  to each other. `backoff.go` (`Backoff`, `ComputeDelay`).
 - **Custom delay override (`DelayFunc`)** — `Config.DelayFunc` optionally
   overrides the exponential backoff for a single attempt. It receives the
   attempt number and the error from the failed attempt, so callers can honor
@@ -60,9 +60,9 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
   `errorfamily.RetryPolicy` into this package's `Config`, preserving the
   dependency's advisory attempt and delay defaults while retaining this
   package's multiplier and hooks. `config.go` (`FromPolicy`).
-- **Panic-proof delay computation** — the internal `computeDelay` (`retry.go`)
-  is hardened so no input combination can panic or
-  return a negative duration: zero/unset `MaxDelay` degrades to "no growth
+- **Panic-proof delay computation** — the internal `computeDelay`
+  (`backoff.go`) is hardened so no input combination can panic or return a
+  negative duration: zero/unset `MaxDelay` degrades to "no growth
   beyond initial", sub-2ns delays skip jitter, and `math.Pow` overflow
   saturates to `MaxDelay` instead of wrapping. Proven by a matrix property test
   and a fuzz target.
@@ -121,45 +121,47 @@ _Test status: `go test ./... -race` is green; statement coverage is 100%
 - **Stable error codes** — `retry.exhausted`, `retry.canceled`,
   `retry.deadline`, `retry.invalid_max_attempts`,
   `retry.invalid_initial_delay`, `retry.invalid_max_delay`,
-  `retry.invalid_multiplier`, `retry.invalid_attempt`. `retry.go`;
-  `config.go` (`Validate`).
+  `retry.invalid_multiplier`, `retry.invalid_attempt`. `retry.go` (the three
+  terminal codes), `backoff.go` (`ComputeDelay`); `config.go` (`Validate`).
 
 ### Testing guarantees
 
-- **100% statement coverage** — every line of `retry.go` and `config.go` is
-  exercised by the test suite. `retry_test.go`.
+- **100% statement coverage** — every line of `retry.go`, `backoff.go` and
+  `config.go` is exercised by the test suite, which is split into themed
+  files (map: `docs/engineering-notes.md`). `retry_test.go`, `backoff_test.go`.
 - **Concurrent isolation** — 100-goroutine test proves `Do` invocations share
   no mutable state (`-race` clean). `retry_test.go`
   (`TestDo_ConcurrentInvocationsShareNoMutableState`).
-- **No-panic property test** — sweeps `initial x maxDelay x multiplier x
-attempt` to prove `computeDelay` cannot panic or return negative for any
-  reachable input. `retry_test.go` (`TestComputeDelay_NeverPanicsAcrossMatrix`).
+- **No-panic property test** — sweeps the `initial`, `maxDelay`, `multiplier`
+  and `attempt` inputs to prove `computeDelay` cannot panic or return a
+  negative delay for any reachable input. `backoff_test.go`
+  (`TestComputeDelay_NeverPanicsAcrossMatrix`).
 - **Nested loops are fail-closed (pinned, both directions)** — an outer `Do`
   makes exactly one attempt when an inner loop returns `ErrExhausted`, because
   `Infrastructure` is not retryable by default
   (`TestDo_NestedRetriesAreFailClosed`); a deliberate `IsRetryable` override
   re-enables amplification, pinned as `outer(3) × inner(3) = 9` attempts
-  (`TestDo_NestedRetriesAmplifyWhenOverridden`). `retry_test.go`.
+  (`TestDo_NestedRetriesAmplifyWhenOverridden`). `context_test.go`.
 - **`OnExhausted` never fires on context end (pinned)** — cancellation and
-  deadline termination return without the exhaustion callback. `retry_test.go`
-  (`TestDo_OnExhaustedNotCalledOnCancel`,
+  deadline termination return without the exhaustion callback.
+  `callbacks_test.go` (`TestDo_OnExhaustedNotCalledOnCancel`,
   `TestDo_OnExhaustedNotCalledOnDeadline`).
 - **Last-attempt code promotion (pinned)** — exhaustion surfaces a coded last
   attempt's code outermost (errorfamily-typed or any `Coded` implementation,
   with `errors.AsType` still reaching the typed cause) while staying
   `Infrastructure` and sentinel-answerable; uncoded last errors keep
-  `retry.exhausted` outermost; both context endings promote the same way;
-  nested loops stay fail-closed under promotion. `retry_test.go`
-  (`TestDo_ExhaustedSurfacesLastAttemptCodeOutermost`,
+  `retry.exhausted` outermost; both context endings promote the same way.
+  `promotion_test.go` (`TestDo_ExhaustedSurfacesLastAttemptCodeOutermost`,
   `TestDo_ExhaustedSurfacesCustomCodedError`,
   `TestDo_ExhaustedWithUncodedErrorKeepsRetryCodeOutermost`,
-  `TestDo_ContextEndSurfacesLastAttemptCode`,
-  `TestDo_NestedExhaustionWithPromotedCodeStaysTerminal`).
+  `TestDo_ContextEndSurfacesLastAttemptCode`). Nested loops stay fail-closed
+  under promotion. `context_test.go`
+  (`TestDo_NestedExhaustionWithPromotedCodeStaysTerminal`).
 - **Fuzz target** — `FuzzComputeDelayNeverPanics` with seeds for ordinary,
   zero-cap, overflow, and near-`MaxInt64` inputs. The seed corpus is also
   committed in `testdata/fuzz/FuzzComputeDelayNeverPanics/`, and a scheduled
   CI workflow fuzzes daily for 30 minutes (schedule-trigger runs verified
-  green through 2026-10-27). `retry_test.go`, `testdata/fuzz/`,
+  green through 2026-10-27). `fuzz_test.go`, `testdata/fuzz/`,
   `.github/workflows/fuzz.yml`.
 - **Fuzz failure path is runner-proven** — a deliberate panic injected on a
   throwaway branch made the dispatch-triggered fuzz job fail as designed,
@@ -167,20 +169,24 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   crashers, and kept crash minimization inside the job's timeout budget.
   `.github/workflows/fuzz.yml`.
 - **Corpus↔seeds mirror is machine-checked** — `TestFuzzCorpusMirrorsSeeds`
-  parses the `f.Add` seeds and the committed corpus files, normalizes both
-  (including constant expressions), and fails naming the offender when either
+  parses every `f.Add` seed in the package's test files and the committed
+  corpus files, normalizes both (including constant expressions), and fails
+  naming the offender when either
   side drifts (drift-fail proven in both directions).
-  `retry_test.go` (`TestFuzzCorpusMirrorsSeeds`).
-- **Module go-directive is pinned (proven-failing)** —
-  `TestModuleGoDirectiveStaysPinned` asserts `go.mod` still declares the
-  relaxed `go 1.27` that the living docs state, so external tooling cannot
-  re-pin it silently. `retry_test.go`
-  (`TestModuleGoDirectiveStaysPinned`).
+  `fuzz_test.go` (`TestFuzzCorpusMirrorsSeeds`).
+- **The Go pin is guarded on three sides (proven-failing)** — `go.mod`
+  declares exactly the pinned version (`TestModuleGoDirectiveStaysPinned`),
+  the go-error-family floor stays within it
+  (`TestErrorFamilyFloorStaysWithinGoPin`), and every living doc states the
+  same version (`TestLivingDocsStateThePinnedGoVersion`): it anchors to the
+  relaxed `go 1.27` that the living docs state, so a doc that states another
+  version, or no longer states one, fails. All three read one constant, so
+  external tooling cannot re-pin silently. Each was proven failing on
+  injected drift. `dispositions_test.go`.
 - **Tooling dispositions are guarded (proven-failing)** —
   `dispositions_test.go` pins the deliberate dispositions: the terminal
-  sentinels stay declared with the `error` interface type, the
-  go-error-family go floor stays within the `go 1.27` pin, and
-  `lychee.toml` keeps the private-namespace exclude. (The former
+  sentinels stay declared with the `error` interface type, and `lychee.toml`
+  keeps the private-namespace exclude. (The former
   `.buildflow.yml` go-pin dispositions were removed with the file on
   2026-10-27 — owner decision, no repo-level BuildFlow config; the
   BuildFlow-side behaviors are filed upstream, see `ROADMAP.md`.) Each
@@ -192,8 +198,9 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   `action.yml` at the exact pinned SHA (catching the typo'd-input class
   actionlint cannot see; drift-fail proven with an injected `namee:` probe).
   The allowlist is keyed by `action@SHA`, so re-pinning an action fails the
-  test until its inputs are re-verified (re-pin drift-fail proven too), and
-  the fail-closed parser aborts on YAML shapes it cannot attribute.
+  test until its inputs are re-verified (re-pin drift-fail proven too), the
+  fail-closed parser aborts on YAML shapes it cannot attribute, and one run
+  reports every offending line.
   `workflows_test.go` (`TestRemoteActionInputsAreAllowlisted`).
 - **Stress harness for the timer-vs-cancel class** —
   `TestDo_StressInterleavedCancellation` drives 8 concurrent Do loops x 30
@@ -204,13 +211,13 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   is exercised at attempts 4+. Proven catching an uncapped delay via a
   remove-the-cap mutation drill (172 named failures, restored green).
   Skipped under `-short`; repetition is swept nightly by the stress
-  workflow. `retry_test.go`.
+  workflow. `stress_test.go` (`TestDo_StressInterleavedCancellation`).
 - **Behavioral guarantees** — `OnRetry` not called after the final failure;
-  a pre-canceled context yields `ErrCanceled`; a deadline exceeded during
-  backoff yields `ErrDeadlineExceeded` matching `context.DeadlineExceeded`
-  and not `ErrCanceled`; `OnExhausted` receives the exact last error by
-  identity; `DelayFunc` receives the error and its delay propagates to
-  `OnRetry`. `retry_test.go`.
+  `OnExhausted` receives the exact last error by identity; `DelayFunc`
+  receives the error and its delay propagates to `OnRetry`
+  (`callbacks_test.go`); a pre-canceled context yields `ErrCanceled`, and a
+  deadline exceeded during backoff yields `ErrDeadlineExceeded` matching
+  `context.DeadlineExceeded` and not `ErrCanceled` (`context_test.go`).
 
 ### Documentation & developer experience
 
@@ -225,12 +232,12 @@ attempt` to prove `computeDelay` cannot panic or return negative for any
   backoff) are deterministic, carry `// Output:` comments, and render on
   `pkg.go.dev`. The last three landed after the v0.7.0 tag and shipped in
   v0.7.1; the two jitter examples landed 2026-10-08 and surface from the
-  next cut (v0.9.0) onward. `retry_test.go`.
+  next cut (v0.9.0) onward. `example_test.go`.
 - **Backoff benchmark** — `BenchmarkComputeDelay` documents the hot-path cost
   (~20–35 ns/op depending on machine load; 0 allocations — the jitter path
   allocates nothing). Re-check when the Go toolchain or the reference machine
   changes — the absolute number is hardware-bound, the 0-allocs claim is the
-  invariant. `retry_test.go`.
+  invariant. `backoff_test.go` (`BenchmarkComputeDelay`).
 - **Committed lint config** — `.golangci.yml` (v2) enables the standard
   defaults plus ~100 extra linters (`gosec`, `mnd`, `exhaustruct_v5` among
   them); the in-source `//nolint:` markers are verified live.
