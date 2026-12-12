@@ -127,8 +127,8 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   (owner decision 2026-10-27). BuildFlow's `go-mod-update` bumps the directive to
   the installed minor and its rewriters strip patch-form floors — both filed
   upstream (links in `ROADMAP.md`); a 1.28 toolchain re-arms the bump: guards
-  trip, restore per `docs/engineering-notes.md`. `.go-structure-linter.yaml`
-  suppresses its `go-version` rule; `tools/go.mod` declares `go 1.27` too.
+  trip, restore per `docs/engineering-notes.md`; the structure linter's
+  `go-version` rule is detect-only (no suppression); `tools/go.mod` is at 1.27.
 - **No `flake.nix` despite the global AGENTS.md convention.** Do not invent nix
   targets. Same stance for go-auto-upgrade's `lo.Map` suggestion: adding
   `samber/lo` breaks the dependency-light contract for one test loop — see
