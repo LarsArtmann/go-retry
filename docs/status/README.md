@@ -24,6 +24,13 @@ gesture-set extension rule: when a new verdict phrasing fails
 the recognizer in `docs_test.go` in the same change — never a rewording of
 the archive to fit today's patterns.
 
+**Concurrent sessions (decided 2026-12-12):** when two sessions annotate the
+same report, verdicts are additive. A verdict already on an item stands; a
+later session appends its own next to it, or a dated correction, and never
+rewrites the first. The annotation writer refuses lines that already carry a
+verdict, so a second pass re-runs its dry-run and skips those lines instead
+of forcing the write.
+
 **How to read an archived report** (2026-09-17): `~~struck text~~ done at`hash`` marks the item shipped; `**Won't implement — reason**` and
 `NOT-DO/DUPLICATE` mark it closed without shipping; `→ routed to <file>`
 means the open work moved to a living doc (follow the pointer, not the

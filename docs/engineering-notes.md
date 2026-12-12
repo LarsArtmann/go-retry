@@ -13,22 +13,30 @@ CHANGELOG, and the guard test `TestModuleGoDirectiveStaysPinned` (proven
 failing on drift before it landed). CI resolves the toolchain from `go.mod`
 itself, so the directive is load-bearing, not cosmetic.
 
-BuildFlow's `go-mod-update` step bumps the directive to the installed
+BuildFlow's `go-mod-update` step used to bump the directive to the installed
 toolchain's minor unconditionally — that policy silently re-lost the former
 `go 1.26` pin three times (the guard test caught each one). From 2026-10-08
 the repo carried a `.buildflow.yml` skip for it; on 2026-10-27 the owner
 decided the repo should need no BuildFlow config at all, so the file and its
-guard tests were removed and the behavior was filed upstream instead (links
-in `ROADMAP.md`). The writer is dormant, not fixed: it is a no-op only while
-the installed toolchain's minor is 1.27, and the first 1.28 toolchain re-arms
-it. Until upstream lands a pin-respecting default, any `buildflow
-update`/`--fix` run may then re-write the directive: the guard trips, restore
-the pin and re-run the battery. Dependabot (weekly, gomod at `/` and
-`/tools`) remains the primary dependency-update surface, and intentional
-bumps happen through the release flow with the docs re-pinned in the same
-change. Never "fix" a red `TestModuleGoDirectiveStaysPinned` by updating the
-constant alone — a real re-pin means updating every doc that states the pin
-in the same change.
+guard tests were removed and the behavior was filed upstream instead
+(LarsArtmann/BuildFlow#77, linked in `ROADMAP.md`). **Upstream fixed it the
+next day** (closed as completed 2026-11-04), and the fix is in the deployed
+binary: `determineGoLineTargets` at BuildFlow `b4156bb` never edits a go line
+below the installed toolchain unless a repo opts in through
+`tool_options.go-mod-update.bump_go_directive`, and a scratch module
+declaring `go 1.26` under a 1.27 toolchain kept it through
+`buildflow -s go-mod-update --fix`, in patch and in minor mode (2026-12-12).
+No newer toolchain re-arms the writer. What still moves the directive is Go
+itself: a dependency whose floor is higher makes `go get` raise the main
+module's line (that is how `047d55a` lost the pin). When the guard trips, that
+is a re-pin decision, not a repair: update every doc that states the pin in
+the same change, or pin the dependency back. Dependabot (weekly, gomod at `/`
+and `/tools`) was meant to be the primary dependency-update surface, but its
+last four PRs were closed unmerged while the same bumps landed through daemon
+commits (the policy is an open question in `ROADMAP.md`); intentional bumps
+happen through the release flow with the docs re-pinned in the same change.
+Never "fix" a red `TestModuleGoDirectiveStaysPinned` by updating the
+constant alone.
 
 `go-mod-update` was not the only writer: the `go-structure-linter` tool's
 `go-version` repair rule also bumped the directive ("go.mod specifies Go
@@ -427,3 +435,64 @@ starts. Repeat in this order:
 6. **Re-run the gates that see file shapes.** The file-size check, the
    BuildFlow `art-dupl` step (a split can expose clones a long file hid), the
    BuildFlow `go-structure-linter` step, and the doc battery.
+
+## Releases: order and scan toolchain
+
+Two things every release since 2026-10-27 had to be re-derived from memory
+are now one bullet in AGENTS.md ("Releases", and the `govulncheck` item of the
+gate order). The reasons live here.
+
+**The order exists because three checks depend on things created earlier in
+the same cut.**
+
+1. Cut the CHANGELOG first: the release notes are composed from its new
+   section, so a missing entry is a missing note.
+2. Run the Go battery before anything is tagged; a tagged tree is history.
+3. Let the commit land (the daemon commits within minutes), then create the
+   local annotated tag.
+4. Only then run `./scripts/check-docs.sh`: the compare-link script needs
+   both tags of every pair locally, so the doc battery fails before the tag
+   exists. This is the chicken-and-egg that cost the 2026-10-27 cut a second
+   pass.
+5. CI must be green on the exact tag commit before the tag is pushed; with
+   the daemon pushing master on its own schedule, verify the run against the
+   commit the tag points at, never against "latest".
+6. After the push: proxy `.info` hash, a clean-directory `go get`, a consumer
+   smoke build, then the GitHub Release, then the inline annotations.
+
+**Scan under the newest patch of the pinned minor.** The 2026-10-27 cut's
+first `govulncheck` ran under the locally installed go1.26.8 and reported five
+stdlib vulnerabilities that go1.26.9 had already fixed; `GOTOOLCHAIN` pinning
+the newest patch made them disappear. A stale local toolchain manufactures
+CVE noise on a public module; the scan is a check of the code against the
+current stdlib, not against whatever the machine has.
+
+**A raised minimum Go version is a minor bump.** v0.9.0 is the last release
+that builds on a `go 1.26` module (the inventory and the drill are under
+"Known consumers" in `ROADMAP.md`).
+
+## Editing the living docs: pre-flight, verify, format
+
+Three rules, each learned the hard way in this repository.
+
+- **Pre-flight new lines before they land.**
+  `docs-gates freshness . --pre-flight` reads the candidate lines from stdin
+  and reports which historical report items they would flip, in either
+  direction: a new line can push a frequent token over the generic threshold
+  and turn an item that passed by overlap into an unharvested one. It needs
+  the pre-edit tree, so run it before writing; for lines that already landed,
+  run it in a scratch copy of the last commit without them
+  (`git archive <commit> | tar -x -C /tmp/<dir>`). A flip it reports is
+  resolved by an explicit verdict on that report item, never by rewording
+  the item.
+- **Verify, then write.** Every claim about a tool, a version or another
+  repository gets its check before the sentence is written: read the source
+  at the deployed commit, run the drill in a scratch module, or read the
+  log. Two claims of the 2026-12-11 session went in first and were softened
+  after the check found the opposite.
+- **Format at once.** The auto-commit daemon commits within minutes and
+  pushes. On 2026-12-12 it pushed `docs/engineering-notes.md` between an
+  edit and its `dprint fmt`: one table cell sat one space out of alignment,
+  the lint job of `a59c1f4` went red on GitHub, and the formatted file was
+  already in the next local commit. `nix run nixpkgs#dprint -- fmt` belongs
+  immediately after every markdown edit, before the next edit starts.
