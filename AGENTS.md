@@ -161,10 +161,9 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   `golangci-lint config verify` (plain `run` tolerates settings the strict CI
   schema rejects — `exhaustruct_v5` accepts no `exclude` key, it bit once);
   the in-source `//nolint:` markers (per-marker rationale in
-  `CONTRIBUTING.md`) and the hash-precision `// art-dupl:accept` directives
-  in `context_test.go` and `callbacks_test.go` (reviewed clones; they suppress
-  standalone — verified 2026-10-27 with no BuildFlow config, findings gate
-  green) are deliberate — removing any produces a real finding.
+  `CONTRIBUTING.md`) are deliberate — removing one produces a real finding.
+  No `// art-dupl:accept` directive: BuildFlow's step reports the clone as a
+  warning regardless, so share the setup through a fixture instead.
 - **Terminal-error codes/messages are single-sourced constants** at the top of
   `retry.go`; the sentinels and their `WrapInfrastructure` call sites must use
   them — never re-inline the strings.
@@ -179,7 +178,9 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
 - Concurrent call counting in tests uses `atomic.Int32` (`sync/atomic`), not
   mutexes. Follow the same style.
 - `fastConfig()` returns millisecond-scale delays — reuse it; real-second delays
-  only in the two context-ending tests (cancel + deadline, `5s`).
+  only behind `contextEndingScenario` (`helpers_test.go`), whose `5s` initial
+  delay lets a context end mid-backoff; `TestDo_PreCanceledContextReturnsErrCanceled`
+  is the one hand-rolled exception.
 - Assertions use `t.Fatalf` with the actual value; error identity via
   `errors.Is`, family via `errorfamily.Classify(err) == errorfamily.<Family>`.
 - **Repo-level doc/code invariants get a guard test** (shape:

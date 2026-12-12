@@ -129,15 +129,16 @@ restructuring the code:
   point of the assertion is the identity comparison `err != rejection`, which
   `errorlint` would otherwise flag.
 
-The same deliberate-marker policy covers the three hash-precision
-`// art-dupl:accept <hash>` directives in `context_test.go` and
-`callbacks_test.go`: the four context-ending tests (cancel/deadline crossed
-with classification vs `OnExhausted` suppression) intentionally share their
-scenario setup, and the directives record that review. The hashes are content
-hashes of the clone groups, so if a setup drifts far enough the findings
-return and the directive must be re-reviewed. art-dupl suppresses these clone
-groups standalone — verified 2026-10-27 with no BuildFlow config: findings
-suppressed, gate green. No repo config is required.
+Duplication needs no marker. art-dupl reports no clone group in this repo —
+`buildflow -s art-dupl` and a standalone `art-dupl --show-suppressed` both
+come back empty (verified 2026-12-12) — and the three former
+`// art-dupl:accept` directives are gone: BuildFlow's step reported the
+accepted groups as warnings with the directives in place, so they looked like
+a guard and were none. The four context-ending tests (cancel and deadline,
+each as a classification and an `OnExhausted` test) share their setup through
+the `contextEndingScenario` fixture in `helpers_test.go`
+(`canceledDuringBackoffScenario`, `deadlineDuringBackoffScenario`). Extend
+that fixture instead of copying a setup into a new test.
 
 `mnd` and `exhaustruct_v5` are excluded from `*_test.go` (see
 `.golangci.yml`), where partial struct literals and bare scalars are
