@@ -62,21 +62,14 @@ func TestDo_OnExhaustedCalledAfterAllAttemptsFail(t *testing.T) {
 }
 
 func TestDo_OnExhaustedNotCalledOnCancel(t *testing.T) {
-	// Setup intentionally mirrors TestDo_OnExhaustedNotCalledOnDeadline: only
-	// the ending kind differs (cancel vs deadline stay parallel pins).
-	// art-dupl:accept 7d45cdfa9d182cdb
 	t.Parallel()
 
-	ctx, cancel := contextCanceledDuringBackoff()
-	defer cancel()
+	scenario := canceledDuringBackoffScenario()
+	defer scenario.cancel()
 
-	transient := errorfamily.NewTransient("test.transient", "fail")
+	exhaustedCalls := countOnExhausted(&scenario.cfg)
 
-	cfg := longBackoffConfig()
-
-	exhaustedCalls := countOnExhausted(&cfg)
-
-	err := runAlwaysFailing(ctx, cfg, transient)
+	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
 
 	if !errors.Is(err, retry.ErrCanceled) {
 		t.Fatalf("expected ErrCanceled, got %v", err)
@@ -90,16 +83,12 @@ func TestDo_OnExhaustedNotCalledOnCancel(t *testing.T) {
 func TestDo_OnExhaustedNotCalledOnDeadline(t *testing.T) {
 	t.Parallel()
 
-	ctx, cancel := contextDeadlineDuringBackoff()
-	defer cancel()
+	scenario := deadlineDuringBackoffScenario()
+	defer scenario.cancel()
 
-	transient := errorfamily.NewTransient("test.transient", "fail")
+	exhaustedCalls := countOnExhausted(&scenario.cfg)
 
-	cfg := longBackoffConfig()
-
-	exhaustedCalls := countOnExhausted(&cfg)
-
-	err := runAlwaysFailing(ctx, cfg, transient)
+	err := runAlwaysFailing(scenario.ctx, scenario.cfg, scenario.transient)
 
 	if !errors.Is(err, retry.ErrDeadlineExceeded) {
 		t.Fatalf("expected ErrDeadlineExceeded, got %v", err)

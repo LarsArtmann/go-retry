@@ -5,6 +5,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	errorfamily "github.com/larsartmann/go-error-family"
 	retry "github.com/larsartmann/go-retry"
 )
 
@@ -78,4 +79,39 @@ func contextCanceledDuringBackoff() (context.Context, context.CancelFunc) {
 // while the first backoff sleep of longBackoffConfig is still running.
 func contextDeadlineDuringBackoff() (context.Context, context.CancelFunc) {
 	return context.WithTimeout(context.Background(), 10*time.Millisecond)
+}
+
+// contextEndingScenario is the shared opening of the four context-ending
+// tests: a context that ends during the first backoff sleep, the error every
+// attempt fails with, and the long-backoff config. One fixture instead of
+// four hand-copied setups leaves no clone group to accept.
+type contextEndingScenario struct {
+	ctx       context.Context
+	cancel    context.CancelFunc
+	transient error
+	cfg       retry.Config
+}
+
+// canceledDuringBackoffScenario returns the cancel variant of the scenario.
+func canceledDuringBackoffScenario() contextEndingScenario {
+	return newContextEndingScenario(contextCanceledDuringBackoff())
+}
+
+// deadlineDuringBackoffScenario returns the deadline variant of the scenario.
+func deadlineDuringBackoffScenario() contextEndingScenario {
+	return newContextEndingScenario(contextDeadlineDuringBackoff())
+}
+
+// newContextEndingScenario pairs a context-ending context with the failing
+// error and the long-backoff config the context-ending tests run with.
+func newContextEndingScenario(
+	ctx context.Context,
+	cancel context.CancelFunc,
+) contextEndingScenario {
+	return contextEndingScenario{
+		ctx:       ctx,
+		cancel:    cancel,
+		transient: errorfamily.NewTransient("test.transient", "fail"),
+		cfg:       longBackoffConfig(),
+	}
 }
