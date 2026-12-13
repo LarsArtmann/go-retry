@@ -1,0 +1,6 @@
+{
+  "recorded": "2026-12-13T03:57:28Z",
+  "lines": [
+    "| T101 | Owner: push `master`: origin is 42 commits behind and its CI has been red since 2026-12-12 20:35 (lint job, \"Check formatting (dprint)\"); the fix is local | P1 | `a59c1f4` fails `dprint check` under the CI-pinned 0.57.4 (reproduced in a scratch clone) and local `d8d1fc3` passes it; no Go, workflow or module file changed in between, so the test and coverage jobs stay green. Retire the row if the daemon pushes first | 2026-12-13 `§f.1` |"
+  ]
+}
