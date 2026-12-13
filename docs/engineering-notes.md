@@ -263,10 +263,13 @@ revisit when go-error-family grows a native multi-cause constructor.
 
 AGENTS.md is length-capped by `go-structure-linter` (`agent-config` rule,
 maximum 220 lines — the file is injected into every AI session and must stay
-concise), so the per-file responsibility table lives here. The test files are
-themed (split 2026-12-12 so that every file stays under the 350-line cap the
-file-size check enforces); all of them are in the external `retry_test`
-package.
+concise), so the per-file responsibility table lives here. Budget it at 219
+`wc -l` lines: the deployed BuildFlow step (`b4156bb`) counts one line more
+than `wc -l` and reported 221 for a file of 220 (reproduced 2026-12-13 on a
+clone of `2710976`; the standalone linter at `bdf521e4` passes that file).
+The test files are themed (split 2026-12-12 so that every file stays under
+the 350-line cap the file-size check enforces); all of them are in the
+external `retry_test` package.
 
 | File                           | Responsibility                                                                                                                                                                                                     |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
