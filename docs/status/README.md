@@ -9,11 +9,11 @@ The living docs — `TODO_LIST.md`, `ROADMAP.md`, `CHANGELOG.md`, `FEATURES.md`
 **Annotation/archive convention** (decided 2026-09-13): hand-written inline
 markers use explicit variants — `done at <short-hash>`, `→ routed to
 <destination>`, `**Won't implement — reason**`; the docs-health skill's
-`annotate-*.py` scripts (kinds `h`/`v`/`p`/`w`) remain the tool for batch
-numbered-table/prose runs. Narrative sections that carry their own resolution
-(ledgers, retro notes) are deliberately left unmarked. HARVEST routes items
-forward with **verify-before-routing** — a harvested item's premise is checked
-against code before it becomes a TODO row.
+`assets/annotate.go` writer (run with `go run`; kinds `h`/`v`/`p`/`w`/`n`/`r`/`s`)
+remains the tool for batch numbered-table/prose runs. Narrative sections that
+carry their own resolution (ledgers, retro notes) are deliberately left
+unmarked. HARVEST routes items forward with **verify-before-routing** — a
+harvested item's premise is checked against code before it becomes a TODO row.
 
 Two archive-edit rules live here so they are policy, not anecdote:
 **format-only repairs** — in `archived/`, fixing pairing, backticks, and
@@ -30,6 +30,11 @@ later session appends its own next to it, or a dated correction, and never
 rewrites the first. The annotation writer refuses lines that already carry a
 verdict, so a second pass re-runs its dry-run and skips those lines instead
 of forcing the write.
+
+**Verdict timing (learned 2026-12-13):** a verdict is written after the step
+it describes and read back against the run it cites, never from the plan.
+Verdicts worded ahead of the facts put an archive date and a "measured
+green" into reports that were still open at the time.
 
 **Archive ritual (decided 2026-12-13):** a routed row stays unstruck and its
 arrow quotes the current title of the living row it names. The move is done
