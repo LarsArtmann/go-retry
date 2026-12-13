@@ -57,9 +57,10 @@ terminal). Repo state at writing: master `7bf7501`, 49 commits ahead of
   warnings the 05:07 report dispositioned. That tree still held this
   continuation's edits uncommitted: the daemon's last commit is from
   05:29:43.
-- The two additions made at 10:05 (this bullet and the third item of `§b`)
-  are covered only by the checks that ran after them: both formatter
-  versions, the battery and `go test -count=1`.
+- The two additions made at about 10:05 (this bullet and the third item of
+  `§b`) and five wording fixes made at 10:20 are covered only by the checks
+  that ran after them: both formatter versions, the battery and `go test
+  -count=1`.
 
 **Not verified here:**
 
@@ -76,7 +77,8 @@ terminal). Repo state at writing: master `7bf7501`, 49 commits ahead of
   dirty since about 09:22 and its last commit is from 05:29:43. I did not
   look for the daemon.
 - Where the wall-clock went between this continuation's first command
-  (06:09:38) and its twelfth (09:22:06). Not measured.
+  (06:09:38) and its next `date` (09:22:06), with only reading in between.
+  Not measured.
 - The two markdown gate findings of T103 were read in the source, not shown
   with a failing fixture; that drill belongs to whoever implements the row.
 - GitHub-side rendering of the 05:07 report after its four corrections.
@@ -126,8 +128,9 @@ Since the 05:07 report, plus one recap line for its deliveries.
    known, the fix is local, and the CI's formatter version passes on the
    edited tree (exit 0, about 09:35). Open: a push and a read of the CI run
    on the new tip; 49 commits are local. Blocker: pushing is the owner's or
-   the daemon's, and the daemon has been silent since 21:35 yesterday while
-   its SSH path to GitHub was hanging this morning. Effort: S, one push.
+   the daemon's, and the daemon has been silent since 21:35 yesterday, while
+   this repo's SSH path to GitHub was hanging this morning. Effort: S, one
+   push.
    **→ routed to TODO_LIST, the "Owner: push" row**
 2. **The `AGENTS.md` budget is a convention, not a gate.** Works: the file
    is at 219 lines and the real budget is written down. Open: T102 (a test
@@ -190,8 +193,8 @@ better", and item 6 carries the 05:07 list forward.
    request came at about 06:00, the first command ran at 06:09:38, the first
    edits landed before 09:22 and the pre-flight at 09:31:51. I spent the
    time reading and re-verifying before touching anything. Where the
-   wall-clock went is not measured. Cost: a report asked for now is three
-   and a half hours late. Rule in `§e.5`.
+   wall-clock went is not measured. Cost: a report asked for now is about
+   four hours late. Rule in `§e.5`.
 5. **What I forgot in the session.** Each is closed; the cost is named.
    - The full `buildflow` run after the `AGENTS.md` edit: cost one failed
      findings gate, found by the next full run, fixed the same night.
@@ -215,7 +218,7 @@ better", and item 6 carries the 05:07 list forward.
    ahead of the facts (`§d.2` there), one false evidence clause (`§d.3`),
    a 43-minute subagent stall (`§d.7`), and a re-wrap script that damaged a
    report once (`§d.8`). Each was caught and corrected in that session.
-7. **The environment fought back twice.** `git fetch` over SSH hung with a
+7. **The environment fought back.** `git fetch` over SSH hung with a
    stale multiplexing socket while seven other sessions' fetches on this
    host sat stuck, the oldest for two and a half hours; I read the remote
    state over the HTTPS API instead, and the fetch worked again at 09:23.
@@ -288,8 +291,9 @@ now:**
 **Ghost systems (present, never wired):**
 
 - The docs-gates battery (`§e.6`).
-- `docs-gates freshness --land-parity`: listed in the tool's help, never
-  called here. Its value is not established; leave it.
+- `docs-gates freshness --land-parity`: listed in the tool's help; neither
+  this continuation nor the 05:07 report's Verified list calls it. Its
+  value is not established; leave it.
 - `docs-gates archive`: usable only on reports without routed rows, which
   is none of this session's five (`§e.8`).
 
