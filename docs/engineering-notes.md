@@ -499,3 +499,39 @@ Three rules, each learned the hard way in this repository.
   the lint job of `a59c1f4` went red on GitHub, and the formatted file was
   already in the next local commit. `nix run nixpkgs#dprint -- fmt` belongs
   immediately after every markdown edit, before the next edit starts.
+
+## Archiving status reports: what the tools do and refuse (2026-12-13 pass)
+
+The 2026-12-12/13 pass annotated and archived the five open reports and
+brought the docs-gates battery to ten green gates. What it taught about the
+two programs, so the next pass does not rediscover it:
+
+- **Two strict row gates, two programs.** The writer has no `rows --strict`:
+  it reads `--strict` as a file name and exits 1 with `open --strict: no
+  such file or directory`. The strict gate is `docs-gates rows --strict
+  <file>` (the writer's alias is `check-rows --strict`); the bare-row gate is
+  `docs-gates rows --bare <file>` (`bare-rows`). Both are for reports about
+  to be archived only: the archive holds pre-canon files whose `§a` tables
+  were never struck, and both gates report those by design.
+- **The writer refuses some shapes instead of guessing.** `prose` refuses an
+  item whose own continuation line contains two tildes in a code span (it
+  reads them as an existing strike) and reports `continuation line N already
+  annotated`; append a verdict line by hand there. A `v` value is rendered as
+  `done — <value>`, a leading `done` in the value is dropped, and on a
+  multi-line item the verdict follows the first line's strike.
+- **A verdict needs one of the gate's marker words outside the strike:**
+  `done`, `resolved`, `routed`, `superseded`, `fixed`, `adopted`, `decided`,
+  `verified`, `won't implement`, `not-do`, `duplicate`, `struck`, `moot`,
+  `no longer`. "Accepted limitation", "standing practice" and "closed" are
+  true dispositions the gate cannot read: 12 struck items carried them and
+  were reported as `A/evidence`.
+- **Only a strike closes an item for the archive verb.** A routed arrow is
+  checked, not exempt: its quoted title must exist in the living doc, and
+  `docs-gates archive` skips a report whose `§f` still has an unstruck row,
+  so this repository's reports move by hand. The ritual and the arrow rules
+  are in `docs/status/README.md`.
+- **Format, then gate again.** The sequence is annotate, `rows --strict`,
+  `dprint fmt`, `rows --strict` again: the formatter re-pads every table it
+  touches. One archived line had lost the opening backtick of a code span at
+  its first commit, and dprint stripped the spaces around the span again on
+  every pass until the backtick was restored.

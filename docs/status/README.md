@@ -31,6 +31,28 @@ rewrites the first. The annotation writer refuses lines that already carry a
 verdict, so a second pass re-runs its dry-run and skips those lines instead
 of forcing the write.
 
+**Archive ritual (decided 2026-12-13):** a routed row stays unstruck and its
+arrow quotes the current title of the living row it names. The move is done
+by hand, in this order: `docs-gates rows --strict` and `docs-gates rows
+--bare` on the report, a `> **Live remainder:**` banner above the title that
+names the owning sections, `git mv`, an index row, then the battery.
+`docs-gates archive` skips any report whose `§f` still carries routed rows.
+A table that is a reference and not a list of items (the file map of the
+2026-12-12 report) carries `<!-- check-rows:ledger -->` instead of verdicts.
+
+**Arrow rules (each paid for once in the 2026-12-13 pass):**
+
+1. **A retired or retitled `TODO_LIST.md` row stales every archived arrow
+   that names it.** The next `docs-gates run .` lists the ones that no longer
+   resolve under audit-all; close them in the same change with a dated verdict
+   that says where the work went.
+2. **Never quote a title in a note appended beside a routed arrow.** The route
+   check reads the quoted text as the arrow's destination and reports it
+   missing.
+3. **Strike nothing on a line that begins with `~`.** Next to the strike's
+   opener, `~23:50` opens a tilde code fence; write `≈` first (strikethrough
+   rule 2 below).
+
 **How to read an archived report** (2026-09-17): `~~struck text~~ done at` `hash` marks the item shipped; `**Won't implement — reason**` and
 `NOT-DO/DUPLICATE` mark it closed without shipping; `→ routed to <file>`
 means the open work moved to a living doc (follow the pointer, not the
