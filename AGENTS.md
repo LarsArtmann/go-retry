@@ -211,8 +211,7 @@ Error codes follow a `retry.<snake_case_event>` convention (`retry.exhausted`,
   verdict in the same change that completes the work (re-check `git status`
   immediately before `git add` — the daemon races explicit commits); a report
   cites only the final hash of the work it describes. A retired `TODO_LIST.md`
-  row stales the archived arrows naming it: close them in the same change; the
-  archive ritual and arrow rules live in `docs/status/README.md`.
+  row stales archived arrows; ritual and arrow rules: `docs/status/README.md`.
 - **Pipeline masking:** never judge a gate by a filtered tail (`| rg ... |
   head`) — filters match test names and hide failing `ok`/`FAIL` summaries.
   **Delete-then-build:** after deleting any file/package/symbol, run
