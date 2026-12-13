@@ -1,3 +1,10 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows
+> were verified harvested/routed at archive time (freshness --audit-all +
+> routing + annotate green over the corpus). Owning sections: `TODO_LIST.md`
+> (§c.1, §c.2, §c.6 and §f rows 4, 10, 11, 26, 31, 34–38 — rows T42, T52, T53,
+> T60, T78–T80, T85–T90, T97–T99) and `ROADMAP.md` Open questions (§c.8 and
+> §f rows 18, 21, 29).
+
 # Status 2026-12-11 22:30 — go pin re-pinned to 1.27, three red guards green, action allowlist re-verified
 
 **Created:** 2026-12-11 22:30 · Crush (glm-5.4) session · backlog basis: this

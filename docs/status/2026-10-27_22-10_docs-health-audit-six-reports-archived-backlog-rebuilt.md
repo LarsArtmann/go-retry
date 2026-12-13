@@ -1,3 +1,10 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows
+> were verified harvested/routed at archive time (freshness --audit-all +
+> routing + annotate green over the corpus). Owning sections: `TODO_LIST.md`
+> (§c.1, §c.3 and §f rows 2–5, 10–14, 19, 21, 22, 24, 33, 43, 49 — rows T42,
+> T52, T53, T60, T78–T80, T85–T90) and `ROADMAP.md` Open questions (§f rows
+> 28, 29, 38–42) and raw ideas (§f rows 45 and 50).
+
 # Status 2026-10-27 22:10 — docs-health AUDIT: six reports annotated and archived, backlog rebuilt, BuildFlow config gone
 
 Session scope: "View ALL `2026-0*` files, execute the docs-health skill properly" —

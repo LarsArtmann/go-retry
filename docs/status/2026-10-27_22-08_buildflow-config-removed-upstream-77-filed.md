@@ -1,3 +1,11 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows
+> were verified harvested/routed at archive time (freshness --audit-all +
+> routing + annotate green over the corpus). Owning sections: `TODO_LIST.md`
+> (§c.4 and §f row 6 — the BuildFlow-filing row T85) and `ROADMAP.md` Open
+> questions (§f rows 2 and 22 plus §g.2 — SECURITY.md response-time numbers;
+> row 11 — CI repetition; row 16 — fleet audit of `.buildflow.yml` skips;
+> row 19 — daemon pre-commit guard).
+
 # Status Report — 2026-10-27 22:08 — BuildFlow config removed, upstream #77 filed
 
 Session scope: the `test-race` failure triage, the owner's no-`.buildflow.yml`

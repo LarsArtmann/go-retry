@@ -1,3 +1,10 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows
+> were verified harvested/routed at archive time (freshness --audit-all +
+> routing + annotate green over the corpus). Owning sections: `TODO_LIST.md`
+> (§f rows 6, 21, 33–43 and §g.3 — rows T52, T53, T60, T78–T80, T85–T90, T97)
+> and `ROADMAP.md` Open questions (§f rows 22, 45, 46) and raw ideas (§f
+> row 27).
+
 # Status 2026-12-12 05:17 — pin guards hardened, CI conforms to the fleet policy, oversized files split, doc citations stale
 
 **Created:** 2026-12-12 05:17 · Crush (glm-5.4) session · backlog basis: this
@@ -173,6 +180,8 @@ and the nine unstarted items in f).
    reports 6 warnings. Gates: listed under Verified. Commits `4948586`,
    `5ec88a1`, `965606a`.
 
+<!-- check-rows:ledger -->
+
 | File                | Lines | Holds                                              |
 | ------------------- | ----- | -------------------------------------------------- |
 | `retry.go`          | 258   | loop, sentinels, terminal-error construction       |
@@ -227,6 +236,9 @@ All stopped by the status order, none blocked:
 - H: T84 and T82 (structure-linter suppression), the BuildFlow
   `go-mod-update` experiment, the verified upstream drafts.
 - I: final full battery, the inline annotation of the 2026-12-11 report.
+
+**→ resolved 2026-12-12/13: all seven bullets ran in the late session and its
+continuation (harvest, archive pass, green docs-gates battery).**
 
 ## d) TOTALLY FUCKED UP
 

@@ -1,3 +1,9 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows
+> were verified harvested/routed at archive time (freshness --audit-all +
+> routing + annotate green over the corpus). Owning sections: `TODO_LIST.md`
+> (§f rows 2, 11, 13, 17, 18, 23, 25, 26, 28 — rows T42, T52, T53, T78–T80,
+> T85, T99, T100) and `ROADMAP.md` Open questions (§f rows 5 and 15, §g.2).
+
 # Status 2026-10-28 00:20 — v0.9.0 published end-to-end, consumer sweep baselined
 
 Session scope: the owner answered the standing g-3 question with one
