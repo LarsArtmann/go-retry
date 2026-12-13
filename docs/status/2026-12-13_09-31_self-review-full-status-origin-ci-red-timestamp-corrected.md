@@ -55,12 +55,13 @@ terminal). Repo state at writing: master `7bf7501`, 49 commits ahead of
   `./scripts/check-docs.sh` exits 0; BuildFlow in full without its result
   cache exits 0 with 85 success, 0 failed, 0 errors and the same six
   warnings the 05:07 report dispositioned. That tree still held this
-  continuation's edits uncommitted: the daemon's last commit is from
-  05:29:43.
+  continuation's edits uncommitted; the daemon committed them in six
+  commits between 10:16 and 10:32.
 - The two additions made at about 10:05 (this bullet and the third item of
   `§b`) and five wording fixes made at 10:20 are covered only by the checks
   that ran after them: both formatter versions, the battery and a full
-  `go test -count=1`.
+  `go test -count=1`. Two later bullets and this list's next bullet were
+  added at 10:35 and checked the same way.
 
 **Not verified here:**
 
@@ -71,11 +72,10 @@ terminal). Repo state at writing: master `7bf7501`, 49 commits ahead of
   not repeated). The runs made after this file landed are the last two
   bullets of the Verified list.
 - Why the daemon has not pushed for twelve hours. Its recorded policy is to
-  push. `git fetch` over SSH hung on this host during this continuation and
-  worked again at 09:23, which is a possible cause and not a proven one.
-  Whether the daemon is committing at all is also open: the tree has been
-  dirty since about 09:22 and its last commit is from 05:29:43. I did not
-  look for the daemon.
+  push. It is committing (six commits between 10:16 and 10:32 on 2026-12-13)
+  and `origin/master` is still `a59c1f4` at 10:31. `git fetch` over SSH hung
+  on this host during this continuation and worked again at 09:23, which is
+  a possible cause and not a proven one. I did not look for the daemon.
 - Where the wall-clock went between this continuation's first command
   (06:09:38) and its next `date` (09:22:06), with only reading in between.
   Not measured.
