@@ -541,3 +541,9 @@ two programs, so the next pass does not rediscover it:
   touches. One archived line had lost the opening backtick of a code span at
   its first commit, and dprint stripped the spaces around the span again on
   every pass until the backtick was restored.
+- **A report's clock times are CET; the GitHub API answers in UTC.** The
+  2026-12-13 05:07 report and a `TODO_LIST.md` row said the origin CI went
+  red at 20:35; that was the run's `createdAt` in UTC, which is 21:35 CET,
+  and its lint job failed at 21:37 CET. Stamp the zone on every time copied
+  from `gh`, and prefer the job's completion time over the run's creation
+  time.
