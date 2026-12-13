@@ -66,7 +66,9 @@ commits ahead of `origin/master` (`a59c1f4`).
 - CI on the current local master. It is not pushed: I may not push, and the
   daemon has not pushed since 2026-12-12 20:35. That the push turns the
   badge green rests on the local dprint 0.57.4 run and on the absence of
-  code changes, not on a GitHub run.
+  code changes, not on a GitHub run. Corrected 2026-12-13 09:30: every
+  "20:35" in this report is the API's UTC clock time; in CET the run that
+  went red was created at 21:35 and its lint job failed at 21:37.
 - The row gates ran on the five reports moved tonight only. 16 of the 22
   older archived reports fail both row gates by design (pre-canon `§a`
   tables and unstruck "Open" rows) and were left alone; the battery does not
@@ -166,7 +168,9 @@ Nothing destructive shipped; every item below was caught in this session.
 
 1. **Red master on GitHub for eight and a half hours and counting.** Run
    49023171985 (`a59c1f4`, lint job, "Check formatting (dprint)") went red
-   on 2026-12-12 20:35 and nothing was pushed since. Severity: a public
+   on 2026-12-12 20:35 and nothing was pushed since. Corrected 2026-12-13
+   09:30: 20:35 is UTC; the lint job failed at 21:37 CET, so the window was
+   seven and a half hours at 05:07. Severity: a public
    repository shows a failing badge; no code is broken and the test and
    coverage jobs were green. Root cause: the daemon pushed between a markdown
    edit and its `dprint fmt`. Mitigation: the fix is in local master; the
@@ -235,7 +239,7 @@ Every row names the living-doc line that owns it; only row 1 is new work.
 
 | #  | Task                                                                                                                                                                                                                        | Size | Impact / note                                                          |
 | -- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------- |
-| 1  | Owner: push `master` (43 commits ahead, origin CI red since 2026-12-12 20:35) and read the CI run on the new tip **→ routed to TODO_LIST, the "Owner: push" row**                                                           | S    | Critical; the badge is red, the fix is local                           |
+| 1  | Owner: push `master` (43 commits ahead, origin CI red since 2026-12-12 20:35 UTC, 21:35 CET) and read the CI run on the new tip **→ routed to TODO_LIST, the "Owner: push" row**                                            | S    | Critical; the badge is red, the fix is local                           |
 | 2  | Owner: cut v0.10.0 (minor bump: the `go 1.27` re-pin raises the minimum Go version) **→ routed to TODO_LIST, the "Owner: cut v0.10.0" row**                                                                                 | M    | High; needs an owner instruction                                       |
 | 3  | Consumer sweep after v0.10.0 (go-cqrs-lite `middleware/`, ritual suites with `-race`) **→ routed to TODO_LIST, the "Consumer sweep after v0.10.0" row**                                                                     | M    | High; blocked by row 2                                                 |
 | 4  | CI red-master alarm: required checks, a merge queue, or a watchdog workflow **→ routed to TODO_LIST, the "CI red-master alarm: required checks, a merge queue, or a watchdog workflow that pings on non-green master" row** | M    | High; third unread red window                                          |
@@ -262,9 +266,9 @@ Every row names the living-doc line that owns it; only row 1 is new work.
 ## g) Questions I can NOT figure out myself
 
 1. **Do you push `master` now, or should I keep waiting for the daemon?**
-   Origin has shown a red badge since 2026-12-12 20:35; 43 commits sit
-   locally, among them the one-line formatting fix. I verified with the
-   CI's own dprint 0.57.4 that the pushed commit fails and local HEAD
+   Origin has shown a red badge since 2026-12-12 20:35 UTC (21:35 CET); 43
+   commits sit locally, among them the one-line formatting fix. I verified
+   with the CI's own dprint 0.57.4 that the pushed commit fails and local
    passes, and that no Go, workflow or module file changed in between. I
    cannot push without your instruction. If the answer is "wait", T101 says
    so and retires itself when the daemon pushes.
