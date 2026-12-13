@@ -366,6 +366,14 @@ v1.0:
      (owner call).
   5. Docs-site content source chosen (README-derived vs dedicated pages) —
      decide at launch time, not before.
+- **`docs-gates archive` and routed rows.** `docs-gates archive` skips a
+  report whose `§f` still carries routed rows, although `docs-gates rows`
+  already counts a routed row as resolved; the five reports archived on
+  2026-12-13 were therefore moved by hand (banner, two row gates, `git mv`,
+  index row; the ritual is in `docs/status/README.md`). Proposal for
+  upstream (repo: docs-gates): let `archive` accept a report whose routed
+  arrows all resolve. Not a local change: striking a routed row here would
+  contradict the docs-health marker grammar.
 
 ## Explicit non-goals
 
