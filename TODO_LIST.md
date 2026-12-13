@@ -8,11 +8,11 @@ need a human decision live in `ROADMAP.md` → Open questions.
 Priority: **P1** = high impact, do first; **P2** = valuable, not blocking;
 **P3** = polish. The **Source** column is the harvest trail back into the
 point-in-time report a task came from, so the next ANNOTATE pass is a lookup,
-not archaeology. Last harvested: 2026-12-12 (docs-health HARVEST pass over
-the 2026-10-28, 2026-12-11 and 2026-12-12 reports; the previous pass was the
-2026-10-27 audit): ten rows closed (shipped work is in `CHANGELOG.md`; T77
-became T99), four added, and every premise re-checked against code, the
-fleet checkouts and GitHub that day.
+not archaeology. Last harvested: 2026-12-13 (docs-health HARVEST and
+ANNOTATE pass over the five reports of 2026-10-27 to 2026-12-12, all archived
+since; the previous full pass was the 2026-10-27 audit): eleven rows closed
+(shipped work is in `CHANGELOG.md`; T77 became T99), four added (T97–T100),
+and every premise re-checked against code, the fleet checkouts and GitHub.
 
 ## Open work
 
@@ -35,7 +35,6 @@ fleet checkouts and GitHub that day.
 | T88  | Adopt `errorfamilytest.AssertCode`/`AssertFamily` in the promotion tests — the dependency ships the helpers; zero new dependency cost                                                                                                                                                                                                     | P3 | `promotion_test.go` uses zero `errorfamilytest` helpers; the package exports `AssertCode` and `AssertFamily` (verified 2026-12-12)                                                                                                                   | 2026-10-27 `§f.17`                                                                             |
 | T89  | Benchmark the extra terminal-error allocation (one added wrapper layer per coded last attempt) from the code promotion                                                                                                                                                                                                                    | P3 | The promotion adds a layer on every coded terminal; cost unmeasured                                                                                                                                                                                  | 2026-10-27 `§f.19`                                                                             |
 | T90  | Stress harness: fold the `DoWithValue` consistency check into the same loop as the `Do` run (halves the harness cost)                                                                                                                                                                                                                     | P3 | The harness runs a second DoWithValue loop per iteration                                                                                                                                                                                             | 02:14 `§f.36`/`§e7`                                                                            |
-| T95  | Annotate the go-pin-endgame items in the three live status reports once the 2026-12-11 re-pin change has a commit hash (`done at <hash>`; seven items across `§f` tables and `§g` lists, so run them through the docs-health `annotate.go` writer with a dry-run first)                                                                   | P3 | ROADMAP now records the decision, but the reports still read as an open owner call, and the annotate-as-you-land ritual needs the final hash                                                                                                         | 2026-10-27 22:08 `§f.1`/`§f.20`/`§g.1`; 22:10 `§b.4`/`§f.27`/`§g.3`; 2026-10-28 00:20 `§f.14`  |
 
 Nothing else is open. New findings enter through the docs-health HARVEST route
 (`TODO_LIST.md` ← status reports / session discoveries) with
