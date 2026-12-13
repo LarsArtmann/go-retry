@@ -59,8 +59,8 @@ terminal). Repo state at writing: master `7bf7501`, 49 commits ahead of
   05:29:43.
 - The two additions made at about 10:05 (this bullet and the third item of
   `§b`) and five wording fixes made at 10:20 are covered only by the checks
-  that ran after them: both formatter versions, the battery and `go test
-  -count=1`.
+  that ran after them: both formatter versions, the battery and a full
+  `go test -count=1`.
 
 **Not verified here:**
 
