@@ -281,7 +281,7 @@ commits); all gates green; both status reports annotated and archived;
 46. ~~`[TEST]` Keep `-race -count=10` in the personal gate for any jitter-adjacent
     change (standing).~~ **— standing practice** (kept in the Session Ritual). **adopted — standing practice; the AGENTS.md Session Ritual gate order still carries `-race -count=10` (read 2026-12-13).**
 47. ~~`[CI]` If T16's timeout of 10 min proves tight on slow runners (coverage
-    job), bump before it bites.~~ **— not triggered**: every run has stayed well inside the 10-minute limit. **moot — never triggered: the 12 newest runs each finished within two minutes (read 2026-12-13).**
+    job), bump before it bites.~~ **— not triggered**: every run has stayed well inside the 10-minute limit. **moot — never triggered: the 12 newest runs of `ci.yml` show no timeout; each failing job ran under two minutes and failed at a named step (coverage floor, race test or lint; read 2026-12-13).**
 48. ~~`[DOC]` Superseded — the manual-bumps gotcha was updated the same hour~~ **Superseded — §f item 12 — the gotcha rewrite is recorded there as done (`c0fab05`).**
     ~~(Dependabot fired, PR #1).~~
 49. ~~`[PROCESS]` Next docs-health pass: HARVEST this report's §f (route →
