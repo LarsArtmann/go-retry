@@ -490,7 +490,10 @@ Three rules, each learned the hard way in this repository.
   run it in a scratch copy of the last commit without them
   (`git archive <commit> | tar -x -C /tmp/<dir>`). A flip it reports is
   resolved by an explicit verdict on that report item, never by rewording
-  the item.
+  the item. The pre-flight also drops its ledger,
+  `.docs-gates-preflight.json`, into the repo root. `.gitignore` lists it
+  since 2026-12-13, one daemon commit too late: `dcea2b8` committed the file
+  before the entry existed, and it was trashed right after.
 - **Verify, then write.** Every claim about a tool, a version or another
   repository gets its check before the sentence is written: read the source
   at the deployed commit, run the drill in a scratch module, or read the
